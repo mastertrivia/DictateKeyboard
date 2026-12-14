@@ -109,12 +109,21 @@ interface DictateHistoryDao {
 
     // A successful re-transcribe also clears the failed flag (the recovery succeeded). [originalText] is
     // rewritten in the same statement on purpose: the new run produced its own raw transcript, and leaving
-    // the previous one behind would pair a result with an "original" it never came from (issue #240).
+    // the previous one behind would pair a result with an "original" it never came from (issue #240). The
+    // engine is rewritten with it for the same reason: the text now comes from this run's (issue #457).
     @Query(
-        "UPDATE $DICTATE_HISTORY_TABLE SET text = :text, originalText = :originalText, failed = 0 " +
+        "UPDATE $DICTATE_HISTORY_TABLE SET text = :text, originalText = :originalText, " +
+            "providerId = :providerId, providerName = :providerName, model = :model, failed = 0 " +
             "WHERE ${BaseColumns._ID} = :id"
     )
-    suspend fun updateText(id: Long, text: String, originalText: String)
+    suspend fun updateText(
+        id: Long,
+        text: String,
+        originalText: String,
+        providerId: String,
+        providerName: String,
+        model: String,
+    )
 
     @Query("UPDATE $DICTATE_HISTORY_TABLE SET pinned = :pinned WHERE ${BaseColumns._ID} = :id")
     suspend fun setPinned(id: Long, pinned: Boolean)
@@ -159,6 +168,20 @@ abstract class DictateHistoryDatabase : RoomDatabase() {
                 .build()
         }
     }
+}
+
+/**
+ * The backed-up entries a merge restore should add: [incoming] minus those [existing] already holds. A
+ * dictation is identified by when it was made and what it said; ids are re-issued on every import, so they
+ * say nothing. A merge used to append the whole backup, so restoring the same archive twice listed every
+ * dictation twice, as it did the prompts.
+ */
+internal fun historyEntriesMissingFrom(
+    existing: List<DictateHistoryEntry>,
+    incoming: List<DictateHistoryEntry>,
+): List<DictateHistoryEntry> {
+    val have = existing.mapTo(HashSet()) { it.createdAt to it.text }
+    return incoming.filter { have.add(it.createdAt to it.text) }
 }
 
 /**
@@ -270,17 +293,40 @@ object DictateHistoryStore {
         return id
     }
 
-    /** Overwrites an existing entry's transcript in place (used when re-transcribing its audio). */
-    suspend fun updateText(context: Context, id: Long, text: String, originalText: String = "") {
+    /**
+     * Overwrites an existing entry's transcript in place (used when re-transcribing its audio), naming the
+     * [engine] that produced it: a re-transcribe runs on whichever provider is active now (issue #457).
+     */
+    suspend fun updateText(
+        context: Context,
+        id: Long,
+        text: String,
+        originalText: String = "",
+        engine: HistoryEngine,
+    ) {
         if (text.isBlank()) return
-        db(context).dao().updateText(id, text, originalText)
+        db(context).dao().updateText(id, text, originalText, engine)
         // The file already in the export folder now says something this entry no longer does.
         DictateHistoryExporter.enqueue(context, id)
     }
 
+    private suspend fun DictateHistoryDao.updateText(
+        id: Long,
+        text: String,
+        originalText: String,
+        engine: HistoryEngine,
+    ) = updateText(
+        id, text, originalText,
+        providerId = engine.providerId,
+        providerName = engine.providerName.ifBlank { engine.providerId },
+        model = engine.model,
+    )
+
     /**
      * Turns the placeholder row written when the audio was sent (issue #358) into the finished dictation:
      * the transcript replaces the placeholder and [DictateHistoryDao.updateText] clears the failed flag.
+     * The placeholder named the provider the audio was sent to; [engine] is the one whose text came back,
+     * which after the offline fallback or a held stop button is the phone's own model (issue #457).
      *
      * [keepAudio] is the audio-retention preference. The placeholder had to force the WAV in — a
      * dictation that never comes back has nothing else to recover from — but retention governs
@@ -293,10 +339,11 @@ object DictateHistoryStore {
         text: String,
         originalText: String = "",
         keepAudio: Boolean,
+        engine: HistoryEngine,
     ) {
         if (text.isBlank()) return
         val dao = db(context).dao()
-        dao.updateText(id, text, originalText)
+        dao.updateText(id, text, originalText, engine)
         if (!keepAudio) {
             dao.getById(id)?.audioPath?.let { runCatching { File(it).delete() } }
             dao.clearAudio(id)
@@ -343,7 +390,8 @@ object DictateHistoryStore {
      * Restores backed-up [entries] (backup/restore). Each is re-inserted with a fresh id; when
      * [backupAudioDir] contains a WAV named by the entry's ORIGINAL id (as written by the backup), it is
      * copied into the history audio dir and linked, otherwise the entry restores text-only. [replace]
-     * clears the store first (the Erase restore strategy); otherwise entries are appended (Merge).
+     * clears the store first (the Erase restore strategy); otherwise the entries that are not already here
+     * are appended (Merge) — see [historyEntriesMissingFrom].
      *
      * Writes to the DAO directly and **never** notifies the folder export (issue #379): a restore puts a
      * whole history back at once, and going through [record] would spray hundreds of files into a folder
@@ -358,7 +406,8 @@ object DictateHistoryStore {
         val dao = db(context).dao()
         if (replace) clearAll(context)
         val destDir = audioDir(context)
-        for (entry in entries) {
+        val toImport = if (replace) entries else historyEntriesMissingFrom(dao.getAllNewestFirst(), entries)
+        for (entry in toImport) {
             if (entry.text.isBlank()) continue
             val newId = dao.insert(entry.copy(id = 0, audioPath = null, audioBytes = 0L))
             // Found by id rather than by name: since #322 a retained file carries the extension of what

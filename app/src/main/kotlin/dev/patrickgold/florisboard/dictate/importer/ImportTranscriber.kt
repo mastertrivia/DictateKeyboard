@@ -21,6 +21,8 @@ import dev.patrickgold.florisboard.dictate.audio.AudioDecode
 import dev.patrickgold.florisboard.dictate.audio.AudioWav
 import dev.patrickgold.florisboard.dictate.audio.AudioSpeedUp
 import dev.patrickgold.florisboard.dictate.audio.SpeechGate
+import dev.patrickgold.florisboard.dictate.customWordList
+import dev.patrickgold.florisboard.dictate.data.prompts.DictatePromptDefaults
 import dev.patrickgold.florisboard.dictate.dictateProxyConfig
 import dev.patrickgold.florisboard.dictate.provider.LocalTranscriptionProvider
 import dev.patrickgold.florisboard.dictate.provider.OpenAiCompatibleClient
@@ -29,6 +31,9 @@ import dev.patrickgold.florisboard.dictate.provider.ProviderRegistry
 import dev.patrickgold.florisboard.dictate.provider.TranscriptionApi
 import dev.patrickgold.florisboard.dictate.provider.TranscriptionRequest
 import dev.patrickgold.florisboard.dictate.transcriptTighteningSymbols
+import dev.patrickgold.florisboard.dictate.transcriptionReasoningWire
+import dev.patrickgold.florisboard.dictate.transcriptionStyleBasePrompt
+import dev.patrickgold.florisboard.dictate.transcriptionStylePrompt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -100,11 +105,15 @@ object ImportTranscriber {
      * this function owns — preparing, uploading, waiting for the answer; the copy before it and the
      * history entry after it belong to the caller. Cancellation is cooperative: the coroutine is
      * checked between pieces, so stopping a ten-part job never costs more than the part in flight.
+     *
+     * [language] is the screen's own pick, [DictateLanguages.DETECT] included (issue #461) — not the
+     * keyboard's active language, which says what the user dictates in rather than what they were sent.
      */
     suspend fun transcribe(
         context: Context,
         prefs: FlorisPreferenceModel,
         audio: File,
+        language: String,
         onProgress: (ImportProgress) -> Unit = {},
     ): String = withContext(Dispatchers.IO) {
         val appContext = context.applicationContext
@@ -157,7 +166,7 @@ object ImportTranscriber {
                     )
                 )
                 val text = transcribeOne(
-                    appContext, prefs, account, preset, model, piece, onDevice, onUpload,
+                    appContext, prefs, account, preset, model, piece, language, onDevice, onUpload,
                 )
                 if (text.isNotBlank()) parts.add(text)
             }
@@ -251,6 +260,7 @@ object ImportTranscriber {
         preset: dev.patrickgold.florisboard.dictate.provider.ProviderPreset,
         model: String,
         audio: File,
+        language: String,
         onDevice: Boolean,
         onUpload: ((sent: Long, total: Long) -> Unit)?,
     ): String {
@@ -279,11 +289,11 @@ object ImportTranscriber {
         // function made is already WAV and passes straight through; a file small enough to go up whole
         // is whatever the sharing app wrote. On-device decodes anything and needs no conversion.
         val converted = if (onDevice) null else {
-            AudioConvert.toAccepted(appContext.cacheDir, source, preset.acceptedAudioContainers)
+            AudioConvert.toAccepted(appContext.cacheDir, source, preset.acceptedAudioContainersFor(model))
         }
         try {
             return transcribeFile(
-                appContext, prefs, account, preset, model, converted ?: source, onDevice, onUpload,
+                appContext, prefs, account, preset, model, converted ?: source, language, onDevice, onUpload,
             )
         } finally {
             converted?.let { runCatching { it.delete() } }
@@ -299,6 +309,7 @@ object ImportTranscriber {
         preset: dev.patrickgold.florisboard.dictate.provider.ProviderPreset,
         model: String,
         audio: File,
+        language: String,
         onDevice: Boolean,
         onUpload: ((sent: Long, total: Long) -> Unit)?,
     ): String {
@@ -306,15 +317,19 @@ object ImportTranscriber {
             audioFile = audio,
             model = model,
             onUpload = onUpload,
-            language = prefs.dictate.activeInputLanguage.get().takeIf { it != DictateLanguages.DETECT },
-            // The same list-shaped hint the keyboard sends (#99), so an import is recognised in the
-            // languages the user actually speaks.
+            language = language.takeIf { it != DictateLanguages.DETECT },
+            // The same list-shaped hint the keyboard sends (#99), so an import left to detection is
+            // recognised among the languages the user actually speaks.
             expectedLanguages = DictateLanguages.expectedLanguages(
-                activeCode = prefs.dictate.activeInputLanguage.get(),
+                activeCode = language,
                 selectionRaw = prefs.dictate.inputLanguages.get(),
             ),
+            // The keyboard's prompt and custom words (#466), with the sample sentence in the file's language.
+            prompt = transcriptionStylePrompt(prefs, language),
+            vocabulary = customWordList(prefs),
+            reasoningEffort = transcriptionReasoningWire(account, preset, model),
         )
-        return if (onDevice) {
+        val text = if (onDevice) {
             LocalTranscriptionProvider(
                 LocalTranscriptionProvider.modelDir(appContext, model),
                 // Bounded like every other on-device decode (#354), on the same upwards-only terms as the
@@ -334,7 +349,8 @@ object ImportTranscriber {
                     account.customBaseUrl.takeIf { it.isNotBlank() }
                 } else null,
                 proxy = prefs.dictate.dictateProxyConfig(),
-                trustUserCerts = prefs.dictate.trustUserCertificates.get(),
+                trustUserCerts = account.trustUserCerts,
+                clientCertAlias = account.clientCertAlias,
                 // The user's own limit applies here too, but only upwards: someone who raised it for a
                 // slow machine of their own means it here as well, while the default two minutes is
                 // shorter than a file this size can honestly need.
@@ -348,6 +364,9 @@ object ImportTranscriber {
                 ),
             ).transcribe(request).text.trim()
         }
+        // A silent piece can come back as the sample sentence, as on the keyboard (#77): it is nothing said.
+        val echo = DictatePromptDefaults.looksLikeStylePromptEcho(text, transcriptionStyleBasePrompt(prefs, language))
+        return if (echo) "" else text
     }
 
     /** The provider this import uses: the one configured for transcription, like every other path. */

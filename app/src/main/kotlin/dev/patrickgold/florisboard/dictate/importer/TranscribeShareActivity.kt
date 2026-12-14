@@ -17,6 +17,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.provider.OpenableColumns
 import androidx.activity.ComponentActivity
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.MaterialTheme
@@ -27,6 +28,7 @@ import androidx.compose.runtime.remember
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.app.apptheme.FlorisAppTheme
+import dev.patrickgold.florisboard.dictate.acceptsSharedUri
 import org.florisboard.lib.compose.ProvideLocalizedResources
 import java.io.File
 
@@ -60,8 +62,12 @@ class TranscribeShareActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Edge to edge on every Android version, as Android 15 does it anyway for an app targeting 35 (6.5.1).
+        // Its screen pads itself with safeDrawingPadding.
+        enableEdgeToEdge()
 
-        val incoming = incomingUris(intent)
+        // Only what another app can honestly share: not a file:// path and not one of our own Uris (#383).
+        val incoming = incomingUris(intent).filter { acceptsSharedUri(it) }
         // Callers with no activity of their own — the floating button — ask the screen to run the picker
         // itself. Only on a fresh start: after a recreation the launcher redelivers the result instead.
         val pickHere = incoming.isEmpty() && intent?.getBooleanExtra(EXTRA_PICK, false) == true

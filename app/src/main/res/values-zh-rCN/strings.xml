@@ -132,6 +132,10 @@
     <string name="settings__home__title" comment="Title of the Home screen">欢迎使用{app_name}</string>
     <string name="settings__home__ime_not_enabled" comment="Error message shown in Home fragment when Dictate Keyboard is not enabled in the system">{app_name}没有在系统中被启用，因此在输入法选择界面中不会出现。点击这里解决这一问题。</string>
     <string name="settings__home__ime_not_selected" comment="Warning message shown in Home fragment when Dictate Keyboard is not selected as the default keyboard">{app_name}没有被设置为默认输入法。点击这里解决这一问题。</string>
+    <string name="dictate__settings_unreadable_card">无法读取你的设置，因此 Dictate 已使用默认值启动。点按此处即可恢复。</string>
+    <string name="dictate__settings_unreadable_title">恢复设置？</string>
+    <string name="dictate__settings_unreadable_message">Dictate 启动时无法读取其设置文件。它已原样保留该文件，并使用默认值启动。“还原”会将你的服务商、密钥、提示词和设置恢复原样。“删除”会移除旧文件。</string>
+    <string name="dictate__settings_restore_failed">仍然无法读取旧设置。</string>
     <string name="settings__search__title" comment="Title of the settings search screen">搜索设置</string>
     <string name="settings__search__placeholder" comment="Placeholder in the settings search field">搜索设置…</string>
     <string name="settings__search__recent" comment="Header above recently used search terms">最近搜索</string>
@@ -141,10 +145,14 @@
     <string name="settings__search__keywords__text_expansion" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the typing-shortcut setting, which lets a short trigger expand into a saved block of text. Translate as the words people in your language would actually type when looking for that feature, separated by spaces. Do not translate word for word; add or drop terms as makes sense.">文本扩展 短语 缩写 快捷短语 宏 自动文本 模板 snippet text expansion</string>
     <string name="settings__search__keywords__selection_metrics" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting which shows how many words and characters are selected. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">字数 词数 统计 字符数</string>
     <string name="settings__search__keywords__trim_on_copy" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting which removes spaces and line breaks at the ends of copied text. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">去除空格 空白 修剪 复制 剪切</string>
+    <string name="settings__search__keywords__seam_case" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting which writes a dictation's first letter small inside a sentence and as a capital after its end. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">大写 小写 大小写 首字母</string>
+    <string name="settings__search__keywords__final_full_stop" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting which leaves the full stop off a dictation of one sentence. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">句号 句点 标点 句末 不加句号</string>
     <string name="settings__search__keywords__clear_cache">缓存 存储 空间 临时文件 释放 删除 清理</string>
+    <string name="settings__search__keywords__keyboard_size">高度 高 矮 变大 变小 调整大小 尺寸</string>
     <string name="settings__search__keywords__momentary_layer">长按 滑动 符号 层 临时 瞬时 标点 123 iphone</string>
     <string name="settings__search__keywords__emoji_row">表情 emoji 行 栏 最近 使用 键盘 上方 快捷</string>
     <string name="settings__search__keywords__request_timeout">超时 等待 慢 连接 秒 断开</string>
+    <string name="settings__search__keywords__floating_side_buttons">撤销 取消 暂停 继续 恢复</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">语言 &amp; 键盘布局</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">语言名称的显示语言</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">以键盘子类型的语言显示键盘标签</string>
@@ -449,6 +457,28 @@
     <string name="pref__keyboard__number_row__summary" comment="Preference summary">在字母布局上方显示数字行</string>
     <string name="pref__keyboard__hinted_number_row_mode__label" comment="Preference title">提示数字行</string>
     <string name="pref__keyboard__hinted_symbols_mode__label" comment="Preference title">提示符号</string>
+    <string name="settings__custom_symbols__title">自定义符号</string>
+    <string name="pref__keyboard__custom_symbols__label">使用自定义符号</string>
+    <string name="custom_symbols__edit_key">编辑按键</string>
+    <string name="custom_symbols__key">符号</string>
+    <string name="custom_symbols__currency">语言的货币</string>
+    <string name="custom_symbols__long_press">长按时</string>
+    <string name="custom_symbols__add_placeholder">添加，例如 ✔ ☑ ✅</string>
+    <string name="custom_symbols__insert_as">插入为</string>
+    <string name="custom_symbols__target_key">按键</string>
+    <string name="custom_symbols__target_long_press">长按</string>
+    <string name="custom_symbols__palette_math">数学</string>
+    <string name="custom_symbols__palette_arrows">箭头</string>
+    <string name="custom_symbols__palette_currencies">货币</string>
+    <string name="custom_symbols__palette_punctuation">标点</string>
+    <string name="custom_symbols__palette_shapes">形状</string>
+    <string name="custom_symbols__palette_greek">希腊字母</string>
+    <string name="custom_symbols__palette_scripts">上标和下标</string>
+    <string name="custom_symbols__reset_all">重置所有按键</string>
+    <string name="custom_symbols__reset_all_confirm">将所有按键恢复为默认值？</string>
+    <string name="custom_symbols__import_confirm">用此文件中的符号替换你的符号？</string>
+    <string name="custom_symbols__import_done">符号已导入</string>
+    <string name="custom_symbols__import_invalid">这不是符号文件</string>
     <string name="pref__keyboard__utility_key_enabled__label" comment="Preference title">显示功能键</string>
     <string name="pref__keyboard__utility_key_enabled__summary" comment="Preference summary">在空格键旁边显示一个可配置的功能键</string>
     <string name="pref__keyboard__utility_key_action__label" comment="Preference title">功能键操作</string>
@@ -457,6 +487,7 @@
     <string name="pref__keyboard__font_size_multiplier__label" comment="Preference title">字体大小缩放倍率</string>
     <string name="pref__keyboard__group_layout__label" comment="Preference group title">布局</string>
     <string name="pref__keyboard__landscape_input_ui_mode__label" comment="Preference value">横向全屏输入</string>
+    <string name="pref__keyboard__keyboard_size__label">键盘大小</string>
     <string name="pref__keyboard__key_spacing__label" comment="Preference title">按键间距</string>
     <string name="pref__keyboard__key_spacing__summary" comment="Preference summary">垂直 {v}%、水平 {h}% — 间距越大按键越小，键盘大小不变。</string>
     <string name="pref__keyboard__group_keypress__label" comment="Preference group title">按键</string>
@@ -589,6 +620,7 @@
     <string name="pref__gestures__delete_key_long_press__label" comment="Preference title">删除键长按</string>
     <string name="pref__gestures__swipe_velocity_threshold__label" comment="Preference title">滑动触发速度阈值</string>
     <string name="pref__gestures__swipe_distance_threshold__label" comment="Preference title">滑动触发距离阈值</string>
+    <string name="settings__help__title">帮助</string>
     <string name="settings__other__title" comment="Title of Other settings">其他杂项...</string>
     <string name="pref__other__settings_theme__label" comment="Label of Settings theme preference in Other">软件设置页主题</string>
     <string name="pref__other__settings_theme__auto_amoled" comment="Possible value of Settings theme preference in Other">系统默认(AMOLED)</string>
@@ -638,11 +670,8 @@
     <string name="setup__select_ime__title">选择 {app_name}</string>
     <string name="setup__select_ime__description">{app_name} 现在已在您的系统中启用。要使用它，请在输入法选择对话框中选择{app_name} 来切换到它！</string>
     <string name="setup__select_ime__switch_keyboard_btn">切换键盘</string>
-    <string name="setup__grant_notification_permission__title">允许崩溃报告消息通知</string>
-    <string name="setup__grant_notification_permission__description">自安卓 13 以来，应用在发送通知前
-    必须向用户申请权限。在 Dictate 中，这一权限仅用于在崩溃时打开一个崩溃报告页面。
-    这一权限可以随时在系统设置中更改。
-    </string>
+    <string name="setup__grant_notification_permission__title">允许通知</string>
+    <string name="setup__grant_notification_permission__description">从 Android 13 开始，应用在显示通知前必须先请求许可。Dictate Keyboard 会在悬浮按钮录音时、下载语音模型时以及手表通过手机听写时显示通知，并在应用崩溃时打开崩溃报告。你可以随时在系统设置中更改此权限。</string>
     <string name="setup__grant_notification_permission__btn">授予权限</string>
     <string name="setup__finish_up__title">完成</string>
     <string name="setup__finish_up__description_p1">{app_name} 现在已在系统中启用，可供您自定义。</string>
@@ -668,6 +697,17 @@
     <string name="backup_and_restore__back_up__credentials_warning">该归档以明文保存你的 API 密钥和密码，还包含你的 Dictate Cloud 余额——拿到它的人都能用你的账户来听写。不要转交；如果已经转交过，请在服务商处更换密钥。下面勾选的其他内容也会一同带走，包括听写历史和剪贴板。</string>
     <string name="backup_and_restore__back_up__credentials_excluded_note">该归档不含 API 密钥、密码和 Dictate Cloud 余额，因此可以转交——但也不会恢复你的密钥。下面勾选的其他内容仍在其中，包括听写历史和剪贴板。</string>
     <string name="backup_and_restore__back_up__personal_content_note">该归档不含 API 密钥和密码，但包含下面勾选的一切：听写历史及保留的录音、剪贴板、你的提示词，以及键盘从你这里学到的词。</string>
+    <string name="backup_and_restore__back_up__encrypted_note">该归档已用你的密码加密，下面勾选的一切都只能凭此密码恢复。如果忘记密码，任何人都无法恢复这份备份，包括你自己。</string>
+    <string name="backup_and_restore__back_up__password">密码保护</string>
+    <string name="backup_and_restore__back_up__password_enabled">使用密码加密</string>
+    <string name="backup_and_restore__back_up__password_too_short">至少 {count} 个字符</string>
+    <string name="backup_and_restore__back_up__password_mismatch">两次输入的密码不一致</string>
+    <string name="backup_and_restore__password">密码</string>
+    <string name="backup_and_restore__password_repeat">再次输入密码</string>
+    <string name="backup_and_restore__restore__encrypted">该备份归档受密码保护。输入密码即可查看其中的内容。</string>
+    <string name="backup_and_restore__restore__unlock">解锁</string>
+    <string name="backup_and_restore__restore__wrong_password">密码错误</string>
+    <string name="backup_and_restore__restore__encrypted_unreadable">无法打开该归档。它已损坏，或是由更新版本的 Dictate 创建的。</string>
     <string name="backup_and_restore__back_up__files_ime_keyboard">键盘扩展</string>
     <string name="backup_and_restore__back_up__files_ime_spelling">拼写扩展 / 词典</string>
     <string name="backup_and_restore__back_up__files_ime_theme">主题扩展</string>
@@ -731,6 +771,7 @@
     <string name="clip__paste_item">粘贴</string>
     <string name="clip__back_to_text_input">返回文本输入</string>
     <string name="clip__cant_paste">此应用不允许粘贴此内容。</string>
+    <string name="clip__media_copied_to_clipboard">已复制 — 长按即可粘贴。此应用不接受来自键盘的图片。</string>
     <string name="clipboard__cleared_primary_clip">已清除主要剪贴板条目</string>
     <string name="clipboard__cleared_history">已清除历史记录</string>
     <string name="clipboard__cleared_full_history">已清除全部历史记录</string>
@@ -895,7 +936,7 @@
     <string name="ext__addon_management_box__managing_placeholder">管理 {extensions}</string>
     <string name="ext__addon_management_box__addon_manager_info">所有与导入、导出、创建、自定义和删除扩展相关的任务都可以通过集中的插件管理器来处理。</string>
     <string name="ext__addon_management_box__go_to_page">跳转到{ext_home_title}</string>
-    <string name="ext__home__info">您可以从 Dictate 插件商店下载并安装扩展，或者导入您从互联网上下载的任何匹配和兼容的扩展文件。</string>
+    <string name="ext__home__info">扩展可添加主题、键盘布局和语言包。导入扩展文件即可添加；已安装的扩展列在下方。</string>
     <string name="ext__home__visit_store">访问插件商店</string>
     <string name="ext__home__manage_extensions">管理已安装的扩展</string>
     <string name="ext__list__view_details">查看详细信息</string>
@@ -1261,9 +1302,6 @@
     <string name="dictate__floating_button_apps_search">搜索应用</string>
     <string name="dictate__floating_button_apps_none">未找到与“{search_term}”匹配的应用</string>
     <string name="dictate__floating_button_design_title">按钮样式</string>
-    <string name="dictate__floating_button_haptic_summary_off">点按时不振动。</string>
-    <string name="dictate__floating_button_haptic_summary_on">点按按钮时短暂振动。</string>
-    <string name="dictate__floating_button_haptic_title">点按时振动</string>
     <string name="dictate__floating_button_no_prompts">暂无改写提示词——请在 Dictate 设置中添加。</string>
     <string name="dictate__floating_button_remember_position_summary_off">所有应用共用一个位置。</string>
     <string name="dictate__floating_button_remember_position_summary_on">每个应用保留各自的按钮位置。</string>
@@ -1276,12 +1314,12 @@
     <string name="dictate__floating_button_snap_summary_on">拖动后按钮会吸附到最近的一侧。</string>
     <string name="dictate__floating_button_snap_title">吸附到边缘</string>
     <string name="dictate__interrupted_recording">已中断（{time}）</string>
+    <string name="dictate__transcription_stopped">已停止，录音已保留</string>
+    <string name="dictate__transcription_stopped_in_history">已停止，录音在历史中</string>
     <string name="dictate__providers_summary_both">转写：{transcription} · 改写：{rewording}</string>
     <string name="dictate__remember_last_dictation_summary">保留你最近一次的听写，以便悬浮按钮可以撤销它、经典布局可以重新插入它。</string>
     <string name="dictate__remember_last_dictation_title">记住上次听写</string>
     <string name="changelog__v4_2_0">• 新功能：悬浮听写按钮——即使其他键盘处于激活状态，也能直接在任何应用中听写。可从三种样式（胶囊、圆环、光球）中选择，说话时显示实时波形，可拖到任意位置并吸附到边缘，设置颜色和大小，长按即可改写。在 设置 ▸ Dictate ▸ 悬浮按钮 中开启。\n• 新功能：Google Gemini — 使用你自己的 AI Studio API 密钥进行转录和改写。\n• 提示词现在默认显示在按键上方的常驻行中。\n• 跨应用的文本插入更可靠，包括浏览器和其他键盘。</string>
-    <string name="dictate__promo_floating_button_message">新功能：在任何应用中听写</string>
-    <string name="dictate__promo_floating_button_action">试用</string>
     <string name="setup__floating_button__btn">设置悬浮按钮</string>
     <string name="setup__nav_back">返回</string>
     <string name="setup__nav_next">下一步</string>
@@ -1315,6 +1353,7 @@
     <string name="dictate__error_transcription_failed">转录失败。</string>
     <string name="dictate__error_unknown">转录时发生未知错误。</string>
     <string name="dictate__error_rewording_failed">改写失败。</string>
+    <string name="dictate__error_prompt_field_unreadable">无法读取全部文本 – 请先选中文本</string>
     <string name="dictate__error_rewording_default_model">%1$s 是 %2$s 的内置默认模型，并非你选择的模型。请在“AI 提供商”中选择改写模型。</string>
     <string name="dictate__notice_rewording_failed">改写失败 – 已插入原始文本</string>
     <string name="dictate__error_overlay_insert_clipboard">该应用没有接受这段文字。它已复制到剪贴板——长按输入框粘贴即可。</string>
@@ -1328,7 +1367,7 @@
     <string name="dictate__error_network">无网络连接</string>
     <string name="dictate__error_server">服务商不可用——请重试</string>
     <string name="dictate__error_try_on_device">无法连接——试试本机转写</string>
-    <string name="dictate__error_try_on_device_detail">本机转写完全不需要联网——无论是服务商被屏蔽，还是根本没有信号，都用得上。请在 AI 服务商 中设置，并打开 离线回退，让它自动接管。</string>
+    <string name="dictate__error_try_on_device_detail">本机转写完全不需要联网——无论是服务商被屏蔽，还是根本没有信号，都用得上。请在 AI 服务商 中设置，并在 回退 中选择它，让它自动接管。</string>
     <string name="dictate__action_settings">打开设置</string>
     <string name="dictate__action_error_details">显示错误详情</string>
     <string name="dictate__error_details_title">错误详情</string>
@@ -1362,6 +1401,7 @@
     <string name="dictate__model_default_summary">服务商默认</string>
     <string name="dictate__custom_server_title">自定义服务器</string>
     <string name="dictate__base_url_title">基础 URL</string>
+    <string name="dictate__base_url_cleartext_warning">未加密：API 密钥和你的录音以明文传输。在你自己的网络中没有问题，但在其他任何 Wi-Fi 上都可能被他人读取。</string>
     <string name="dictate__base_url_placeholder">https://your-server/v1/</string>
     <string name="dictate__base_url_required">自定义服务商必填</string>
     <string name="dictate__value_not_set">未设置</string>
@@ -1389,18 +1429,24 @@
     <string name="dictate__providers_region_eu">欧盟</string>
     <string name="dictate__providers_region_jp">日本</string>
     <string name="dictate__providers_region_in">印度</string>
+    <string name="dictate__providers_region_cn">中国大陆</string>
     <string name="dictate__providers_region_global">全球</string>
     <string name="dictate__providers_custom_title">自定义服务器</string>
     <string name="dictate__providers_get_key">获取 API 密钥</string>
     <string name="dictate__providers_field_name">名称</string>
     <string name="dictate__providers_field_transcription_model">转录模型</string>
+    <string name="dictate__providers_field_transcription_reasoning">转录推理力度</string>
     <string name="dictate__providers_field_chat_model">改写模型</string>
     <string name="dictate__providers_test">测试连接</string>
     <string name="dictate__providers_test_transcribe">测试转录</string>
     <string name="dictate__providers_check_no_key">请先输入 API 密钥。</string>
-    <string name="dictate__providers_check_credentials_ok">凭据已验证 · {count} 个模型</string>
+    <plurals name="dictate__providers_check_credentials_ok">
+        <item quantity="other">凭据已验证 · {count} 个模型</item>
+    </plurals>
     <string name="dictate__providers_check_credentials_ok_nocount">凭据已验证</string>
-    <string name="dictate__providers_check_endpoint_ok">已连接服务器 · {count} 个模型</string>
+    <plurals name="dictate__providers_check_endpoint_ok">
+        <item quantity="other">已连接服务器 · {count} 个模型</item>
+    </plurals>
     <string name="dictate__providers_check_credentials_untested">尚未测试转录。</string>
     <string name="dictate__providers_check_transcription_ok">转录已验证</string>
     <string name="dictate__providers_check_transcription_text">返回内容：“{text}”</string>
@@ -1408,6 +1454,14 @@
     <string name="dictate__providers_check_failed_connection">连接测试失败</string>
     <string name="dictate__providers_check_failed_transcription">转录测试失败</string>
     <string name="dictate__providers_check_err_auth">密钥被拒绝。请检查密钥，以及地址是否属于同一账户。</string>
+    <string name="dictate__providers_check_err_model">密钥有效，但无权使用此模型。请选择其他模型，或在服务商的项目设置中允许此模型。</string>
+    <string name="dictate__error_model_unavailable">此密钥无法使用该模型</string>
+    <string name="dictate__model_retiring_short">{provider} 将于 {date} 停用 {model}</string>
+    <string name="dictate__model_retired_short">{provider} 已停用 {model}</string>
+    <string name="dictate__model_retiring_action">更改</string>
+    <string name="dictate__model_retiring_field">{provider} 将于 {date} 停用此模型。</string>
+    <string name="dictate__model_retired_field">{provider} 已于 {date} 停用此模型。</string>
+    <string name="dictate__model_replacement">建议改用：{model}</string>
     <string name="dictate__providers_check_err_quota">密钥有效，但账户额度用尽或超出限制。请在服务商处查看你的套餐。</string>
     <string name="dictate__providers_check_err_network">无法连接服务器。请检查地址和网络连接。</string>
     <string name="dictate__providers_check_err_timeout">未在限定时间内收到回应。服务商可能繁忙，请重试。</string>
@@ -1438,7 +1492,9 @@
     <string name="dictate__model_picker_title">选择模型</string>
     <string name="dictate__model_picker_search">搜索或输入模型 ID</string>
     <string name="dictate__model_picker_loading">正在加载模型…</string>
-    <string name="dictate__model_picker_count">{count} 个模型</string>
+    <plurals name="dictate__model_picker_count">
+        <item quantity="other">{count} 个模型</item>
+    </plurals>
     <string name="dictate__model_picker_refresh">刷新</string>
     <string name="dictate__model_picker_use_custom">使用“{model}”</string>
     <string name="dictate__recording_group">录音</string>
@@ -1474,6 +1530,10 @@
     <string name="dictate__paragraph_split_title">分段</string>
     <string name="dictate__paragraph_split_off">关闭</string>
     <string name="dictate__paragraph_split_value">{n} 个词后</string>
+    <string name="dictate__drop_final_full_stop_title">省略句末句号</string>
+    <string name="dictate__seam_case_title">根据句子调整首字母大小写</string>
+    <string name="dictate__seam_case_summary">句中小写，句子结束后大写</string>
+    <string name="dictate__drop_final_full_stop_summary">仅在听写只有一句话时生效；多句话会保留所有标点</string>
     <string name="dictate__realtime_title">实时转录</string>
     <string name="dictate__realtime_summary">在您说话时即时转写，而不是停止后才开始，适用于支持此功能的提供商</string>
     <string name="dictate__realtime_mode_off">关闭</string>
@@ -1497,7 +1557,7 @@
     <string name="dictate__providers_field_realtime_model">实时模型</string>
     <string name="dictate__providers_custom_realtime">实时流式传输</string>
     <string name="dictate__providers_custom_realtime_summary">此服务器在 /v1/realtime 上支持 OpenAI 实时协议</string>
-    <string name="dictate__providers_custom_warm_up">改写前先唤醒</string>
+    <string name="dictate__providers_custom_warm_up">提前唤醒</string>
     <string name="dictate__providers_custom_warm_up_summary">提前访问服务器，让休眠的机器有时间启动</string>
     <string name="dictate__providers_realtime_model_default">默认</string>
     <string name="dictate__instant_recording_title">即时录音</string>
@@ -1607,7 +1667,9 @@
     <string name="dictate__prompt_auto_apply_title">自动应用</string>
     <string name="dictate__prompt_auto_apply_summary">对每次转录自动运行此提示词</string>
     <string name="dictate__prompt_reasoning_title">推理</string>
-    <string name="dictate__prompt_reasoning_default">默认</string>
+    <string name="dictate__prompt_reasoning_default">服务商设置</string>
+    <string name="dictate__prompt_reasoning_little">少量推理</string>
+    <string name="dictate__prompt_reasoning_much">大量推理</string>
     <string name="dictate__prompt_badge_selection">需要选中文本</string>
     <string name="dictate__prompt_badge_auto">自动应用</string>
     <string name="dictate__example_prompt_fix_grammar_name">修正语法</string>
@@ -1732,8 +1794,10 @@
     <plurals name="dictate__local_model_languages">
         <item quantity="other">{count} 种语言</item>
     </plurals>
-    <string name="dictate__local_fallback_title">离线回退</string>
-    <string name="dictate__local_fallback_summary">离线时，提供商失败后用已下载的模型在本地转写</string>
+    <string name="dictate__fallback_title">回退</string>
+    <string name="dictate__fallback_off">关闭</string>
+    <string name="dictate__fallback_hint">无法连接转录服务商时，由它接管本次听写。</string>
+    <string name="dictate__providers_transcription_with_fallback">{provider} · 回退：{fallback}</string>
     <string name="backup_and_restore__back_up__files_dictate_prompts">已保存的改写提示词</string>
     <string name="dictate__floating_button_undo_failed">无法撤销——文本可能已更改。</string>
     <string name="dictate__floating_button_copy_to_clipboard_title">将每次听写复制到剪贴板</string>
@@ -1741,9 +1805,7 @@
     <string name="dictate__floating_button_copy_to_clipboard_summary_off">听写仅插入，不复制到剪贴板。</string>
     <string name="dictate__floating_button_menu_group">长按菜单</string>
     <string name="dictate__floating_button_menu_settings_title">Dictate 设置</string>
-    <string name="dictate__floating_button_undo_summary_off">不显示撤销按钮。</string>
-    <string name="dictate__floating_button_undo_summary_on">听写完成后，按钮旁会出现撤销按钮，轻点一下即可删除已插入的文本。</string>
-    <string name="dictate__floating_button_undo_title">撤销按钮</string>
+    <string name="dictate__floating_button_side_buttons_title">额外按钮</string>
     <string name="dictate__mappings_add">添加映射</string>
     <string name="dictate__mappings_editor_title">映射</string>
     <string name="dictate__mappings_empty_summary">添加规则可在每条转录中自动替换字词或短语——精确匹配，不消耗 AI 令牌。</string>
@@ -1774,6 +1836,8 @@
     <string name="dictate__mappings_wholeword_summary">仅替换独立的字词，不替换较长词语中的匹配部分。</string>
     <string name="dictate__mappings_wholeword_title">仅整词匹配</string>
     <string name="dictate__wear_standalone_summary">将 API 密钥发送到手表，即使手机不在附近也能听写。</string>
+    <string name="dictate__wear_tether_notif_channel_name">手表听写</string>
+    <string name="dictate__wear_tether_notif_title">正在为手表转写…</string>
     <string name="dictate__wear_standalone_title">将密钥同步到手表</string>
     <string name="emoji__search__hint">搜索表情符号</string>
     <string name="emoji__row__open_panel">打开全部表情</string>
@@ -1804,9 +1868,9 @@
     <string name="dictate__audio_source_voice_recognition_summary">针对语音优化、处理更少 — 如果转录不准确请试试</string>
     <string name="dictate__audio_source_unprocessed">未处理（原始）</string>
     <string name="dictate__audio_source_unprocessed_summary">完全不处理；若手机不支持则回退到语音识别</string>
-    <string name="dictate__security_group">安全</string>
     <string name="dictate__trust_user_certs_title">信任用户证书</string>
     <string name="dictate__trust_user_certs_summary">信任你自己安装的 CA 证书，用于私有 CA 后的自托管端点。</string>
+    <string name="dictate__client_cert_title">客户端证书</string>
     <string name="dictate__stats_title">统计</string>
     <string name="dictate__stats_menu_summary">字数、节省时间、连续天数等</string>
     <string name="dictate__history_title">历史</string>
@@ -1886,7 +1950,8 @@
     <string name="dictate__promo_milestone_count">用 Dictate 达成 %s 次！🎉</string>
     <string name="dictate__promo_milestone_action">统计</string>
     <string name="dictate__reasoning_effort_title">推理力度</string>
-    <string name="dictate__reasoning_effort_off">关闭</string>
+    <string name="dictate__reasoning_effort_off">服务商默认</string>
+    <string name="dictate__reasoning_effort_none">不推理</string>
     <string name="dictate__reasoning_effort_off_summary">提供商默认 — 非推理模型请保持关闭</string>
     <string name="dictate__reasoning_effort_minimal">最小</string>
     <string name="dictate__reasoning_effort_minimal_summary">最快，思考最少</string>
@@ -1895,6 +1960,9 @@
     <string name="dictate__reasoning_effort_medium">中</string>
     <string name="dictate__reasoning_effort_medium_summary">思考与速度平衡</string>
     <string name="dictate__reasoning_effort_high">高</string>
+    <string name="dictate__reasoning_effort_xhigh">极高</string>
+    <string name="dictate__reasoning_effort_max">最大</string>
+    <string name="dictate__reasoning_effort_app_default">{name}（默认）</string>
     <string name="dictate__reasoning_effort_high_summary">思考最多，更慢</string>
     <string name="dictate__reasoning_effort_custom">自定义</string>
     <string name="dictate__action_save_audio">保存音频</string>
@@ -2202,6 +2270,103 @@
     <string name="apptour63__outro_eyebrow">这就是 6.3</string>
     <string name="apptour63__outro_title">弯路更少，键盘依旧</string>
     <string name="apptour63__outro_body">你的口述方式没有任何变化——自己的密钥、自己的服务器，或是设备上的模型。所有导览都能在 设置 › 关于 中重新查看。</string>
+    <string name="apptour64__cta_languages">选择语言</string>
+    <string name="apptour64__cta_providers">查看服务商</string>
+    <string name="apptour64__intro_eyebrow">Dictate 6.4</string>
+    <string name="apptour64__intro_title">在手机上翻译，符号由你安排</string>
+    <string name="apptour64__intro_body">用一种语言输入，输入框里出现的却是另一种语言——翻译就在这台设备上完成。两页符号都能放上你自己选的按键。此外还有新的服务商、一个好得多的离线模型、一个能把听写变成指令的词，以及对整个应用的一次隐私与安全审查。</string>
+    <string name="apptour64__translate_eyebrow">新功能：翻译</string>
+    <string name="apptour64__translate_title">不离开手机的翻译</string>
+    <string name="apptour64__translate_body">在智能栏中点按「翻译」，然后在它上方的输入框里打字——应用的输入框会随之填入译文。翻译由 Mozilla 的模型在这台设备上完成，支持 49 种语言，你输入的内容不会被发送到任何地方。按 Enter 会先填入完整的译文再发送，所以消息绝不会只译了一半就发出去。每种语言只需下载一次，列表会在下载前标出它的大小。</string>
+    <string name="apptour64__symbols_eyebrow">新功能：自己的符号</string>
+    <string name="apptour64__symbols_title">常用的符号，放在你想要的位置</string>
+    <string name="apptour64__symbols_body">在 键盘 › 自定义符号 中，两页符号都由你安排，每种语言都可以。在页面示意图里点按一个按键，选好它输入什么、长按时提供哪些符号，再拖动排好顺序。符号面板里有你的键盘上还没有的符号。在你改动任何按键之前，这些页面和内置的完全一样；排好的布局可以导出分享。</string>
+    <string name="apptour64__providers_eyebrow">服务商与离线模型</string>
+    <string name="apptour64__providers_title">新的服务商，更好的离线模型</string>
+    <string name="apptour64__providers_body">xAI 的 Grok 现在也能转写了，文件和实时都行，用的就是改写所用的同一把密钥。Scaleway 和 OVHcloud 让音频和文字都留在欧盟境内。离线方面，Parakeet Ultra 取代了 Parakeet TDT 0.6B v3：同样是 670 MB、同样支持 25 种语言，德语错误却少了 29%。如果你在用 v3，请在设备端模型列表中下载 Ultra，再删掉旧的——在此之前 v3 照常可用。另外，服务商列表现在只显示你在用的那些；其余的都在「添加服务商」里，还能搜索。</string>
+    <string name="apptour64__command_eyebrow">新功能：指令唤醒词</string>
+    <string name="apptour64__command_title">说出这个词，听写就成了指令</string>
+    <string name="apptour64__command_body">在「改写」中选一个词，比如「贾维斯」。以它开头的听写会作为实时指令执行：有选中的文本就作用于它，什么都没选就作为提问。只有第一个词算数，所以只是顺带提到它的句子会照常写下来。自动提示词现在也按预期工作了：它们总能拿到自己要处理的那段听写；而只由[方括号]括起来的文本构成的提示词，会原样追加到末尾，不再发给模型。</string>
+    <string name="apptour64__privacy_eyebrow">隐私与安全</string>
+    <string name="apptour64__privacy_title">整个应用，全面检查</string>
+    <string name="apptour64__privacy_body">Dictate 的每个部分都做了隐私与安全审查，发现的问题均已修复。在密码或 PIN 输入框里听写的内容不会进入历史记录，现在通过悬浮按钮也是如此。Android 的云备份只会以端到端加密的形式带走你的 API 密钥。「信任用户证书」现在按服务商账户分别设置，而不是一次对所有账户生效。</string>
+    <string name="apptour64__more_eyebrow">此外</string>
+    <string name="apptour64__more_title">6.4 的其他改动</string>
+    <string name="apptour64__more_body">一些较小的改动，写给想了解细节的人。不感兴趣的话，直接跳过即可。</string>
+    <string name="apptour64__more_typing">打字</string>
+    <string name="apptour64__more_typing_slips">建议现在能读懂手误：按到了旁边的键、两个字母前后颠倒、打到一半的词里有错。你想要的那个词出现得频繁多了，每次按键也更快。</string>
+    <string name="apptour64__more_typing_autocorrect">关闭「自动更正」后，更正仍会显示在建议栏中。这个开关只决定按空格时是否替换单词。</string>
+    <string name="apptour64__more_typing_glide">滑动输入能找到以带重音符号的字母开头或结尾的词——匈牙利语、俄语、芬兰语、波兰语、土耳其语等均适用。</string>
+    <string name="apptour64__more_typing_swipe">在字母上横向滑动不再切换语言——这多半是误触。地球键仍可切换，在「手势 &amp; 滑动输入」中也能把这个滑动找回来。</string>
+    <string name="apptour64__more_typing_punctuation">紧跟在自动更正之后的标点会占据它留下的空格；沿空格键滑动时也会停留在当前这一行。</string>
+    <string name="apptour64__more_typing_calculator">计算器在输入「=」之前就给出结果，点按结果即可补全这一行。</string>
+    <string name="apptour64__more_typing_size">键盘会按语言分别记住自己的大小。</string>
+    <string name="apptour64__more_typing_languages">南非荷兰语现已成为完整的键盘语言。新建布局只需选好语言——其余字段会自动填好。</string>
+    <string name="apptour64__more_dictation">听写</string>
+    <string name="apptour64__more_dictation_stop">停止一段仍在等待服务器的听写时，录音会被保留，随时可以重新发送。</string>
+    <string name="apptour64__more_dictation_timeout">连接卡住时，经过一次超时就会放弃，而不是四次；被服务商拒绝的请求也不会再重发。</string>
+    <string name="apptour64__more_dictation_live">实时听写中删掉的词会保持删除，连续两段听写之间也会加上空格。</string>
+    <string name="apptour64__more_dictation_hold">按住麦克风说话时：慢慢的一次点按仍算点按，按住不到一秒则会被丢弃。</string>
+    <string name="apptour64__more_dictation_talkback">TalkBack 能找到并按下麦克风，还会播报听写正在做什么。</string>
+    <string name="apptour64__more_clipboard">剪贴板与表情</string>
+    <string name="apptour64__more_clipboard_pins">置顶的剪贴内容现在排在底部，并有标签页可在各组之间跳转。「置顶项显示在上方」可以恢复原来的顺序。</string>
+    <string name="apptour64__more_clipboard_chips">复制的文本旁边那些链接、电子邮件和电话号码小标签现在可以关闭。</string>
+    <string name="apptour64__more_clipboard_emoji">表情行可以滚动，也会响应长按；表情搜索会显示两行。</string>
+    <string name="apptour64__more_elsewhere">悬浮按钮与手表</string>
+    <string name="apptour64__more_elsewhere_bubble">悬浮按钮可以等键盘出现后再显示，并会写入你点按的那个网页输入框。</string>
+    <string name="apptour64__more_elsewhere_watch">在手表上，听写会按输入框的要求结束——发送、搜索或打勾——可按需自动发送，等待时还会显示秒数。</string>
+    <string name="apptour64__outro_eyebrow">这就是 6.4</string>
+    <string name="apptour64__outro_title">更多在手机上完成，更多由你决定</string>
+    <string name="apptour64__outro_body">翻译和新的离线模型无需联网即可使用，其他一切仍按你的设置运行——自己的密钥、自己的服务器，或是设备上的模型。所有导览都能在 设置 › 关于 中重新查看。</string>
+    <string name="apptour65__intro_eyebrow">Dictate 6.5</string>
+    <string name="apptour65__intro_title">离线更少出错，服务商也有了备选</string>
+    <string name="apptour65__intro_body">Fluid Speech Pro 直接在手机上转写，错误更少。服务商无法连接时，会由另一家接管。悬浮按钮能处理长篇听写，各服务商带来了更新的模型，你的自定义词汇现在也能送达所有服务商。</string>
+    <string name="apptour65__pro_eyebrow">新的离线模型</string>
+    <string name="apptour65__pro_title">Fluid Speech Pro：错误更少，就在手机上</string>
+    <string name="apptour65__pro_body">Fluid Speech Pro 是一款新的设备端模型，支持 25 种欧洲语言。它的错误比 Parakeet Ultra 少约五分之一——德语中每百词错 4.7 个，而不是 5.7 个——速度却几乎没有变慢。在设备端模型列表中即可下载（729 MB）。Ultra 会保留并照常可用；如果想腾出空间，换用之后再删掉它即可。</string>
+    <string name="apptour65__fallback_eyebrow">新功能：回退</string>
+    <string name="apptour65__fallback_title">服务商无法连接时，由另一家接管</string>
+    <string name="apptour65__fallback_body">在 AI 服务商 › 转录 中，选择第二个服务商作为回退。如果主服务商无法连接——你处于离线状态，或家里的服务器宕机了——回退服务商会在几秒内接手这次听写，智能栏中的绕行图标会提示这一点。响应缓慢或返回错误的服务商仍会继续处理这次听写，因此不会重复付费。把设备端模型设为回退，即使在完全没有信号的地方也能听写。</string>
+    <string name="apptour65__floating_eyebrow">悬浮按钮</string>
+    <string name="apptour65__floating_title">用悬浮按钮进行长篇听写</string>
+    <string name="apptour65__floating_body">开启长篇听写后，悬浮按钮旁会出现「下一段」：你继续说话时，每一部分都会被转写，并显示在按钮旁的字幕里；停止时，完整的文本会填入输入框。按钮现在还能暂停，额外按钮可以在同一个列表里挑选。按住按钮会打开一个菜单，也能在其中切换转写语言。</string>
+    <string name="apptour65__providers_eyebrow">服务商</string>
+    <string name="apptour65__providers_title">更新的模型，自定义词汇处处可用</string>
+    <string name="apptour65__providers_body">ElevenLabs 现在使用 Scribe v3 转写，据 ElevenLabs 称，价格不变，错误减少 27%；已选择 v2 的账户会继续使用 v2。AssemblyAI 提供模型「dictation」：不到一秒就能得到整理好的文本，去掉了口头禅和说错重来的部分，价格约为三倍。此外，你的自定义词汇会通过每个服务商为此提供的字段送达，实时转录也包括在内。Deepgram、AssemblyAI 和 ElevenLabs 会为此稍微多收一点费用。</string>
+    <string name="apptour65__more_title">6.5 的其他改动</string>
+    <string name="apptour65__more_dictation_midsentence">插入到句子中间的听写会以小写字母开头并省略句号，人名等专有名词仍保留大写。</string>
+    <string name="apptour65__more_dictation_fullstop">「输出」中新增开关「省略句末句号」：听写只有一句话时，不加句号。</string>
+    <string name="apptour65__more_dictation_ondevice">设备端转写会在你还在说话时就加载模型，因此停止后文字出现得更快。</string>
+    <string name="apptour65__more_dictation_share">分享到 Dictate 的录音有了单独的语言选择，并会记住供下次使用。</string>
+    <string name="apptour65__more_dictation_voiceinput">作为 Android 的语音输入，Dictate 在任何语言的手机上都能被找到，会响应每一个发出请求的应用，也不会被按钮式导航栏挡住。</string>
+    <string name="apptour65__more_providers">服务商</string>
+    <string name="apptour65__more_providers_reasoning">「推理力度」现在在每个服务商中单独设置，只提供其模型接受的值。你之前的选择会改为最接近的那一项。</string>
+    <string name="apptour65__more_providers_luna">由于 OpenAI 将在一月关闭 GPT-4 系列模型，OpenAI 的改写默认改用 GPT-6 Luna。</string>
+    <string name="apptour65__more_providers_gemini">Gemini 的实时转录在停顿后不再重复之前的文字，并会执行你说出的指令，比如「写得正式一点」。</string>
+    <string name="apptour65__more_providers_thinking">Gemini 的聊天模型可以按你选择的思考等级进行转写。</string>
+    <string name="apptour65__more_providers_models">AssemblyAI 现在默认使用 Universal-3.5 Pro，Soniox 默认使用 stt-async-v6。</string>
+    <string name="apptour65__more_providers_azure">Azure 会按原话写出脏话，而不是用星号代替。</string>
+    <string name="apptour65__more_providers_network">代理现在也会传输实时转录和模型列表；服务商账户还可以出示客户端证书，用于位于 Cloudflare Access 之后的服务器。</string>
+    <string name="apptour65__more_providers_ownserver">提示词和分享的录音现在也能配合无需密钥的自建服务器使用。</string>
+    <string name="apptour65__more_prompts">提示词</string>
+    <string name="apptour65__more_prompts_instruction">「自动格式化」会遵循你写下的改写指令。</string>
+    <string name="apptour65__more_prompts_question">提示词会处理听写出的提问本身，而不是去回答它。</string>
+    <string name="apptour65__more_prompts_field">未选中任何内容时，提示词会作用于整个输入框；如果应用不肯交出输入框的内容，也会明确告知。</string>
+    <string name="apptour65__more_typing_polish">波兰语建议会补回人们常省略的字母：ą、ć、ę、ł、ń、ó、ś、ź、ż。</string>
+    <string name="apptour65__more_typing_addresses">电子邮件地址和带点的名称会按你输入的原样出现在建议栏中。</string>
+    <string name="apptour65__more_typing_inside">光标位于单词中间时选择建议，会替换整个单词。</string>
+    <string name="apptour65__more_typing_enter">长按 Enter 会发送真正的 Enter 键，方便在终端中使用。</string>
+    <string name="apptour65__more_settings">备份与设置</string>
+    <string name="apptour65__more_settings_backup">备份现在可以包含你的 API 密钥，并用密码锁定。恢复时会合并数据而不产生重复，并且只清除你勾选的内容。</string>
+    <string name="apptour65__more_settings_prompts">保存的提示词会随 Android 自带的备份和换机迁移一起转移。</string>
+    <string name="apptour65__more_settings_help">设置主页上的「帮助」一行会打开新的用户指南。</string>
+    <string name="apptour65__more_settings_chinese">感谢一位贡献者，Dictate 现已支持繁体中文（台湾）。</string>
+    <string name="apptour65__sayova_eyebrow">来自 Dictate 的开发者</string>
+    <string name="apptour65__sayova_title">SayOVA：你手表上的 AI 助手</string>
+    <string name="apptour65__sayova_body">直接在 Wear OS 手表上与 Google Gemini 或 OpenAI 对话：自然地说话，随时可以打断，它回答时还能同步阅读文字。SayOVA 可以在 21 种语言之间口译，还能设定计时器、保存笔记，并在手机上准备好消息。和 Dictate 一样，它使用你自己的 API 密钥，无需账户。</string>
+    <string name="apptour65__outro_eyebrow">这就是 6.5</string>
+    <string name="apptour65__outro_title">无论在哪里听写，都更稳定</string>
+    <string name="apptour65__outro_body">Fluid Speech Pro 无需联网即可使用，你的服务器不在线时由回退服务商顶上，其他一切仍按你的设置运行——自己的密钥、自己的服务器，或是设备上的模型。所有导览都能在 设置 › 关于 中重新查看。</string>
     <string name="changelog__v5_0_0">• 新增：滑动输入 — 在按键上滑动即可输入整个单词，配有按需下载的分语言词典。 👆\n• 新增：单词建议与自动更正 — 拼写错误会自动更正，你输入的原词只需一按即可取回。 ✨\n• 新增：实时转录 — 说话时即可看到文字出现，支持 OpenAI、Deepgram、Soniox、AssemblyAI 和 ElevenLabs。 ⚡\n• 新增：又添三家转录服务商 — ElevenLabs Scribe、Deepgram 和 AssemblyAI。 ☁️\n• 新增：经典听写布局 — Dictate 3 的无键盘语音界面回归，可锁定或一滑即达。 🎙️\n• 新增：社区提示词库 — 浏览并分享改写提示词。 📚\n• 新增：带里程碑的听写统计。 📊\n• 新增：离线模型 NVIDIA Parakeet，以及跳过空录音的静音过滤器。 📴\n• 更多：更稳定的悬浮按钮、推理强度控制、触觉反馈、全新的 E-Reader 主题以及数十项修复。 🛠️</string>
     <string name="media__tab__gifs">GIFs</string>
     <string name="prefs__media__gif__title">GIFs</string>
@@ -2216,6 +2381,11 @@
     <string name="prefs__media__gif_setup__step3">复制你的密钥并粘贴到下方的字段中。</string>
     <string name="prefs__media__gif_setup__open_klipy">打开 KLIPY 合作伙伴面板</string>
     <string name="prefs__media__gif_setup__key_label">KLIPY API 密钥</string>
+    <string name="prefs__media__gif_content_filter">安全搜索</string>
+    <string name="prefs__media__gif_content_filter__high">严格</string>
+    <string name="prefs__media__gif_content_filter__medium">中等</string>
+    <string name="prefs__media__gif_content_filter__low">宽松</string>
+    <string name="prefs__media__gif_content_filter__off">关闭</string>
     <string name="prefs__media__gif_setup__privacy_note">只有在 GIF 面板打开时，你的搜索词才会发送给 KLIPY — 听写过程中绝不发送。</string>
     <string name="gif__search_placeholder">搜索 KLIPY</string>
     <string name="gif__powered_by">由 KLIPY 提供支持</string>
@@ -2223,6 +2393,10 @@
     <string name="gif__error">无法加载 GIF。请检查你的网络连接和 API 密钥。</string>
     <string name="gif__setup_needed">在设置中添加免费的 KLIPY API 密钥以搜索 GIF</string>
     <string name="gif__setup_needed_action">设置 GIF 搜索</string>
+    <string name="gif__search_off">GIF 搜索已关闭</string>
+    <string name="quick_action__forward_delete__tooltip">删除光标后的字符</string>
+    <string name="dictate__error_no_rewording_model">请为 %1$s 选择改写模型</string>
+    <string name="dictate__model_placeholder_required">必填：选择或输入模型</string>
     <string name="gif__copied_to_clipboard">GIF 已复制到剪贴板 — 长按即可粘贴</string>
     <string name="gif__insert_failed">无法插入 GIF</string>
     <string name="quick_action__ime_ui_mode_gif">GIF</string>
@@ -2319,6 +2493,25 @@
     <string name="dictate__action_top_up">充值额度</string>
     <string name="dictate__promo_low_credit_message">额度快用完了。</string>
     <string name="dictate__promo_low_credit_action">充值</string>
+    <string name="dictate__promo_sayova_message">新应用：手表上的 AI 助手</string>
+    <string name="dictate__promo_sayova_action">了解</string>
+    <string name="about__more_apps__title">更多应用</string>
+    <string name="about__more_apps__summary">适用于手表的 SayOVA 和 TunerToGo</string>
+    <string name="about__more_apps__tunertogo_tagline">适用于 Wear OS 的乐器调音器</string>
+    <string name="about__more_apps__tunertogo_description">精准的调音器始终戴在手腕上，拿起乐器即可使用。</string>
+    <string name="about__more_apps__tunertogo_feature_instruments">支持吉他、贝斯、尤克里里、小提琴等，自动识别琴弦</string>
+    <string name="about__more_apps__tunertogo_feature_chromatic">半音阶模式适用于其他所有乐器和人声</string>
+    <string name="about__more_apps__tunertogo_feature_vibration">琴弦调准时短促振动，视线无需离开弦钮</string>
+    <string name="about__more_apps__tunertogo_feature_privacy">无网络访问、无广告：声音在手表上分析，绝不保存</string>
+    <string name="about__more_apps__tunertogo_requirements">需要配备麦克风、搭载 Wear OS 3 或更高版本的手表。无需手机应用。</string>
+    <string name="about__more_apps__intro">同样来自 Dictate 的开发者 DevEmperor：</string>
+    <string name="about__more_apps__sayova_tagline">适用于 Wear OS 的 AI 语音助手</string>
+    <string name="about__more_apps__sayova_description">直接在手表上与 Google Gemini 或 OpenAI 对话：自然开口，随时打断，一边听回答一边阅读文字。</string>
+    <string name="about__more_apps__sayova_feature_interpreter">支持 21 种语言的口译，双方内容均以文字显示</string>
+    <string name="about__more_apps__sayova_feature_tasks">设置计时器和闹钟、保存笔记、搜索网络</string>
+    <string name="about__more_apps__sayova_feature_phone">在手机上准备好消息、日程和路线，由您亲自发送</string>
+    <string name="about__more_apps__sayova_feature_privacy">使用您自己的 API 密钥：无需账号，无跟踪，开源</string>
+    <string name="about__more_apps__sayova_requirements">需要配备麦克风、搭载 Wear OS 3 或更高版本的手表，以及 Google Gemini 或 OpenAI 的 API 密钥。使用费用由您的服务商收取。</string>
     <string name="prefs__media__sticker__title">贴纸</string>
     <string name="prefs__media__sticker_folder__title">贴纸文件夹</string>
     <string name="prefs__media__sticker_folder__summary_unset">选择一个存放你自己图片的文件夹</string>
@@ -2386,8 +2579,8 @@
     <string name="sticker__source_hint">这些只是起点，不是保证 — 文件夹不存在时，选择器会照常打开。像三星键盘这类把贴纸留给自己的应用，只能分享到 Dictate。</string>
     <string name="sticker__import_progress">正在复制 {done} / {total}</string>
     <string name="sticker__import_cancel">点按即可停止。已复制的会保留。</string>
-    <string name="sticker__refused_declares_nothing">此应用不接受来自键盘的图片 — 已复制到剪贴板，长按即可粘贴</string>
-    <string name="sticker__refused_accepts_only">此应用只接受 {accepted}，而这个贴纸是 {own} — 已复制到剪贴板，长按即可粘贴</string>
+    <string name="sticker__refused_declares_nothing">已复制 — 长按即可粘贴。此应用不接受来自键盘的图片。</string>
+    <string name="sticker__refused_accepts_only">已复制 — 长按即可粘贴。此应用只接受 {accepted}，而这个贴纸是 {own}。</string>
     <string name="sticker__move_to_pack">移动到贴纸包</string>
     <string name="sticker__pack_none">不属于任何包</string>
     <string name="sticker__move_failed">无法移动该贴纸</string>

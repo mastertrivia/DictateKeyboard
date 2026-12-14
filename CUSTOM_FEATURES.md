@@ -24,6 +24,25 @@ Do not squash custom history. Conflicts on files listed below must be resolved b
 choice (keep custom, take upstream, or combine) — never by silently dropping
 custom work.
 
+## Sync status (2026-12-14): upstream/main merged
+
+The developer's `main` changed heavily since the last sync (rewording reasoning moved into each
+provider account, `PromptReasoning`, #447 realtime tail watch with its own full-recording fallback,
+spoken command trigger `CommandTrigger`, proxy/client-certificate settings, R8 for release).
+
+This sync followed the fork rule **developer wins on a conflict**. What that cost this fork:
+
+- Gemini realtime tail recovery (`coveredAudioSeconds` / `RealtimeCoverage`) is gone: upstream
+  replaced it with `RealtimeTailWatch` plus its own batch fallback.
+- Realtime voice-edit (`editInstruction`, `flushModelTurn`, `RealtimeClient.open(editInstruction =)`) is
+  gone: upstream's `RealtimeClient` no longer has that hook. `RealtimeClient.kt` and
+  `RealtimeTranscription.kt` are now exactly upstream's files.
+- Gboard-style voice commands (`RamblerDefaults.classifyVoiceCommand`) and the `warmUpRealtime`
+  transport warm-up are gone: upstream ships `CommandTrigger` instead, and has no `RealtimeClient.warmUp`.
+
+The Rambler cleanup pass inside `postProcessTranscript` also went with the conflict: upstream's
+new transcript chain (`appendAutoApplySnippets`, `TranscriptHandover`) replaced that function body.
+
 ## Custom features retained on main
 
 ### 1. Basic Voice Typing

@@ -15,11 +15,24 @@ Derived from the OPUS OpenSubtitles frequency lists.
   - OPUS — the open parallel corpus: https://opus.nlpl.eu
   - Please cite: P. Lison & J. Tiedemann (2016), "OpenSubtitles2016: Extracting
     Large Parallel Corpora from Movie and TV Subtitles", LREC 2016.
-For Hindi, Tamil and Urdu, where subtitle data alone is too sparse, word counts from
-the Leipzig Corpora Collection (CC BY, cited in section 2 below) are merged in.
+For Afrikaans, Hindi, Tamil and Urdu, where subtitle data alone is too sparse, word counts
+from the Leipzig Corpora Collection (CC BY, cited in section 2 below) are merged in.
 Casing was restored, and corpus noise filtered out, using Hunspell dictionaries as a
-build-time oracle only (github.com/wooorm/dictionaries and, for Arabic and the Indic
-languages, github.com/LibreOffice/dictionaries); their word lists are not redistributed.
+build-time oracle only (github.com/wooorm/dictionaries and, for Afrikaans, Arabic and the
+Indic languages, github.com/LibreOffice/dictionaries); their word lists are not
+redistributed. Where the Afrikaans one accepts a name in lowercase, the casing the Leipzig
+corpus writes it in mid-sentence was used instead. The bundled English list, which comes from
+upstream FlorisBoard, had its casing restored the same way with the SCOWL-based Hunspell
+en_US and en_GB dictionaries (wordlist.aspell.net) and the casing the Leipzig English web
+corpus (eng-com_web-public_2018_1M, cited in section 2 below) writes words in mid-sentence;
+ime/dict/en_case_mixed.txt, the words that corpus writes with a capital about as often as
+without, comes from the same count. The Croatian list had its names re-cased the same way
+from the Leipzig Croatian news corpus (hrv_news_2020_1M, cited in section 2 below), which also
+gave ime/dict/hr_case_mixed.txt. The other ime/dict/<lang>_case_mixed.txt files (Danish,
+German, Esperanto, Spanish, French, Indonesian, Italian, Lithuanian, Dutch, Nynorsk, Polish,
+Portuguese, Romanian, Russian, Slovenian) come from the same count over the Leipzig package
+each language's context tables use (cited in section 2 below). For Polish, the Leipzig word counts also
+decide which spellings without diacritics are words of their own.
 
 
 2. Word-pair and word-triple frequency data for context (autocorrect Tier 2, prediction)
@@ -47,6 +60,19 @@ One-shot models — these transcribe after you stop speaking:
     https://github.com/openai/whisper
   - Parakeet Ultra — a post-train of NVIDIA Parakeet TDT 0.6B v3 covering the same 25 European
     languages, © moondream, licensed CC BY 4.0. https://huggingface.co/moondream/parakeet-ultra
+  - Fluid Speech Pro by FluidVoice — a post-train of Parakeet Ultra and NVIDIA Parakeet TDT 0.6B v3
+    covering the same 25 European languages, © FluidVoice, licensed CC BY 4.0.
+    https://huggingface.co/FluidVoice-Labs/fluid-speech-pro
+    Repacked from FluidVoice's ONNX build: weights unchanged, int8 compute switched on and the
+    external weight files inlined.
+  - Cohere Transcribe 2 Nano (English, German, French, Spanish, Italian, Portuguese, Dutch,
+    Japanese, Korean, Vietnamese) — © Cohere Labs, Apache-2.0.
+    https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano
+    ONNX conversion with 4-bit weights by whisperian (Apache-2.0),
+    https://huggingface.co/whisperian/cohere-transcribe-2.0-nano-onnx ; sherpa-onnx graph layout by
+    Sporer (Apache-2.0), https://huggingface.co/Sporer/sherpa-onnx-cohere-transcribe-2.0-nano-int4 .
+    Repacked with the external weight files inlined, and the decoder's 4-bit weights copied into both
+    of its branches so that it loads on ARM64; weights unchanged.
   - Parakeet TDT 0.6B v3 — © NVIDIA, licensed CC BY 4.0.
     https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3
   - Parakeet TDT 110M (English) — © NVIDIA, licensed CC BY 4.0.
@@ -57,7 +83,7 @@ One-shot models — these transcribe after you stop speaking:
     https://huggingface.co/nvidia/stt_de_fastconformer_hybrid_large_pc
   - Canary 180M Flash — © NVIDIA, licensed CC BY 4.0.
     https://huggingface.co/nvidia/canary-180m-flash
-  - GigaAM v2 and v3 Russian — © Salute Devices / GigaChat Team, MIT License.
+  - GigaAM v2 and v3 Russian, GigaAM v4 Russian and English — © Salute Devices / GigaChat Team, MIT License.
     https://github.com/salute-developers/GigaAM
   - Dolphin base (40 Eastern languages: Hindi, Arabic, Persian, Thai, Vietnamese, Indonesian,
     Bengali, Tamil, Urdu and more) — © DataoceanAI and Tsinghua University, Apache-2.0.
@@ -89,8 +115,9 @@ Streaming models — these transcribe live, while you are still speaking:
 5. Model runtime and conversions
 ---------------------------------
 
-The ONNX (int8) exports of every model above, and the on-device inference runtime, come from the
-sherpa-onnx / k2-fsa project, Apache-2.0. https://github.com/k2-fsa/sherpa-onnx
+The ONNX (int8) exports of the models above, except where an entry names its own conversion, and the
+on-device inference runtime come from the sherpa-onnx / k2-fsa project, Apache-2.0.
+https://github.com/k2-fsa/sherpa-onnx
 Inference runs through ONNX Runtime, © Microsoft, MIT License. https://onnxruntime.ai
 
 All of the above permit redistribution; the files are mirrored on the project's own GitHub release
@@ -98,7 +125,7 @@ for a stable, project-controlled source.
 
 6. Emoji names and keywords (emoji search, emoji suggestions)
 -------------------------------------------------------------
-Files: ime/media/emoji/annotations/<lang>.txt  (bundled, ~50 languages)
+Files: ime/media/emoji/annotations/<lang>.txt  (bundled, 51 languages)
 
 The searchable name and keywords of every emoji, in each language, come from the Unicode Common
 Locale Data Repository (CLDR v48), both the curated and the derived annotation sets.

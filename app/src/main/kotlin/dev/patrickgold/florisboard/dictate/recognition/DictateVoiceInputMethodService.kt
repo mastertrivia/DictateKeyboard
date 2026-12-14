@@ -14,6 +14,7 @@ import android.content.res.Configuration
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.inputmethodservice.InputMethodService
+import android.text.InputType
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
@@ -24,10 +25,13 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.compose.ui.graphics.Color as ComposeColor
 import androidx.compose.ui.graphics.toArgb
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.dictate.DictateController
 import dev.patrickgold.florisboard.dictate.ui.AudioReactiveCloudOrbView
+import dev.patrickgold.florisboard.ime.keyboard.IncognitoMode
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -144,6 +148,22 @@ class DictateVoiceInputMethodService : InputMethodService() {
             setBackgroundColor(bgColor)
             minimumHeight = dp(300)
             setPadding(dp(16), dp(20), dp(16), dp(40))
+            // From Android 15 the IME window is edge to edge, so a 3- or 2-button navigation bar (~48 dp) sat on
+            // "Tap to send" and the error buttons, which the fixed 40 dp only cleared for the gesture pill (#495).
+            // The main keyboard pads with safeDrawingPadding(); this is the same for a plain view. Never less
+            // than the old 40 dp, so a version that reports no inset looks as before.
+            ViewCompat.setOnApplyWindowInsetsListener(this) { view, insets ->
+                val bars = insets.getInsets(
+                    WindowInsetsCompat.Type.navigationBars() or WindowInsetsCompat.Type.displayCutout(),
+                )
+                view.setPadding(
+                    dp(16) + bars.left,
+                    dp(20),
+                    dp(16) + bars.right,
+                    maxOf(dp(40), dp(20) + bars.bottom),
+                )
+                insets
+            }
             addView(orbBox, LinearLayout.LayoutParams(dp(200), dp(200)))
             addView(status, LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -169,7 +189,8 @@ class DictateVoiceInputMethodService : InputMethodService() {
         showCapturing(R.string.dictate__voice_input_listening)
         val s = CoroutineScope(Dispatchers.Main + Job())
         scope = s
-        session = RecognitionSession(applicationContext, host).also { it.start() }
+        session = RecognitionSession(applicationContext, host, sensitiveField = keepsOutOfHistory(info))
+            .also { it.start() }
         s.launch { DictateController.audioLevel.collect { orb?.setLevel(it) } }
         s.launch { DictateController.state.collect { updateUi(it) } }
     }
@@ -177,6 +198,31 @@ class DictateVoiceInputMethodService : InputMethodService() {
     override fun onFinishInputView(finishing: Boolean) {
         endSession()
         super.onFinishInputView(finishing)
+    }
+
+    /**
+     * Whether the caller's field is one the keyboard would keep out of the history (#383): a password or
+     * PIN field, or an incognito one by the user's incognito setting. This is the one voice-input path
+     * that sees its field, so it applies the keyboard's rule.
+     */
+    private fun keepsOutOfHistory(info: EditorInfo?): Boolean {
+        if (info == null) return false
+        val variation = info.inputType and InputType.TYPE_MASK_VARIATION
+        val password = when (info.inputType and InputType.TYPE_MASK_CLASS) {
+            InputType.TYPE_CLASS_TEXT -> variation == InputType.TYPE_TEXT_VARIATION_PASSWORD ||
+                variation == InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD ||
+                variation == InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD
+            InputType.TYPE_CLASS_NUMBER -> variation == InputType.TYPE_NUMBER_VARIATION_PASSWORD
+            else -> false
+        }
+        val incognito = when (prefs.suggestion.incognitoMode.get()) {
+            IncognitoMode.FORCE_OFF -> false
+            IncognitoMode.FORCE_ON -> true
+            IncognitoMode.DYNAMIC_ON_OFF ->
+                info.imeOptions and EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING != 0 ||
+                    prefs.suggestion.forceIncognitoModeFromDynamic.get()
+        }
+        return password || incognito
     }
 
     override fun onDestroy() {

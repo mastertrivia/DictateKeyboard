@@ -6,7 +6,8 @@
 
 ### Speak instead of type — in any app.
 
-A powerful Whisper AI keyboard for dictation, real-time transcription and typing.
+A powerful AI keyboard for dictation, real-time transcription and typing — with Whisper and many
+more speech engines, in the cloud or on your phone.
 
 <p>
   <a href="https://dictatekeyboard.com"><img alt="Website" src="https://img.shields.io/badge/website-dictatekeyboard.com-30B7E6?labelColor=1b1e2b&logo=googlechrome&logoColor=white"></a>
@@ -34,13 +35,6 @@ A powerful Whisper AI keyboard for dictation, real-time transcription and typing
 
 ---
 
-> **Note:** This is a complete rebuild of Dictate as a full, standalone keyboard on top of
-> [**FlorisBoard**](https://github.com/florisboard/florisboard), replacing the original Java
-> app that powered Dictate v1–v3. The previous Java codebase is preserved on the
-> [`legacy-java`](https://github.com/DevEmperor/Dictate/tree/legacy-java) branch.
-
----
-
 ## 🎬 See it in action
 
 <table>
@@ -63,16 +57,16 @@ A powerful Whisper AI keyboard for dictation, real-time transcription and typing
 
 <table>
   <tr>
-    <td><img src="img/banner_01_en-EN.png" width="175"></td>
-    <td><img src="img/banner_02_en-EN.png" width="175"></td>
-    <td><img src="img/banner_07_en-EN.png" width="175"></td>
-    <td><img src="img/banner_04_en-EN.png" width="175"></td>
+    <td><img src="img/banner_01_en-EN.png" width="175" alt="Dictating into a note: the keyboard shows the running recording time"></td>
+    <td><img src="img/banner_02_en-EN.png" width="175" alt="The dictated paragraph in the note, punctuated automatically"></td>
+    <td><img src="img/banner_07_en-EN.png" width="175" alt="The floating dictation button recording in a note, above the keyboard"></td>
+    <td><img src="img/banner_04_en-EN.png" width="175" alt="The AI prompts panel, with the paragraph translated into French"></td>
   </tr>
   <tr>
-    <td><img src="img/banner_03_en-EN.png" width="175"></td>
-    <td><img src="img/banner_05_en-EN.png" width="175"></td>
-    <td><img src="img/banner_06_en-EN.png" width="175"></td>
-    <td><img src="img/banner_08_en-EN.png" width="175"></td>
+    <td><img src="img/banner_03_en-EN.png" width="175" alt="The AI providers screen, with one provider for transcription and another for rewording"></td>
+    <td><img src="img/banner_05_en-EN.png" width="175" alt="Editing a custom rewording prompt"></td>
+    <td><img src="img/banner_06_en-EN.png" width="175" alt="The keyboard in light mode, with its tool panel: clipboard, emoji, floating button, one-handed mode"></td>
+    <td><img src="img/banner_08_en-EN.png" width="175" alt="Dictating on a Wear OS watch"></td>
   </tr>
 </table>
 
@@ -84,19 +78,16 @@ A powerful Whisper AI keyboard for dictation, real-time transcription and typing
 (for a small fee that supports continued development), giving you easy installation and free
 lifetime updates. Just tap the badge above or [this link](https://play.google.com/store/apps/details?id=net.devemperor.dictate&referrer=utm_source%3Dgithub%26utm_medium%3Dintro_link%26utm_campaign%3Dreadme).
 
-> **Existing users:** the new keyboard keeps the same app identity and signing key, so your
-> settings carry over on update — no reinstall, no lost configuration.
-
 <br>
 
 ## ✨ What is Dictate?
 
-**Dictate** is an easy-to-use keyboard for transcribing and dictating. It uses
-[OpenAI Whisper](https://openai.com/index/whisper/) in the background, which delivers
-extremely accurate results for
-[many different languages](https://platform.openai.com/docs/guides/speech-to-text/supported-languages),
-complete with punctuation — plus custom AI rewording powered by leading models from OpenAI,
-Google Gemini and many other providers.
+**Dictate** is an easy-to-use keyboard for transcribing and dictating. The speech engine is
+yours to choose — OpenAI's [Whisper](https://openai.com/index/whisper/) and newer transcription
+models, Google Gemini, Deepgram, Soniox, ElevenLabs and many more, or a model that runs on the
+phone itself — with accurate results in over a hundred languages, complete with punctuation —
+plus custom AI rewording powered by leading models from OpenAI, Anthropic, Google Gemini and many
+other providers.
 
 Instead of pecking at keys, just tap the microphone — or hold it like a voice message and
 let go to send — and watch your words appear in real time as clean, formatted text in any
@@ -109,15 +100,18 @@ dictate straight into apps while another keyboard is open.
 There are four ways to power it, and you pick one during setup: **your own API key** with the
 provider of your choice, **a server of your own**, **a model on the device** with no network at
 all, or **prepaid credit** if you would rather not deal with any of that. The first three cost
-Dictate nothing and are not going anywhere.
+Dictate nothing and are not going anywhere. They also combine: name a second one as the fallback,
+and it takes over whenever the first cannot be reached — a server at home, say, with a cloud
+provider or the phone itself for when you are out.
 
 <br>
 
 ## 🎤 Features
 
-- **Voice dictation with Whisper AI** — highly accurate speech-to-text in over a hundred languages, with automatic punctuation. It's so sensitive you can literally *whisper* and still get a clean transcription.
+- **Voice dictation with the engine you choose** — Whisper, Gemini, Deepgram, Soniox, ElevenLabs and more: highly accurate speech-to-text in over a hundred languages, with automatic punctuation. It's so sensitive you can literally *whisper* and still get a clean transcription.
 - **Push to talk** — hold the mic key and speak, let go and it's sent, like a voice message. Slide left to throw the recording away, drag up to lock it hands-free. A quick tap still works the way it always did.
 - **Use Dictate from any keyboard** — Dictate registers as a system-wide voice input, so the mic key in other keyboards and apps can transcribe through Dictate, with your provider, prompts and on-device models. No accessibility permission needed, so it also works in apps that block it.
+- **Dictation with a screen reader** — TalkBack finds the mic and the other Smartbar buttons by name and presses them with a double tap. Transcribing, rewording, retries and errors are read out, and the start of a recording is felt as a vibration rather than spoken over your first words. Typing on the letter keys with a screen reader is not there yet.
 - **Real-time transcription** — watch your words appear live as you speak, streaming from OpenAI, Google Gemini, Deepgram, Soniox, AssemblyAI, ElevenLabs or xAI. Deepgram's **Flux** models decide for themselves when a turn has ended instead of waiting out a silence timer.
 - **On-device transcription — now live, too** — dictate completely offline with a downloadable model: no internet needed and nothing ever leaves your phone. Streaming models write as you speak in ten languages, and for one-shot accuracy there is Whisper, NVIDIA Parakeet (25 European languages), Canary (English, German, French and Spanish in a third of the space) and models specialised in English, German, Russian or Chinese — German and English among them at around 140 MB, with their own punctuation. **Dolphin** adds 40 Eastern languages — Hindi, Arabic, Persian, Thai, Vietnamese, Bengali, Tamil, Urdu and more — in 105 MB, where Whisper answers Hindi in the wrong script. Hold the send button to run just one dictation locally without switching providers, and models free their memory again when idle. Models keep downloading in the background even if you leave the app.
 - **Share a voice message and read it** — Dictate is in the share sheet for audio and video, so a voice message from any app can be handed straight to it. A screen opens and starts transcribing by itself; the result is searchable, and long files are handled in pieces rather than turned away.
@@ -153,26 +147,40 @@ Dictate nothing and are not going anywhere.
   - Emoji keyboard with search in **51 languages** — look for "heart", "心" or "قلب" and land on the same emoji — plus **emoji suggestions while you type** in about fifty languages and an optional row of your pinned and recent emojis
   - A searchable clipboard that offers what you just copied, tracking parameters stripped from pasted links, an inline calculator, a selection counter, jumps to the start and end of the field, and an incognito mode that remembers nothing
   - A **text editing panel** — a cursor pad that repeats when held, a *Select* key that turns the arrows into a selection, and cut/copy/paste next to them, so fixing a typo in the middle of a paragraph does not mean aiming at it with a fingertip
+  - **Your own symbol pages** — put the symbols you actually use on both symbol pages, each key with long presses of your choosing: tap a key in a picture of the page, pick from a palette or paste anything, an e-mail address included. A layout can be shared as a file and travels in the backup with your settings
   - One-handed / compact mode, a **split keyboard** for two thumbs on a tablet or an unfolded foldable, gesture actions, customizable key sound & haptic feedback
 - **Privacy-respecting by design** — no tracking, and your audio goes only to the provider you configure. Choose a key, a server of your own or an on-device model and Dictate never talks to us at all; choose Dictate Cloud and nothing you say or write is stored on the way through.
 
 <p align="center"><i>Bring your own API key — Dictate works with:</i></p>
 <p align="center">
+  <b>Dictation &amp; rewording</b><br>
   <img alt="OpenAI" src="https://img.shields.io/badge/OpenAI-412991?logo=openai&logoColor=white">
   <img alt="Google Gemini" src="https://img.shields.io/badge/Google%20Gemini-4285F4?logo=googlegemini&logoColor=white">
   <img alt="Groq" src="https://img.shields.io/badge/Groq-F55036">
+  <img alt="xAI" src="https://img.shields.io/badge/xAI-000000?logo=x&logoColor=white">
+  <img alt="Mistral" src="https://img.shields.io/badge/Mistral-FA520F">
+  <img alt="OpenRouter" src="https://img.shields.io/badge/OpenRouter-6467F2">
+  <img alt="Scaleway" src="https://img.shields.io/badge/Scaleway-4F0599">
+  <img alt="OVHcloud" src="https://img.shields.io/badge/OVHcloud-123F6D">
+  <img alt="SiliconFlow" src="https://img.shields.io/badge/SiliconFlow-7C3AED">
+</p>
+<p align="center">
+  <b>Dictation only</b><br>
   <img alt="Deepgram" src="https://img.shields.io/badge/Deepgram-13EF93?labelColor=101820">
   <img alt="AssemblyAI" src="https://img.shields.io/badge/AssemblyAI-5D5DFF">
   <img alt="ElevenLabs" src="https://img.shields.io/badge/ElevenLabs-111111">
   <img alt="Soniox" src="https://img.shields.io/badge/Soniox-2A6DF4">
   <img alt="Azure Speech" src="https://img.shields.io/badge/Azure%20Speech-0078D4?logo=microsoftazure&logoColor=white">
-  <img alt="xAI" src="https://img.shields.io/badge/xAI-000000?logo=x&logoColor=white">
-  <img alt="Mistral" src="https://img.shields.io/badge/Mistral-FA520F">
-  <img alt="OpenRouter" src="https://img.shields.io/badge/OpenRouter-6467F2">
-  <img alt="Anthropic" src="https://img.shields.io/badge/Anthropic-D97757?logo=anthropic&logoColor=white">
-  <img alt="Ollama" src="https://img.shields.io/badge/Ollama-111111?logo=ollama&logoColor=white">
-  <img alt="and more" src="https://img.shields.io/badge/%2B%20more-30B7E6">
 </p>
+<p align="center">
+  <b>Rewording only</b><br>
+  <img alt="Anthropic" src="https://img.shields.io/badge/Anthropic-D97757?logo=anthropic&logoColor=white">
+  <img alt="DeepSeek" src="https://img.shields.io/badge/DeepSeek-4D6BFE">
+  <img alt="Together AI" src="https://img.shields.io/badge/Together%20AI-0F6FFF">
+  <img alt="DeepInfra" src="https://img.shields.io/badge/DeepInfra-111111">
+  <img alt="Ollama" src="https://img.shields.io/badge/Ollama-111111?logo=ollama&logoColor=white">
+</p>
+<p align="center"><i>…or a server of your own, or a model on the phone that needs no key at all.</i></p>
 
 <br>
 
@@ -194,14 +202,20 @@ vLLM, or something you wrote yourself. Nothing is hardcoded about it:
 
 Two things worth knowing: **`localhost` means the phone, not the machine your server runs on** —
 use its address on your network. And if your server also speaks the OpenAI *realtime* protocol
-under `/v1/realtime`, switch on **Realtime** in the same editor to dictate live.
+under `/v1/realtime`, switch on **Real-time streaming** in the same editor to dictate live.
+
+**A server that sleeps between jobs** — a GPU machine woken on demand, or one that unloads its
+model when idle — can be told so: switch on **Wake up early**, and Dictate sends it an empty
+`/models` request as soon as it knows the server will be needed — when a recording starts if it
+transcribes, when a rewording is certain if it rewords. It then has the length of your dictation
+to come up, instead of you waiting for it.
 
 **Ollama is a special case.** It serves no `/v1/audio/transcriptions`, so it can only reword. Run a
 speech server next to it for dictation — or use the on-device engine below and skip servers
 entirely.
 
 **No server at all:** Dictate can also transcribe **fully on your device** with a downloadable
-model (Whisper, Parakeet, FastConformer, Canary, GigaAM, SenseVoice, Dolphin, or a live-typing Kroko model). No account, no
+model (Whisper, Parakeet, Fluid Speech Pro, Cohere Transcribe 2 Nano, FastConformer, Canary, GigaAM, SenseVoice, Dolphin, or a live-typing Kroko model). No account, no
 network, no audio leaving the phone — offered right in the setup wizard, and under
 *Settings → AI providers → On-device (offline)*.
 
@@ -272,20 +286,24 @@ Dictate Keyboard is released under the terms of the
   licensed under Apache-2.0.
 - See [`LICENSE`](LICENSE) for the full license text and [`NOTICE`](NOTICE) for required
   attribution notices.
-- Speech recognition is powered by [OpenAI Whisper](https://openai.com/index/whisper/).
 - On-device transcription uses [OpenAI Whisper](https://openai.com/index/whisper/) (MIT),
   NVIDIA's [Parakeet](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3),
   [Canary](https://huggingface.co/nvidia/canary-180m-flash) and
   [FastConformer](https://huggingface.co/nvidia/stt_de_fastconformer_hybrid_large_pc) models,
-  moondream's [Parakeet Ultra](https://huggingface.co/moondream/parakeet-ultra) post-train and the
+  moondream's [Parakeet Ultra](https://huggingface.co/moondream/parakeet-ultra) post-train,
+  [Fluid Speech Pro](https://huggingface.co/FluidVoice-Labs/fluid-speech-pro) by FluidVoice and the
   primeline German fine-tune (CC-BY-4.0),
-  [GigaAM](https://github.com/salute-developers/GigaAM) for Russian (MIT),
+  [GigaAM](https://github.com/salute-developers/GigaAM) for Russian and, since v4, English (MIT),
   [Dolphin](https://github.com/DataoceanAI/Dolphin) by DataoceanAI and Tsinghua University for 40
   Eastern languages (Apache-2.0),
+  Cohere's [Transcribe 2 Nano](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano) (Apache-2.0),
   and — for live transcription — the [Kroko ASR](https://huggingface.co/Banafo/Kroko-ASR)
   community models by Banafo (CC-BY-SA). They are exported to ONNX by
   [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) — except Parakeet Ultra, whose weights are
-  substituted into sherpa-onnx's own Parakeet graph, since upstream publishes no ONNX build.
+  substituted into sherpa-onnx's own Parakeet graph, since upstream publishes no ONNX build, and
+  Fluid Speech Pro, which is FluidVoice's own ONNX build with int8 compute switched on, and Cohere
+  Transcribe 2 Nano, whose 4-bit ONNX build comes from whisperian and Sporer, checked weight by weight
+  against Cohere's own.
 - The Lattice button design is ported from
   [thinking-orbs](https://github.com/Jakubantalik/thinking-orbs) by Jakub Antalik (MIT).
 - Offline translation uses Mozilla's [Firefox Translations](https://github.com/mozilla/translations)

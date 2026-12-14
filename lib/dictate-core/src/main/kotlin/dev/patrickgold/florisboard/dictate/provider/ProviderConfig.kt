@@ -44,6 +44,9 @@ data class ProviderConfig(
      * audio on a mobile connection, and then a model reading ten minutes of speech. Worse, a timeout
      * counts as retryable, so the same bytes went up four times before the failure appeared.
      *
+     * It is also how long a request goes on being retried: once it has been going for one call's budget,
+     * no further attempt starts (#438).
+     *
      * Null keeps the old behaviour: the call budget is [timeoutSeconds]. Only the file import raises
      * it, and only because it runs on a screen with visible progress and a cancel button.
      */
@@ -66,12 +69,29 @@ data class ProviderConfig(
      */
     val trustUserCerts: Boolean = false,
     /**
+     * KeyChain alias of the client certificate to present to a server that asks for one (mutual TLS,
+     * #498), or "" for none. See [ClientCertificates].
+     */
+    val clientCertAlias: String = "",
+    /**
      * Curated model ids for providers without an OpenAI-style `/models` catalog (ElevenLabs, Deepgram,
      * AssemblyAI, issue #143): [OpenAiCompatibleClient.listModels] returns these offline so the model
      * picker fills without a live `/models` call. Not a connection test — that has its own authenticated
      * request per provider, because a list compiled into the app can never fail (#384).
      */
     val curatedModels: List<String> = emptyList(),
+    /**
+     * Another provider is waiting to take over if this one cannot be reached (#455): give up on a server
+     * that does not answer the connection after a short [UNREACHABLE_CONNECT_TIMEOUT_SECONDS], and do not
+     * retry a connection that could not be made at all ([DictateApiException.isConnectFailure]).
+     *
+     * Without this the hand-over came too late to be of use. A home server seen from mobile data is a
+     * private address nothing routes to, so each attempt runs the full connect timeout, and three retries
+     * three seconds apart made every dictation away from home wait up to forty seconds before the other
+     * provider was even asked. Everything after a connection was made keeps its retries: there the
+     * provider has the audio, and the answer is still worth waiting for.
+     */
+    val handOverUnreachable: Boolean = false,
 ) {
     /** Base URL guaranteed to end with a single trailing slash. */
     val normalizedBaseUrl: String
@@ -80,6 +100,14 @@ data class ProviderConfig(
     companion object {
         /** Two minutes per read or write, which is the app's answer to "is this connection alive?". */
         const val DEFAULT_TIMEOUT_SECONDS = 120L
+
+        /**
+         * The connect timeout while another provider is waiting ([handOverUnreachable]). A server on the
+         * same network answers in milliseconds and a cloud provider on a usable mobile link in well under a
+         * second; four seconds still allows two lost connection attempts (TCP resends after one second,
+         * then after two more) before the dictation moves on.
+         */
+        const val UNREACHABLE_CONNECT_TIMEOUT_SECONDS = 4L
     }
 }
 

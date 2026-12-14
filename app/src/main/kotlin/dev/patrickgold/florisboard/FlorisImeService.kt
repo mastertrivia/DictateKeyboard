@@ -420,11 +420,6 @@ class FlorisImeService : LifecycleInputMethodService() {
         // being switched on — so they get their own refresh here rather than riding on the prompt strip's.
         dev.patrickgold.florisboard.dictate.snippet.SnippetTriggers.refresh(this)
 
-        // Dictate: warm the transcription provider's transport while the user is still looking at the field,
-        // so a live dictation does not pay for DNS/TCP/TLS inside its own session (Rambler's channel is
-        // always warm). Fire-and-forget and throttled; a no-op without realtime dictation.
-        runCatching { DictateController.warmUpRealtime(this) }
-
         // File transcription: if the user picked a file via the long-press mic trampoline, transcribe
         // it now that we are back on the field. Skips instant-recording when it kicks in.
         val startedFileTranscription =
@@ -482,12 +477,11 @@ class FlorisImeService : LifecycleInputMethodService() {
         // who rarely open the settings still discover the changelog. Checked first so it takes priority
         // over the rate/donate nudge; both no-op unless idle, so neither interrupts a recording above.
         dev.patrickgold.florisboard.dictate.DictateController.maybePromptChangelog(this)
-        // Floating-button spotlight: one-time nudge for users who have not enabled it yet. After the
-        // changelog nudge so it does not compete on the same update; all no-op unless idle.
-        dev.patrickgold.florisboard.dictate.DictateController.maybePromptFloatingButton(this)
-        // Rate/donate nudge (roadmap 9.7/9.8): shown in the Smartbar once enough audio was dictated.
+        // Low credit, SayOVA, then rate/donate once enough audio was dictated (roadmap 9.7/9.8).
         // Guarded internally to no-op unless idle, so it never interrupts a recording started above.
-        dev.patrickgold.florisboard.dictate.DictateController.maybePromptForReview()
+        // The keyboard's own resources, which follow the subtype's language where the user asked for that:
+        // the switch-off notice is written here, and the Smartbar around it speaks that language.
+        dev.patrickgold.florisboard.dictate.DictateController.maybePromptForReview(resourcesContext)
     }
 
     override fun onEvaluateInputViewShown(): Boolean {

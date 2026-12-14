@@ -20,6 +20,8 @@ import android.content.ClipDescription
 import android.net.Uri
 import android.content.ContentUris
 import android.content.Context
+import android.os.SystemClock
+import android.util.Log
 import android.view.KeyEvent
 import androidx.core.content.FileProvider
 import androidx.core.view.inputmethod.InputConnectionCompat
@@ -48,7 +50,11 @@ import dev.patrickgold.florisboard.nlpManager
 import dev.patrickgold.florisboard.subtypeManager
 import java.io.File
 import java.util.concurrent.atomic.AtomicInteger
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeoutOrNull
 import org.florisboard.lib.android.showShortToastSync
 
 /**
@@ -82,13 +88,54 @@ internal fun mayIgnoreNoSuggestionsFlag(
  *
  * Invalid stays invalid: after a phantom space there is neither a composing region nor a current word,
  * and there the candidate is genuinely new text that belongs after the cursor.
+ *
+ * Both of those end at the cursor, because they are found by looking back from it. With the cursor inside
+ * a word that is only half of it: `behavio|r` composes `behavio`, and accepting "behaviour" left the `r`
+ * standing, as `behaviour r` (reported by e-mail with a screen recording, 2026-11). So when the range ends
+ * at a plain cursor, the rest of the word behind it ([wordTailLength] of [textAfterSelection]) is replaced
+ * too, the way Gboard does it.
  */
-internal fun completionReplacementRange(composing: EditorRange, currentWord: EditorRange): EditorRange =
-    when {
+internal fun completionReplacementRange(
+    composing: EditorRange,
+    currentWord: EditorRange,
+    selection: EditorRange = EditorRange.Unspecified,
+    textAfterSelection: String = "",
+): EditorRange {
+    val range = when {
         composing.isValid -> composing
         currentWord.isValid -> currentWord
-        else -> EditorRange.Unspecified
+        else -> return EditorRange.Unspecified
     }
+    if (selection.isNotValid || selection.isSelectionMode || range.end != selection.end) return range
+    val tail = wordTailLength(textAfterSelection)
+    return if (tail > 0) EditorRange(range.start, range.end + tail) else range
+}
+
+/**
+ * How many characters at the start of [textAfterCursor] still belong to the word the cursor is in.
+ *
+ * Letters, digits and the combining marks that some scripts write their vowels with (a Devanagari matra
+ * after the cursor is half of a letter, not the start of something new). An apostrophe counts when a
+ * letter follows it, so `do|n't` is one word, while a closing quote before a space is not part of it. A
+ * hyphen ends the word, as it does everywhere else in the keyboard (see `WordRun`).
+ */
+internal fun wordTailLength(textAfterCursor: String): Int {
+    var i = 0
+    while (i < textAfterCursor.length) {
+        val cp = textAfterCursor.codePointAt(i)
+        val inWord = Character.isLetterOrDigit(cp) || when (Character.getType(cp)) {
+            Character.NON_SPACING_MARK.toInt(),
+            Character.COMBINING_SPACING_MARK.toInt(),
+            Character.ENCLOSING_MARK.toInt(),
+            -> true
+            else -> false
+        } || ((cp == '\''.code || cp == '’'.code) &&
+            i + 1 < textAfterCursor.length && Character.isLetter(textAfterCursor.codePointAt(i + 1)))
+        if (!inWord) break
+        i += Character.charCount(cp)
+    }
+    return i
+}
 
 /**
  * Whether the space between [textBefore] and the punctuation mark [char] should be swallowed, turning
@@ -182,9 +229,40 @@ internal fun materializedSpaceSurvives(next: String, symbolsFollowingPhantomSpac
     return next.first().isLetterOrDigit() || symbolsFollowingPhantomSpace.contains(next.first())
 }
 
+/**
+ * The field's entire text when [content] shows all of it selected, or null when it does not — or when
+ * [content] cannot prove it (issue #473).
+ *
+ * The keyboard keeps only a window around the cursor (256 characters before it, 128 after), so its
+ * content is the whole field only where the editor says so itself: a selection that starts at 0 with
+ * nothing behind it. The selected text in such a content was read fresh when the editor reported the
+ * selection, and a read whose length disagreed with the editor's own numbers never became content at
+ * all ([AbstractEditorInstance.handleSelectionUpdate] drops it) — so its length is the field's. A
+ * selection-only content, whose offset is unknown, carries no text and proves nothing.
+ */
+internal fun wholeFieldText(content: EditorContent): String? {
+    val selection = content.selection
+    if (content.offset != 0 || !selection.isSelectionMode || selection.start != 0) return null
+    if (content.textAfterSelection.isNotEmpty()) return null
+    return content.selectedText
+}
+
+/**
+ * Waits for [contents] to show the whole field selected ([wholeFieldText]) and returns its text, or null
+ * when that has not happened within [timeoutMs] (issue #473).
+ */
+internal suspend fun awaitWholeField(contents: Flow<EditorContent>, timeoutMs: Long): String? =
+    withTimeoutOrNull(timeoutMs) { contents.mapNotNull { wholeFieldText(it) }.first() }
+
 class EditorInstance(context: Context) : AbstractEditorInstance(context) {
     companion object {
         private const val SPACE = " "
+
+        /**
+         * How long [selectAllAndRead] waits for the app to report its select-all. An app answers within
+         * milliseconds; this only runs out where none comes, and there the prompt is refused.
+         */
+        private const val WholeFieldReadTimeoutMs = 2000L
     }
 
     private val prefs by FlorisPreferenceStore
@@ -211,7 +289,12 @@ class EditorInstance(context: Context) : AbstractEditorInstance(context) {
         super.handleStartInputView(editorInfo, isRestart)
         val keyboardMode = when (editorInfo.inputAttributes.type) {
             InputAttributes.Type.NUMBER -> {
-                activeState.keyVariation = KeyVariation.NORMAL
+                // A PIN or a card code is a password too (#383). NORMAL here made the dictation history
+                // log it, the one thing in the NUMBER class that reads keyVariation.
+                activeState.keyVariation = when (editorInfo.inputAttributes.variation) {
+                    InputAttributes.Variation.PASSWORD -> KeyVariation.PASSWORD
+                    else -> KeyVariation.NORMAL
+                }
                 KeyboardMode.NUMERIC
             }
             InputAttributes.Type.PHONE -> {
@@ -505,6 +588,20 @@ class EditorInstance(context: Context) : AbstractEditorInstance(context) {
     }
 
     /**
+     * Up to [n] characters in front of the cursor (in front of the selection, when there is one), asked of
+     * the editor itself — or null when it cannot be asked.
+     *
+     * [activeContent] is no answer for a caller that has just written through [replaceTextBeforeCursor]:
+     * that write leaves the content to catch up on the next selection update, and until then it still
+     * reads as before. The editor answers in order, after every edit sent ahead of the question. It is
+     * also not limited to the 256 characters the content keeps.
+     */
+    fun textBeforeCursorFromEditor(n: Int): String? {
+        if (n < 1 || activeInfo.isRawInputEditor) return null
+        return currentInputConnection()?.getTextBeforeCursor(n, 0)?.toString()
+    }
+
+    /**
      * Completes the given [candidate] over the word it answers — see [completionReplacementRange]. Does
      * nothing if the current input editor is not rich or if the input connection is invalid.
      *
@@ -523,16 +620,36 @@ class EditorInstance(context: Context) : AbstractEditorInstance(context) {
      * the wrong word on exactly the cases the first one was written for.
      */
     fun textCompletionWouldReplace(): String {
+        // Asked only before an auto-correction, which never takes the part of a word behind the cursor.
         val content = activeContent
-        if (!completionReplacementRange(content.composing, content.currentWord).isValid) return ""
-        return if (content.composing.isValid) content.composingText else content.currentWordText
+        val range = completionRange(content, wholeWord = false)
+        return if (range.isValid) completionRangeText(content, range) else ""
     }
 
-    fun commitCompletion(candidate: SuggestionCandidate): Boolean {
+    /**
+     * [completionReplacementRange] asked about [content]: the same rule for both callers, by construction.
+     * [wholeWord] adds the part of the word behind the cursor; only a candidate the user picked does that.
+     */
+    private fun completionRange(content: EditorContent, wholeWord: Boolean): EditorRange =
+        completionReplacementRange(
+            composing = content.composing,
+            currentWord = content.currentWord,
+            selection = if (wholeWord) content.selection else EditorRange.Unspecified,
+            textAfterSelection = content.textAfterSelection,
+        )
+
+    /** What [range] reads in [content]: the word up to the cursor, plus the part of it behind the cursor. */
+    private fun completionRangeText(content: EditorContent, range: EditorRange): String {
+        val beforeCursor = if (content.composing.isValid) content.composingText else content.currentWordText
+        val behindCursor = (range.end - content.selection.end).coerceAtLeast(0)
+        return beforeCursor + content.textAfterSelection.take(behindCursor)
+    }
+
+    fun commitCompletion(candidate: SuggestionCandidate, wholeWord: Boolean = false): Boolean {
         val text = candidate.text.toString()
         if (text.isEmpty() || activeInfo.isRawInputEditor) return false
         val content = activeContent
-        val replaceRange = completionReplacementRange(content.composing, content.currentWord)
+        val replaceRange = completionRange(content, wholeWord)
         // Issue #393: the space an accepted candidate promises is written here rather than in front of
         // the next key press, so the cursor stands where the user can see the word is finished. What
         // follows the range about to be overwritten — not what follows the cursor, which may still be
@@ -554,7 +671,7 @@ class EditorInstance(context: Context) : AbstractEditorInstance(context) {
             super.finalizeComposingText(
                 text = "$text$trailingSpace",
                 range = replaceRange,
-                rangeText = if (content.composing.isValid) content.composingText else content.currentWordText,
+                rangeText = completionRangeText(content, replaceRange),
             )
         } else {
             val isPhantomSpaceActive = phantomSpace.determine(text)
@@ -894,6 +1011,31 @@ class EditorInstance(context: Context) : AbstractEditorInstance(context) {
     }
 
     /**
+     * Selects the whole field and returns all of its text, read back once the app reports the selection
+     * — or null when no report proves the whole field in time, with the cursor put back where it was
+     * (issue #473). What a prompt with nothing selected rewords, and what its result replaces.
+     *
+     * [activeContent] cannot stand in for this: it is a window around the cursor, and a prompt that sent
+     * it replaced a long text with the rewording of its last 256 characters. Without a report the editor
+     * may have ignored the select-all, and the result would then land at the cursor, the text twice over.
+     * The cursor is put back through the connection itself: the cached content may still hold it, and
+     * [setSelection] does nothing for a selection it believes is already there.
+     */
+    suspend fun selectAllAndRead(): String? {
+        val before = activeContent.selection
+        val startedAt = SystemClock.elapsedRealtime()
+        val whole = if (performClipboardSelectAll()) awaitWholeField(activeContentFlow, WholeFieldReadTimeoutMs) else null
+        val ms = SystemClock.elapsedRealtime() - startedAt
+        if (whole == null) {
+            Log.i("DictateLatency", "phase=wholeFieldRead result=refused ms=$ms")
+            if (before.isValid) currentInputConnection()?.setSelection(before.start, before.end)
+            return null
+        }
+        Log.i("DictateLatency", "phase=wholeFieldRead chars=${whole.length} ms=$ms")
+        return whole
+    }
+
+    /**
      * Clears the current selection, collapsing the cursor to the end of what was selected. The inverse of
      * [performClipboardSelectAll], used to make the select-all action a toggle (issue #152). No-op when
      * nothing is selected.
@@ -921,6 +1063,28 @@ class EditorInstance(context: Context) : AbstractEditorInstance(context) {
         } else {
             commitText("\n")
         }
+    }
+
+    /**
+     * Sends Enter as a key press, whatever the field — the variant offered on a long press of Enter.
+     *
+     * [performEnter] types a line break into every field that is not raw input, and a terminal tells the
+     * two apart: the key press reaches it as a carriage return and runs the line, while the typed "\n"
+     * arrives as a line feed (Ctrl+J), which many command-line programs take for "new line, don't send
+     * yet" — "like Shift+Enter on my desktop", as a user put it (e-mail, 2026-10-20). Termux escapes this
+     * by asking for raw input (TYPE_NULL), and where it does not, by turning "\n" into "\r" itself
+     * (termux-app TerminalView, read 2026-10-20); terminals that do neither had no way to submit a line
+     * from this keyboard.
+     *
+     * @return True on success, false if an error occurred or the input connection is invalid.
+     */
+    fun performEnterKeyPress(): Boolean {
+        dropPendingMaterializedSpace()
+        autoSpace.setInactive()
+        phantomSpace.setInactive()
+        // A word still being composed is the app's text before the key arrives, as with a typed Enter.
+        currentInputConnection()?.finishComposingText()
+        return sendDownUpKeyEvent(KeyEvent.KEYCODE_ENTER)
     }
 
     fun tryPerformEnterCommitRaw(): Boolean {

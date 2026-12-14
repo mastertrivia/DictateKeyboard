@@ -40,6 +40,7 @@ import android.view.WindowInsets
 import android.view.WindowManager
 import android.view.animation.DecelerateInterpolator
 import android.view.animation.LinearInterpolator
+import android.view.animation.OvershootInterpolator
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -56,6 +57,7 @@ import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.FlorisAppActivity
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.dictate.DictateController
+import dev.patrickgold.florisboard.dictate.DictateLanguages
 import dev.patrickgold.florisboard.dictate.importer.TranscribeShareActivity
 import dev.patrickgold.florisboard.dictate.recognition.RecognitionBridge
 import dev.patrickgold.florisboard.dictate.DictateFloatingButtonDesign
@@ -132,6 +134,20 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
     private var undoParams: WindowManager.LayoutParams? = null
     private var undoAdded = false
     private val undoSize get() = sdp(34)
+
+    /** Optional pause/resume button shown beside the bubble while recording, after the cancel button. */
+    private var pauseView: View? = null
+    private var pauseIcon: ImageView? = null
+    private var pauseParams: WindowManager.LayoutParams? = null
+    private var pauseAdded = false
+    private var pauseShowJob: Job? = null
+    private val pauseSize get() = sdp(34)
+
+    /** The live caption above (or below) the bubble while a streaming dictation runs (discussion #453). */
+    private var previewView: TextView? = null
+    private var previewHost: FrameLayout? = null
+    private var previewParams: WindowManager.LayoutParams? = null
+    private var previewAdded = false
 
     /**
      * Distance between the bubble's visible shape and the cancel/undo button beside it.
@@ -215,7 +231,8 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
     /**
      * Whether the bubble started the in-flight dictation. Used to attribute a terminal Error/success state
      * to the overlay (so it is surfaced here) without reacting to a keyboard-driven dictation that happens
-     * while the bubble is also visible.
+     * while the bubble is also visible. A keyboard-driven one that the user left for another app is the
+     * exception; see [reportTerminalState].
      */
     private var weStartedDictation = false
 
@@ -247,6 +264,20 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
 
     /** Starts observing the feature toggle + focus + design + dictation state to drive the bubble. */
     fun start() {
+        scope.launch {
+            // The live caption (#453) follows the stream's text and the dictation's state; whether the bubble
+            // itself is up is asked inside, since a hidden bubble has nothing to caption.
+            combine(DictateController.interimText, DictateController.state) { text, state -> text to state }
+                .collect { (text, state) -> managePreview(text, state) }
+        }
+        scope.launch {
+            // A long-form dictation (#460) is known to be one only just after it reached Recording, and
+            // stops being one just before it leaves it, so the pause slot also follows this flag.
+            DictateController.segmentedRecording.collect { managePause(DictateController.state.value, added) }
+        }
+        scope.launch {
+            DictateController.segmentFlushCount.collect { count -> if (count > 0) pulseNext() }
+        }
         scope.launch {
             DictateAccessibilityService.foregroundPackage.collect { pkg -> onForegroundPackageChanged(pkg) }
         }
@@ -316,6 +347,9 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
                     screenOn = screenOn,
                     allowedInApp = appAllowed,
                 )
+                // Read before this emission shows or hides the button: a failure ends what pinned it, so
+                // the button may be leaving with this very state (see [reportTerminalState]).
+                val wasShown = added
                 if (show) ensureShown() else hide()
                 // The rewording menu is a window of its own and does not come down with hide(). Tied to the
                 // screen alone on purpose: taking it away whenever the bubble hides would be a different
@@ -323,12 +357,19 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
                 // same reason it beats everything else: "nothing over this app" has to mean every window
                 // we own, and a menu left standing would be the one that stayed (#392).
                 if (!screenOn || !appAllowed) hidePromptMenu()
+                // A dictation that starts while the check or the error mark is still up takes over at once
+                // (#502). The flash only says how the last one ended, and someone who taps again is already
+                // past it. Left standing, it swallowed this Recording: the pill opened only when the flash
+                // ran out, its timer stuck at 0:00 and no waveform. The same goes for a re-send from the
+                // error mark (#160), which goes straight to Transcribing.
+                if (holding && BubbleVisibility.pinsBubble(state)) endHold()
                 recordingState = state as? DictateController.UiState.Recording
                 applyState(state)
                 manageForeground(state)
                 manageTicker(state)
                 manageKeepScreenOn(state)
                 manageCancel(state, show)
+                managePause(state, show)
                 // Track when a dictation just finished so the undo button is offered only in that
                 // window (until the next recording), not perpetually from a stale cached result.
                 if (state is DictateController.UiState.Recording) {
@@ -339,7 +380,7 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
                     justDictated = true
                 }
                 manageUndo(state, show)
-                reportTerminalState(state)
+                reportTerminalState(state, wasShown, dictateKeyboardShown)
                 // Auto-dim only while idle and shown; restore (and stop the timer) otherwise.
                 val idleShown = state is DictateController.UiState.Idle && show
                 if (idleShown && !idleShownPrev) scheduleDim()
@@ -404,13 +445,16 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
             scaleY = 1f
         }
         hideCancel()
+        pauseShowJob?.cancel()
+        hidePause()
         hideUndo()
+        hidePreview()
     }
 
     // --- Cancel button (shown while recording) ---------------------------------------------------
 
     private fun manageCancel(state: DictateController.UiState, shown: Boolean) {
-        if (shown && state is DictateController.UiState.Recording) {
+        if (shown && state is DictateController.UiState.Recording && prefs.dictate.floatingButtonCancelEnabled.get()) {
             if (cancelAdded || cancelShowJob?.isActive == true) return
             // A few frames later: adding a window is a round trip to the window manager, and the pill's
             // first step is drawn in this very frame. The button fades in over the opening anyway, so
@@ -456,9 +500,12 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         val pad = sdp(7)
         val icon = sideButtonIcon(R.drawable.ic_dictate_overlay_close, pad)
         return sideButtonHost(icon, size).apply {
+            contentDescription = context.getString(R.string.dictate__action_cancel)
             setOnClickListener {
-                if (prefs.dictate.floatingButtonHaptic.get()) vibrateTap()
-                DictateController.cancelRecording()
+                if (floatingButtonTapBuzzes(context, prefs)) vibrateTap()
+                // In long-form this keeps what has been transcribed and drops only the part being recorded,
+                // like the keyboard's bin (#183, #460); otherwise it throws the recording away.
+                DictateController.cancelOrDiscardSegment(context)
             }
         }
     }
@@ -472,6 +519,268 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
                 WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
             PixelFormat.TRANSLUCENT,
         ).apply { gravity = Gravity.TOP or Gravity.START }
+    }
+
+    // --- Pause button (shown while recording, if wanted), or Next in long-form ---------------------
+
+    /**
+     * The pause/resume button (e-mail, 2026-10-20): the keyboard's recording bar always had one, the bubble
+     * only paused by itself when another app took the audio focus. It appears with the cancel button, a
+     * slot further out, and swaps its glyph with the state — the bubble already shows a paused recording,
+     * and its timer already leaves the pauses out.
+     *
+     * In a long-form dictation the same slot holds the Next button instead (#460), as on the keyboard, where
+     * Next replaces pause. It needs no tick in "Extra buttons": choosing long-form is the request for it, and
+     * without it the "Next button" mode would have no way to cut at all.
+     */
+    private fun managePause(state: DictateController.UiState, shown: Boolean) {
+        val wanted = DictateController.segmentedRecording.value || prefs.dictate.floatingButtonPauseEnabled.get()
+        if (shown && state is DictateController.UiState.Recording && wanted) {
+            if (pauseAdded) {
+                updatePauseIcon(state.paused)
+                return
+            }
+            if (pauseShowJob?.isActive == true) return
+            // The same few frames' grace as the cancel button, for the same reason (see [manageCancel]).
+            pauseShowJob = scope.launch {
+                delay(CANCEL_SHOW_DELAY_MS)
+                val current = DictateController.state.value
+                if (added && current is DictateController.UiState.Recording) showPause(current.paused)
+            }
+        } else {
+            pauseShowJob?.cancel()
+            pauseShowJob = null
+            hidePause()
+        }
+    }
+
+    private fun showPause(paused: Boolean) {
+        if (pauseAdded) return
+        val v = pauseView ?: createPauseView().also { pauseView = it }
+        val lp = pauseParams ?: createCancelParams().also { pauseParams = it }
+        runCatching {
+            service.noteOwnWindowChange()
+            v.alpha = 0f
+            updatePauseIcon(paused)
+            windowManager.addView(v, lp)
+            pauseAdded = true
+            positionPause()
+            v.animate().alpha(1f).setDuration(240).start()
+        }
+    }
+
+    private fun hidePause() {
+        val v = pauseView
+        if (pauseAdded && v != null) {
+            service.noteOwnWindowChange()
+            runCatching { windowManager.removeView(v) }
+        }
+        pauseAdded = false
+    }
+
+    private fun createPauseView(): View {
+        val icon = sideButtonIcon(R.drawable.ic_dictate_overlay_pause, sdp(7)).also { pauseIcon = it }
+        return sideButtonHost(icon, pauseSize).apply {
+            setOnClickListener {
+                if (floatingButtonTapBuzzes(context, prefs)) vibrateTap()
+                // Asked at the tap, not remembered from the glyph: both are read from the same flow.
+                if (DictateController.segmentedRecording.value) {
+                    DictateController.flushSegment(context)
+                } else {
+                    DictateController.togglePause()
+                }
+            }
+        }
+    }
+
+    /**
+     * Next in a long-form dictation; otherwise pause while it records and resume while it is paused. The
+     * description says the same to TalkBack.
+     */
+    private fun updatePauseIcon(paused: Boolean) {
+        val next = DictateController.segmentedRecording.value
+        pauseIcon?.setImageResource(
+            when {
+                next -> R.drawable.ic_dictate_overlay_next
+                paused -> R.drawable.ic_dictate_overlay_resume
+                else -> R.drawable.ic_dictate_overlay_pause
+            },
+        )
+        pauseView?.contentDescription = context.getString(
+            when {
+                next -> R.string.dictate__action_next_segment
+                paused -> R.string.dictate__action_resume
+                else -> R.string.dictate__action_pause
+            },
+        )
+    }
+
+    /**
+     * A short press-like pulse of the Next button on every cut, the bubble's version of the flash the
+     * keyboard's Next button gives (#170): a cut by Smart auto-split happens without a tap, and this is how
+     * it shows. It shrinks rather than grows, so it never reaches past the button's own window.
+     */
+    private fun pulseNext() {
+        val v = pauseView ?: return
+        if (!pauseAdded || !DictateController.segmentedRecording.value) return
+        v.animate().cancel()
+        v.alpha = 1f // a cut during the fade-in would otherwise leave it half see-through
+        v.scaleX = 0.7f
+        v.scaleY = 0.7f
+        v.animate().scaleX(1f).scaleY(1f).setDuration(320).setInterpolator(OvershootInterpolator()).start()
+    }
+
+    // --- Live caption (shown while a streaming dictation runs, discussion #453) --------------------
+
+    /**
+     * Shows the end of the running transcript in a small card by the bubble, while the field still gets
+     * nothing until stop (#357). It needs a stream or a long-form dictation, whose segments come back while
+     * it records (#460): with plain batch transcription there is no text before the stop, so the card never
+     * appears. Not touchable — it must never catch a tap meant for the app under it
+     * — and hidden from accessibility services, so TalkBack does not speak into the microphone.
+     */
+    private fun managePreview(text: String, state: DictateController.UiState) {
+        val shown = added && !dimmed && state is DictateController.UiState.Recording &&
+            text.isNotBlank() && DictateController.overlayPreviewWanted()
+        if (!shown) {
+            hidePreview()
+            return
+        }
+        val card = previewView ?: createPreviewView().also { previewView = it }
+        val host = previewHost ?: createPreviewHost(card).also { previewHost = it }
+        val lp = previewParams ?: createPreviewParams().also { previewParams = it }
+        fitPreviewText(card, text)
+        // New words only redraw the card inside its window; the window itself moves when the bubble does.
+        if (!previewAdded) {
+            // Placed before it is added, so its first frame is already where it belongs.
+            positionPreview()
+            runCatching {
+                service.noteOwnWindowChange()
+                windowManager.addView(host, lp)
+                previewAdded = true
+            }
+        }
+    }
+
+    private fun hidePreview() {
+        val host = previewHost
+        if (previewAdded && host != null) {
+            service.noteOwnWindowChange()
+            runCatching { windowManager.removeView(host) }
+        }
+        previewAdded = false
+    }
+
+    /**
+     * Puts the end of [text] into the card, as much of it as fits in [PREVIEW_MAX_LINES] at the card's widest:
+     * a character budget first, then a word at a time off the front until the lines fit. The lines decide
+     * rather than the characters because a larger system font or a narrower screen needs fewer of them, and
+     * a TextView that runs out of lines cuts its *end* — the newest words, the only ones still changing.
+     */
+    private fun fitPreviewText(v: TextView, text: String) {
+        v.maxWidth = previewMaxWidth()
+        var shown = BubbleLivePreview.tail(text)
+        v.text = shown
+        measurePreview(v)
+        while (v.lineCount > PREVIEW_MAX_LINES) {
+            shown = BubbleLivePreview.dropFirstWord(shown) ?: break
+            v.text = shown
+            measurePreview(v)
+        }
+    }
+
+    private fun previewMaxWidth(): Int = (screenWidth() * PREVIEW_MAX_WIDTH).toInt()
+
+    /** The card at its tallest, [PREVIEW_MAX_LINES] lines and its padding, with a pixel or two to spare. */
+    private fun previewMaxHeight(card: TextView): Int =
+        card.lineHeight * PREVIEW_MAX_LINES + card.paddingTop + card.paddingBottom + dp(2)
+
+    private fun measurePreview(v: TextView) = v.measure(
+        View.MeasureSpec.makeMeasureSpec(previewMaxWidth(), View.MeasureSpec.AT_MOST),
+        View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
+    )
+
+    private fun createPreviewView(): TextView = TextView(context).apply {
+        setTextColor(color(R.color.dictate_overlay_icon))
+        setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
+        val hz = dp(14)
+        val vt = dp(10)
+        setPadding(hz, vt, hz, vt)
+        background = roundedRect(color(R.color.dictate_overlay_menu_surface), dpf(14f))
+        elevation = dpf(6f)
+        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+    }
+
+    /**
+     * The window the card sits in, as large as the card can ever get, with the card pinned to the corner that
+     * faces the bubble. A window sized to the card itself had to change size *and* position with every new
+     * word piece, and the two do not land in the same frame: for a frame the new card was drawn at the old
+     * spot, so against the right wall it kept jumping up to 40 px past the pill, to the screen edge. Measured
+     * frame by frame on 2026-10-20. Now a word only redraws the card; the window moves with the bubble alone.
+     * It is untouchable, so its empty part never takes a tap from the app below.
+     */
+    private fun createPreviewHost(card: TextView): FrameLayout = FrameLayout(context).apply {
+        clipChildren = false
+        clipToPadding = false
+        // Gives the window surface room for the card's shadow, as [sideButtonHost] explains.
+        elevation = dpf(6f)
+        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
+        addView(
+            card,
+            FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+                Gravity.BOTTOM or Gravity.RIGHT,
+            ),
+        )
+    }
+
+    private fun createPreviewParams(): WindowManager.LayoutParams = WindowManager.LayoutParams(
+        WindowManager.LayoutParams.WRAP_CONTENT,
+        WindowManager.LayoutParams.WRAP_CONTENT,
+        WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+        WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+            WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE or
+            WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+        PixelFormat.TRANSLUCENT,
+    ).apply { gravity = Gravity.TOP or Gravity.START }
+
+    /**
+     * Above the bubble, against the same wall, so it reads as the bubble's own and leaves the row of side
+     * buttons beside it free; below it when the bubble is parked too close to the top for that.
+     */
+    private fun positionPreview() {
+        val plp = previewParams ?: return
+        val host = previewHost ?: return
+        val card = previewView ?: return
+        val blp = params ?: return
+        val bubble = rootView ?: return
+        // Always the card's largest size, never WRAP_CONTENT: that let the window manager measure the card
+        // against the whole screen, wider than the position was worked out for (reported 2026-10-20).
+        val w = previewMaxWidth()
+        val h = previewMaxHeight(card)
+        plp.width = w
+        plp.height = h
+        val gap = sdp(8)
+        val inset = skin?.visualInset ?: 0
+        val bubbleHeight = bubble.height.takeIf { it > 0 } ?: skin?.shapeHeight ?: 0
+        val left = leftX()
+        plp.x = if (sideIsRight) left + bubble.width - inset - w else left + inset
+        plp.x = plp.x.coerceIn(0, (screenWidth() - w).coerceAtLeast(0))
+        val above = blp.y - gap - h
+        val isAbove = above >= 0
+        plp.y = if (isAbove) above else blp.y + bubbleHeight + gap
+        plp.y = plp.y.coerceIn(0, (screenHeight() - h).coerceAtLeast(0))
+        // The card hugs the corner nearest the bubble: its wall, and the edge towards it. Absolute LEFT/RIGHT,
+        // not START/END: the wall is a side of the screen, whatever the language reads in.
+        val gravity = (if (isAbove) Gravity.BOTTOM else Gravity.TOP) or
+            (if (sideIsRight) Gravity.RIGHT else Gravity.LEFT)
+        val clp = card.layoutParams as? FrameLayout.LayoutParams
+        if (clp != null && clp.gravity != gravity) {
+            clp.gravity = gravity
+            card.layoutParams = clp
+        }
+        if (previewAdded) runCatching { windowManager.updateViewLayout(host, plp) }
     }
 
     // --- Undo button (shown beside the bubble right after a dictation, issue #133) ----------------
@@ -511,7 +820,7 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         val icon = sideButtonIcon(R.drawable.ic_dictate_overlay_undo, pad)
         return sideButtonHost(icon, size).apply {
             setOnClickListener {
-                if (prefs.dictate.floatingButtonHaptic.get()) vibrateTap()
+                if (floatingButtonTapBuzzes(context, prefs)) vibrateTap()
                 val ok = DictateController.undoLastDictation(context)
                 justDictated = false
                 hideUndo()
@@ -547,11 +856,38 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         ulp.y = (blp.y + (bubble.height - uw) / 2).coerceIn(0, (screenHeight() - uw).coerceAtLeast(0))
         // Same inward side as the cancel button so it sits beside the bubble and follows drags, and
         // measured to the visible shape the same way so the two never sit at different distances.
-        val inset = skin?.visualInset ?: 0
-        val left = leftX()
-        val rawX = if (sideIsRight) left + inset - gap - uw else left + bubble.width - inset + gap
-        ulp.x = rawX.coerceIn(0, (screenWidth() - uw).coerceAtLeast(0))
+        ulp.x = BubbleSideButton.slotX(
+            slot = 0, sideIsRight = sideIsRight, bubbleLeft = leftX(), bubbleWidth = bubble.width,
+            inset = skin?.visualInset ?: 0, gap = gap, size = uw, screenWidth = screenWidth(),
+        )
         if (undoAdded) runCatching { windowManager.updateViewLayout(undo, ulp) }
+    }
+
+    /** Beside the cancel button, or in its spot when the cancel button is not wanted. */
+    private fun positionPause() {
+        val plp = pauseParams ?: return
+        val pause = pauseView ?: return
+        val blp = params ?: return
+        val bubble = rootView ?: return
+        val pw = pauseSize
+        // Read from the preference, not from whether the cancel button is up yet: both fade in a few frames
+        // after the recording starts, and following the window would make the pause button hop outwards.
+        val slot = if (prefs.dictate.floatingButtonCancelEnabled.get()) 1 else 0
+        val bubbleHeight = bubble.height.takeIf { it > 0 } ?: skin?.shapeHeight ?: pw
+        plp.y = (blp.y + (bubbleHeight - pw) / 2).coerceIn(0, (screenHeight() - pw).coerceAtLeast(0))
+        plp.x = BubbleSideButton.slotX(
+            slot = slot, sideIsRight = sideIsRight, bubbleLeft = leftX(), bubbleWidth = bubble.width,
+            inset = skin?.visualInset ?: 0, gap = sideButtonGap, size = pw, screenWidth = screenWidth(),
+        )
+        if (pauseAdded) runCatching { windowManager.updateViewLayout(pause, plp) }
+    }
+
+    /** Keeps every button that is up beside the bubble, and its caption, with it after it moved or resized. */
+    private fun positionSideButtons() {
+        if (cancelAdded) positionCancel()
+        if (pauseAdded) positionPause()
+        if (undoAdded) positionUndo()
+        if (previewAdded) positionPreview()
     }
 
     // --- Long-press rewording menu ---------------------------------------------------------------
@@ -565,7 +901,7 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         // downloaded the transcription surfaces the "install one" feedback rather than the hold doing
         // nothing.
         if (prefs.dictate.longPressSendLocalModel.get() && DictateController.canLongPressLocal()) {
-            if (prefs.dictate.floatingButtonHaptic.get()) vibrateTap()
+            if (floatingButtonTapBuzzes(context, prefs)) vibrateTap()
             cancelDim()
             applyDim(false)
             DictateController.holdForLocalModel(context)
@@ -578,7 +914,7 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         ) {
             return
         }
-        if (prefs.dictate.floatingButtonHaptic.get()) vibrateTap()
+        if (floatingButtonTapBuzzes(context, prefs)) vibrateTap()
         cancelDim()
         applyDim(false)
         showPromptMenu()
@@ -628,8 +964,44 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         // separated from them by a rule: they open a screen instead of dictating, and a row reading
         // "Transcribe a file" in among the saved prompts would read as a third prompt. The hold is the
         // only free gesture this button has (#357), so this menu is where anything new has to go.
-        val actions = BubbleMenuAction.entries.filter { it.pref(prefs).get() }
+        val languages = DictateLanguages.parseSelection(prefs.dictate.inputLanguages.get())
+        val actions = BubbleMenuAction.entries.filter {
+            it.pref(prefs).get() && (it != BubbleMenuAction.LANGUAGE || languages.size > 1)
+        }
+        fun divider() = list.addView(menuDivider(), LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            dp(1).coerceAtLeast(1),
+        ).apply {
+            val m = dp(8)
+            topMargin = m
+            bottomMargin = m
+        })
         actions.forEach { action ->
+            if (action == BubbleMenuAction.LANGUAGE) {
+                // The languages the user dictates in, as the keyboard's language chip lists them on a long
+                // press, the active one ticked. A tap makes it active and closes the menu: the language is
+                // chosen for the dictation that follows, which starts with the next tap on the button.
+                val active = prefs.dictate.activeInputLanguage.get()
+                languages.forEach { language ->
+                    val name = if (language.code == DictateLanguages.DETECT) {
+                        context.getString(R.string.dictate__language_detect)
+                    } else {
+                        language.displayName()
+                    }
+                    val isActive = language.code == active
+                    val icon = if (isActive) R.drawable.ic_dictate_overlay_check else R.drawable.ic_dictate_language
+                    list.addView(
+                        menuItem(name, icon, bold = isActive) {
+                            hidePromptMenu()
+                            DictateController.setLanguage(language.code)
+                        },
+                        rowParams(),
+                    )
+                }
+                // Apart from the entries that open a screen, which would otherwise read as more languages.
+                if (actions.size > 1) divider()
+                return@forEach
+            }
             list.addView(
                 menuItem(context.getString(action.labelRes), action.iconRes, bold = false) {
                     hidePromptMenu()
@@ -638,16 +1010,7 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
                 rowParams(),
             )
         }
-        if (actions.isNotEmpty()) {
-            list.addView(menuDivider(), LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                dp(1).coerceAtLeast(1),
-            ).apply {
-                val m = dp(8)
-                topMargin = m
-                bottomMargin = m
-            })
-        }
+        if (actions.isNotEmpty()) divider()
         // Live Prompt heads the prompts (freeform voice command, #230): records a spoken instruction via
         // the floating button, then rewords it — with the selected text as context, or generating from
         // scratch — and injects the result. The icon is the chip's own on the prompt strip,
@@ -766,6 +1129,7 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
 
     /** Runs one of the menu's actions (#408). The menu is already closed by the time this is called. */
     private fun runMenuAction(action: BubbleMenuAction) = when (action) {
+        BubbleMenuAction.LANGUAGE -> Unit // its rows set the language themselves; see addPromptMenu
         BubbleMenuAction.TRANSCRIBE_FILE -> launchFromBubble(TranscribeShareActivity.pickIntent(context))
         BubbleMenuAction.HISTORY -> openSettingsScreen("settings/dictate/history")
         BubbleMenuAction.SETTINGS -> openSettingsScreen("settings/dictate")
@@ -841,10 +1205,10 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         // from [sideIsRight], which the drag updates from the bubble's current centre as it moves — so the
         // button still flips on crossing the middle of the screen, in step with the row beside it.
         // Also measured to the visible shape, so the gap looks the same whichever design is on.
-        val inset = skin?.visualInset ?: 0
-        val left = leftX()
-        val rawX = if (sideIsRight) left + inset - gap - cw else left + bubble.width - inset + gap
-        clp.x = rawX.coerceIn(0, (screenWidth() - cw).coerceAtLeast(0))
+        clp.x = BubbleSideButton.slotX(
+            slot = 0, sideIsRight = sideIsRight, bubbleLeft = leftX(), bubbleWidth = bubble.width,
+            inset = skin?.visualInset ?: 0, gap = gap, size = cw, screenWidth = screenWidth(),
+        )
         if (cancelAdded) runCatching { windowManager.updateViewLayout(cancel, clp) }
     }
 
@@ -882,14 +1246,12 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
                 // visibly flicker (#231). This is the invisible touch window now, sized to the settled
                 // shape in one step per state, so a nudge cannot reach it at all.
                 repositionForSize()
-                if (cancelAdded) positionCancel() // keep the cancel button beside the (resized) pill
-                if (undoAdded) positionUndo()
+                positionSideButtons() // keep the buttons beside the (resized) pill
             } else if ((bottom - top) != (oldBottom - oldTop)) {
                 // Height alone changing never moved the bubble, but the cancel button is centred on that
                 // height — and it is placed before the bubble has measured, so at the larger button sizes
                 // it ended up sitting slightly high beside the pill until something else nudged it.
-                if (cancelAdded) positionCancel()
-                if (undoAdded) positionUndo()
+                positionSideButtons()
             }
         }
         newSkin.applyState(DictateController.state.value)
@@ -903,11 +1265,17 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         skin?.destroy()
         skin = null
         rootView = null
-        // The cancel and undo buttons are built once at the scale in force at the time and then cached, so
+        // The side buttons are built once at the scale in force at the time and then cached, so
         // without dropping them here they kept the size they were born with — which is how a smaller button
         // ended up beside a cancel circle bigger than itself.
         cancelView = null
         cancelParams = null
+        pauseView = null
+        pauseIcon = null
+        pauseParams = null
+        previewView = null
+        previewHost = null
+        previewParams = null
         undoView = null
         undoParams = null
         lastAppliedState = null // fresh skin starts blank; force the next applyState to paint it
@@ -1004,8 +1372,7 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
                         setSide(left + v.width / 2 >= screenWidth() / 2)
                         setLeftX(left)
                         pushBubble()
-                        if (cancelAdded) positionCancel() // keep the cancel button following the bubble
-                        if (undoAdded) positionUndo()
+                        positionSideButtons() // keep the buttons following the bubble
                     }
                     true
                 }
@@ -1063,8 +1430,7 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
             addUpdateListener {
                 lp.x = it.animatedValue as Int
                 pushBubble()
-                if (cancelAdded) positionCancel() // let the cancel button ride along to the edge
-                if (undoAdded) positionUndo()
+                positionSideButtons() // let the buttons ride along to the edge
             }
             addListener(object : AnimatorListenerAdapter() {
                 override fun onAnimationEnd(animation: Animator) {
@@ -1309,8 +1675,7 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
             pushBubble()
         }
         skin?.onAnchorSideChanged(onRight)
-        if (cancelAdded) positionCancel()
-        if (undoAdded) positionUndo()
+        positionSideButtons()
     }
 
     /**
@@ -1352,8 +1717,7 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         setLeftX(nx)
         lp.y = ny
         pushBubble()
-        if (cancelAdded) positionCancel()
-        if (undoAdded) positionUndo()
+        positionSideButtons()
     }
 
     /**
@@ -1469,7 +1833,7 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
     }
 
     private fun onTap() {
-        if (prefs.dictate.floatingButtonHaptic.get()) vibrateTap()
+        if (floatingButtonTapBuzzes(context, prefs)) vibrateTap()
         val current = DictateController.state.value
         // Recovery (#160): if the previous floating-button dictation failed but its recording was kept
         // (e.g. a flaky signal dropped the upload), a tap re-sends that audio instead of starting a new
@@ -1479,7 +1843,8 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         ) {
             service.startMicForeground()
             weStartedDictation = true
-            DictateController.sendRetainedAudio(context)
+            // Into the field this button is over, also when the keyboard started the dictation (#437).
+            DictateController.sendRetainedAudio(context, DictateController.OutputTarget.OVERLAY)
             return
         }
         startingDictation { DictateController.onMicClick(context, DictateController.OutputTarget.OVERLAY) }
@@ -1522,10 +1887,14 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
      * indicator on the button and shows the message as a toast (there is no inline text), then clears the
      * error — unless it offers an action — so the keyboard's own chip does not also fire. A clean finish
      * (a busy state returning to idle) flashes a brief success check; a plain cancel just resets the flag.
+     * A dictation the keyboard started and the user left for another app is reported too (#437); the rule
+     * is [BubbleVisibility.reportsEnd].
      */
-    private fun reportTerminalState(state: DictateController.UiState) {
+    private fun reportTerminalState(state: DictateController.UiState, wasShown: Boolean, keyboardShown: Boolean) {
         when (state) {
-            is DictateController.UiState.Error -> if (weStartedDictation) {
+            is DictateController.UiState.Error -> if (
+                BubbleVisibility.reportsEnd(state, prevState, weStartedDictation, wasShown, keyboardShown)
+            ) {
                 weStartedDictation = false
                 // When the recording was kept (#160), tell the user a tap re-sends it.
                 val msg = if (state.action == DictateController.ErrorAction.RESEND) {
@@ -1534,7 +1903,9 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
                     state.message
                 }
                 Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
-                holdVisual(ERROR_HOLD_MS, FlashKind.ERROR)
+                // Not for a notice: a stop the user chose (#437) or no speech found is no failure, and the
+                // keyboard shows both untinted as well.
+                if (!state.neutral) holdVisual(ERROR_HOLD_MS, FlashKind.ERROR)
                 // Nothing to react to → don't leave the state machine parked in Error. The four-second
                 // auto-clear lives in the Smartbar, which is not on screen when the floating button is
                 // used with another keyboard, so the state would sit there until the next dictation — and
@@ -1564,8 +1935,19 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         holdJob = scope.launch {
             delay(durationMs)
             holding = false
-            applyState(DictateController.state.value)
+            // The ticker too, not only the visuals: the hold kept it off ([manageTicker]), and nothing
+            // else turns it back on while the state stays where it is (#502).
+            val current = DictateController.state.value
+            applyState(current)
+            manageTicker(current)
         }
+    }
+
+    /** Ends a flash early; the caller applies the new state, which the flash had marked to repaint. */
+    private fun endHold() {
+        holdJob?.cancel()
+        holdJob = null
+        holding = false
     }
 
     // --- Recording level ticker ------------------------------------------------------------------
@@ -2730,6 +3112,10 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
 
         /** How long the cancel button waits before its window is added; see [manageCancel]. */
         private const val CANCEL_SHOW_DELAY_MS = 40L
+
+        /** The live caption's widest, as a share of the screen (#453), and how many lines of the tail it shows. */
+        private const val PREVIEW_MAX_WIDTH = 0.72f
+        private const val PREVIEW_MAX_LINES = 3
 
         /** Aurora orb (#253): three blobs, started apart and orbiting at rates that never quite repeat. */
         private const val FULL_TURN = 6.2831855f

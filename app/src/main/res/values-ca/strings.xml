@@ -125,6 +125,10 @@
     <string name="settings__home__title" comment="Title of the Home screen">Us donem la benvinguda a {app_name}</string>
     <string name="settings__home__ime_not_enabled" comment="Error message shown in Home fragment when Dictate Keyboard is not enabled in the system">{app_name} no està habilitat en el sistema i, per tant, no estarà disponible com a mètode d\'entrada en el selector d\'entrada. Feu clic aquí per a resoldre aquest problema.</string>
     <string name="settings__home__ime_not_selected" comment="Warning message shown in Home fragment when Dictate Keyboard is not selected as the default keyboard">{app_name} no està seleccionat com a mètode d\'entrada per defecte. Feu clic aquí per a resoldre aquest problema.</string>
+    <string name="dictate__settings_unreadable_card">No s’ha pogut llegir la teva configuració, així que el Dictate ha començat amb els valors per defecte. Toca aquí per recuperar-la.</string>
+    <string name="dictate__settings_unreadable_title">Restaurar ajustos?</string>
+    <string name="dictate__settings_unreadable_message">En iniciar-se, el Dictate no ha pogut llegir el seu fitxer de configuració. L’ha conservat intacte i ha començat amb els valors per defecte. «Restaura» recupera els teus proveïdors, claus, prompts i ajustos tal com eren. «Suprimeix» elimina el fitxer antic.</string>
+    <string name="dictate__settings_restore_failed">La configuració antiga encara no es pot llegir.</string>
     <string name="settings__search__title" comment="Title of the settings search screen">Cerca la configuració</string>
     <string name="settings__search__placeholder" comment="Placeholder in the settings search field">Cerca la configuració…</string>
     <string name="settings__search__recent" comment="Header above recently used search terms">Cerques recents</string>
@@ -134,10 +138,14 @@
     <string name="settings__search__keywords__text_expansion" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the typing-shortcut setting, which lets a short trigger expand into a saved block of text. Translate as the words people in your language would actually type when looking for that feature, separated by spaces. Do not translate word for word; add or drop terms as makes sense.">expansió de text abreviatura drecera fragment macro text automàtic plantilla snippet text expansion</string>
     <string name="settings__search__keywords__selection_metrics" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting which shows how many words and characters are selected. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">comptar paraules nombre de paraules caràcters longitud estadístiques</string>
     <string name="settings__search__keywords__trim_on_copy" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting which removes spaces and line breaks at the ends of copied text. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">retallar espais eliminar netejar copiar tallar</string>
+    <string name="settings__search__keywords__seam_case" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting which writes a dictation's first letter small inside a sentence and as a capital after its end. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">majúscula minúscula majúscules minúscules primera lletra</string>
+    <string name="settings__search__keywords__final_full_stop" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting which leaves the full stop off a dictation of one sentence. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">punt puntuació final de frase sense punt signes</string>
     <string name="settings__search__keywords__clear_cache">memòria cau espai emmagatzematge fitxers temporals alliberar esborrar netejar</string>
+    <string name="settings__search__keywords__keyboard_size">alçada alt baix més gran més petit redimensionar mida</string>
     <string name="settings__search__keywords__momentary_layer">mantenir lliscar simbol capa puntuacio temporal momentani 123 iphone</string>
     <string name="settings__search__keywords__emoji_row">emoji fila barra recents utilitzats sobre teclat ràpid</string>
     <string name="settings__search__keywords__request_timeout">temps d\'espera timeout lent esperar connexió segons</string>
+    <string name="settings__search__keywords__floating_side_buttons">desfer cancel·lar pausa reprendre descartar</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Llengües &amp; Disposicions</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Mostra els noms de les llengües en</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Mostra les etiquetes del teclat en l\'idioma del subtipus</string>
@@ -346,6 +354,28 @@
     <string name="pref__keyboard__number_row__summary" comment="Preference summary">Mostra una fila amb els números a la part superior del teclat</string>
     <string name="pref__keyboard__hinted_number_row_mode__label" comment="Preference title">Números suggerits a les tecles</string>
     <string name="pref__keyboard__hinted_symbols_mode__label" comment="Preference title">Símbols suggerits a les tecles</string>
+    <string name="settings__custom_symbols__title">Símbols personalitzats</string>
+    <string name="pref__keyboard__custom_symbols__label">Fes servir símbols personalitzats</string>
+    <string name="custom_symbols__edit_key">Edita la tecla</string>
+    <string name="custom_symbols__key">Símbol</string>
+    <string name="custom_symbols__currency">Moneda de l’idioma</string>
+    <string name="custom_symbols__long_press">En mantenir premut</string>
+    <string name="custom_symbols__add_placeholder">Afegeix, p. ex. ✔ ☑ ✅</string>
+    <string name="custom_symbols__insert_as">Insereix com a</string>
+    <string name="custom_symbols__target_key">Tecla</string>
+    <string name="custom_symbols__target_long_press">Mantenir premut</string>
+    <string name="custom_symbols__palette_math">Matemàtiques</string>
+    <string name="custom_symbols__palette_arrows">Fletxes</string>
+    <string name="custom_symbols__palette_currencies">Monedes</string>
+    <string name="custom_symbols__palette_punctuation">Puntuació</string>
+    <string name="custom_symbols__palette_shapes">Formes</string>
+    <string name="custom_symbols__palette_greek">Grec</string>
+    <string name="custom_symbols__palette_scripts">Superíndex i subíndex</string>
+    <string name="custom_symbols__reset_all">Restableix totes les tecles</string>
+    <string name="custom_symbols__reset_all_confirm">Vols restablir totes les tecles al valor per defecte?</string>
+    <string name="custom_symbols__import_confirm">Vols substituir els teus símbols pels d’aquest fitxer?</string>
+    <string name="custom_symbols__import_done">Símbols importats</string>
+    <string name="custom_symbols__import_invalid">Això no és un fitxer de símbols</string>
     <string name="pref__keyboard__utility_key_enabled__label" comment="Preference title">Mostra la tecla d\'utilitat</string>
     <string name="pref__keyboard__utility_key_enabled__summary" comment="Preference summary">Mostra una tecla d\'utilitat configurable al costat de la barra d\'espai</string>
     <string name="pref__keyboard__utility_key_action__label" comment="Preference title">Acció de la tecla d\'utilitat</string>
@@ -354,6 +384,7 @@
     <string name="pref__keyboard__font_size_multiplier__label" comment="Preference title">Multiplicador de la mida de la font</string>
     <string name="pref__keyboard__group_layout__label" comment="Preference group title">Disposició</string>
     <string name="pref__keyboard__landscape_input_ui_mode__label" comment="Preference value">Entrada a pantalla completa apaïsada</string>
+    <string name="pref__keyboard__keyboard_size__label">Mida del teclat</string>
     <string name="pref__keyboard__key_spacing__label" comment="Preference title">Espai entre les tecles</string>
     <string name="pref__keyboard__key_spacing__summary" comment="Preference summary">{v} % vertical, {h} % horitzontal — un espai més gran fa les tecles més petites, no el teclat.</string>
     <string name="pref__keyboard__group_keypress__label" comment="Preference group title">Tecla premuda</string>
@@ -486,6 +517,7 @@
     <string name="pref__gestures__delete_key_long_press__label" comment="Preference title">Toc llarg a la tecla suprimeix</string>
     <string name="pref__gestures__swipe_velocity_threshold__label" comment="Preference title">Límit de velocitat del lliscament</string>
     <string name="pref__gestures__swipe_distance_threshold__label" comment="Preference title">Límit de distància del lliscament</string>
+    <string name="settings__help__title">Ajuda</string>
     <string name="settings__other__title" comment="Title of Other settings">Altres</string>
     <string name="pref__other__settings_theme__label" comment="Label of Settings theme preference in Other">Paràmetres del tema</string>
     <string name="pref__other__settings_theme__auto_amoled" comment="Possible value of Settings theme preference in Other">Per defecte del sistema (AMOLED)</string>
@@ -536,11 +568,8 @@
     <string name="setup__select_ime__title">Selecciona {app_name}</string>
     <string name="setup__select_ime__description">{app_name} s\'ha habilitat al sistema. Per usar-lo canvia a {app_name} al diàleg de selecció de mètode d\'entrada!</string>
     <string name="setup__select_ime__switch_keyboard_btn">Canvia el teclat</string>
-    <string name="setup__grant_notification_permission__title">Permet les notificacions d\'informes d\'errors</string>
-    <string name="setup__grant_notification_permission__description">Des d\'Android 13 i posteriors les aplicacions han de demanar permís per
-        enviar notificacions. Dictate només en fa ús per obrir una pantalla d\'informe d\'error en cas de fallada.
-        Aquest permís es pot modificar en qualsevol moment als paràmetres del sistema.
-    </string>
+    <string name="setup__grant_notification_permission__title">Permet les notificacions</string>
+    <string name="setup__grant_notification_permission__description">A partir d’Android 13, les aplicacions han de demanar-ho abans de mostrar notificacions. Dictate Keyboard en mostra una mentre el botó flotant enregistra, mentre es baixa un model de veu i mentre el teu rellotge dicta a través del telèfon, i obre un informe d’error si l’aplicació falla. Pots canviar-ho en qualsevol moment a la configuració del sistema.</string>
     <string name="setup__grant_notification_permission__btn">Concedeix permís</string>
     <string name="setup__finish_up__title">Finalitza</string>
     <string name="setup__finish_up__description_p1">{app_name} s\'habilitat al sistema i està preparat perquè el personalitzis.</string>
@@ -561,6 +590,17 @@
     <string name="backup_and_restore__back_up__credentials_warning">Aquest arxiu conté les teves claus API i contrasenyes en text net, juntament amb el teu crèdit de Dictate Cloud: qui el rebi pot dictar a càrrec teu. No el comparteixis i, si ja ho has fet, canvia la clau al teu proveïdor. Tota la resta que estigui marcada a sota hi viatja, inclòs l’historial de transcripcions i el porta-retalls.</string>
     <string name="backup_and_restore__back_up__credentials_excluded_note">Aquest arxiu no conté claus API, contrasenyes ni crèdit de Dictate Cloud, així que es pot compartir, però tampoc no restaurarà les teves. Tota la resta que estigui marcada a sota hi continua, inclòs l’historial de transcripcions i el porta-retalls.</string>
     <string name="backup_and_restore__back_up__personal_content_note">Aquest arxiu no conté claus API ni contrasenyes, però sí tot el que estigui marcat a sota: l’historial de transcripcions amb els enregistraments conservats, el porta-retalls, els teus prompts i les paraules que el teclat ha après de tu.</string>
+    <string name="backup_and_restore__back_up__encrypted_note">Aquest arxiu està xifrat amb la teva contrasenya, i tot el que estigui marcat a sota només es pot restaurar amb ella. Si oblides la contrasenya, ningú no podrà restaurar aquesta còpia de seguretat, ni tan sols tu.</string>
+    <string name="backup_and_restore__back_up__password">Protecció amb contrasenya</string>
+    <string name="backup_and_restore__back_up__password_enabled">Xifra amb una contrasenya</string>
+    <string name="backup_and_restore__back_up__password_too_short">Com a mínim {count} caràcters</string>
+    <string name="backup_and_restore__back_up__password_mismatch">Les contrasenyes no coincideixen</string>
+    <string name="backup_and_restore__password">Contrasenya</string>
+    <string name="backup_and_restore__password_repeat">Repeteix la contrasenya</string>
+    <string name="backup_and_restore__restore__encrypted">Aquest arxiu de còpia de seguretat està protegit amb una contrasenya. Introdueix-la per veure què conté.</string>
+    <string name="backup_and_restore__restore__unlock">Desbloqueja</string>
+    <string name="backup_and_restore__restore__wrong_password">Contrasenya incorrecta</string>
+    <string name="backup_and_restore__restore__encrypted_unreadable">Aquest arxiu no es pot obrir. Està malmès o s’ha creat amb una versió més nova de Dictate.</string>
     <string name="backup_and_restore__back_up__files_ime_keyboard">Extensions del teclat</string>
     <string name="backup_and_restore__back_up__files_ime_spelling">Extensions de correcció ortogràfica / diccionaris</string>
     <string name="backup_and_restore__back_up__files_ime_theme">Extensions del tema</string>
@@ -624,6 +664,7 @@
     <string name="clip__paste_item">Enganxa</string>
     <string name="clip__back_to_text_input">Torna a l\'entrada de text</string>
     <string name="clip__cant_paste">Aquesta aplicació no permet enganxar aquest contingut.</string>
+    <string name="clip__media_copied_to_clipboard">S\'ha copiat: manteniu premut per enganxar. Aquesta aplicació no accepta imatges del teclat.</string>
     <string name="clipboard__cleared_primary_clip">S\'ha suprimit el clip principal</string>
     <string name="clipboard__cleared_history">S\'ha suprimit l\'historial</string>
     <string name="clipboard__cleared_full_history">S\'ha suprimit tot l\'historial</string>
@@ -776,7 +817,7 @@
     <string name="ext__addon_management_box__managing_placeholder">Gestionant {extensions}</string>
     <string name="ext__addon_management_box__addon_manager_info">Totes les tasques referides a la importació, exportació, creació, personalització i supressió d\'extensions es poden gestionar a través de l\'administrador de complements centralitzat.</string>
     <string name="ext__addon_management_box__go_to_page">Ves a {ext_home_title}</string>
-    <string name="ext__home__info">Pots descarregar i instal·lar les extensions des de la botiga de complements de Dictate o importar qualsevol fitxer d\'extensió que hagis descarregat d\'internet.</string>
+    <string name="ext__home__info">Les extensions afegeixen temes, disposicions de teclat i paquets d’idioma. Importa un fitxer d’extensió per afegir-ne una; les que tens apareixen a sota.</string>
     <string name="ext__home__visit_store">Visita la botiga de complements</string>
     <string name="ext__home__manage_extensions">Administra les extensions instal·lades</string>
     <string name="ext__list__view_details">Visualitza els detalls</string>
@@ -1136,9 +1177,6 @@
     <string name="dictate__floating_button_apps_search">Cerca aplicacions</string>
     <string name="dictate__floating_button_apps_none">No s\'ha trobat cap aplicació per a «{search_term}»</string>
     <string name="dictate__floating_button_design_title">Estil del botó</string>
-    <string name="dictate__floating_button_haptic_summary_off">Sense vibració en tocar.</string>
-    <string name="dictate__floating_button_haptic_summary_on">Una vibració breu en tocar el botó.</string>
-    <string name="dictate__floating_button_haptic_title">Vibra en tocar</string>
     <string name="dictate__floating_button_no_prompts">Encara no hi ha indicacions de reformulació: afegeix-ne a la configuració de Dictate.</string>
     <string name="dictate__floating_button_remember_position_summary_off">Una posició compartida per a totes les apps.</string>
     <string name="dictate__floating_button_remember_position_summary_on">Cada app conserva la seva pròpia posició del botó.</string>
@@ -1151,12 +1189,12 @@
     <string name="dictate__floating_button_snap_summary_on">El botó s’ajusta al costat més proper després d’arrossegar-lo.</string>
     <string name="dictate__floating_button_snap_title">Ajusta a la vora</string>
     <string name="dictate__interrupted_recording">Interromput ({time})</string>
+    <string name="dictate__transcription_stopped">Aturat, enregistrament conservat</string>
+    <string name="dictate__transcription_stopped_in_history">Aturat, enregistrament a l’Historial</string>
     <string name="dictate__providers_summary_both">Transcripció: {transcription} · Reformulació: {rewording}</string>
     <string name="dictate__remember_last_dictation_summary">Conserva l\'últim dictat perquè el botó flotant el pugui desfer i la disposició clàssica el pugui tornar a inserir.</string>
     <string name="dictate__remember_last_dictation_title">Recorda l’últim dictat</string>
     <string name="changelog__v4_2_0">• NOU: botó de dictat flotant — dicta directament a qualsevol app, fins i tot amb un altre teclat actiu. Tria entre tres estils (Píndola, Anella, Esfera), mira una forma d’ona en directe mentre parles, arrossega’l on vulguis amb ajust a les vores, defineix-ne el color i la mida i mantén premut per reformular. Activa’l a Configuració ▸ Dictate ▸ Botó flotant.\n• NOU: Google Gemini — fes servir la teva pròpia clau d’API d’AI Studio per a la transcripció i la reformulació.\n• Les indicacions ara apareixen per defecte en una fila fixa damunt de les tecles.\n• Inserció de text més fiable entre apps, inclosos navegadors i altres teclats.</string>
-    <string name="dictate__promo_floating_button_message">Nou: dicta a qualsevol app</string>
-    <string name="dictate__promo_floating_button_action">Prova-ho</string>
     <string name="setup__floating_button__btn">Configura el botó flotant</string>
     <string name="setup__nav_back">Enrere</string>
     <string name="setup__nav_next">Següent</string>
@@ -1190,6 +1228,7 @@
     <string name="dictate__error_transcription_failed">Ha fallat la transcripció.</string>
     <string name="dictate__error_unknown">Error desconegut durant la transcripció.</string>
     <string name="dictate__error_rewording_failed">Ha fallat la reformulació.</string>
+    <string name="dictate__error_prompt_field_unreadable">No s’ha pogut llegir tot el text – selecciona’l primer</string>
     <string name="dictate__error_rewording_default_model">%1$s és el model predeterminat integrat de %2$s, no pas un que hàgiu triat. Trieu un model de reformulació a Proveïdors d\'IA.</string>
     <string name="dictate__notice_rewording_failed">Ha fallat la reformulació – text brut inserit</string>
     <string name="dictate__error_overlay_insert_clipboard">Aquesta aplicació no ha acceptat el text. És al porta-retalls: manteniu premut el camp i enganxeu-lo.</string>
@@ -1203,7 +1242,7 @@
     <string name="dictate__error_network">Sense connexió a internet</string>
     <string name="dictate__error_server">Proveïdor no disponible – torna-ho a provar</string>
     <string name="dictate__error_try_on_device">Sense connexió – prova al dispositiu</string>
-    <string name="dictate__error_try_on_device_detail">La transcripció al dispositiu no necessita cap connexió: ajuda tant si un proveïdor està bloquejat com si no hi ha cobertura. Configura-la a Proveïdors d\'IA i activa Alternativa fora de línia perquè se n\'encarregui tota sola.</string>
+    <string name="dictate__error_try_on_device_detail">La transcripció al dispositiu no necessita cap connexió: ajuda tant si un proveïdor està bloquejat com si no hi ha cobertura. Configura-la a Proveïdors d\'IA i tria-la a Alternativa perquè se n\'encarregui tota sola.</string>
     <string name="dictate__action_settings">Obre la configuració</string>
     <string name="dictate__action_error_details">Mostra els detalls de l\'error</string>
     <string name="dictate__error_details_title">Detalls de l\'error</string>
@@ -1237,6 +1276,7 @@
     <string name="dictate__model_default_summary">Per defecte del proveïdor</string>
     <string name="dictate__custom_server_title">Servidor personalitzat</string>
     <string name="dictate__base_url_title">URL base</string>
+    <string name="dictate__base_url_cleartext_warning">Sense xifrar: la clau d’API i les teves gravacions viatgen com a text pla. A la teva pròpia xarxa no passa res, però en qualsevol altra wifi algú altre les podria llegir.</string>
     <string name="dictate__base_url_placeholder">https://el-teu-servidor/v1/</string>
     <string name="dictate__base_url_required">Necessari per al proveïdor personalitzat</string>
     <string name="dictate__value_not_set">Sense configurar</string>
@@ -1264,18 +1304,26 @@
     <string name="dictate__providers_region_eu">Unió Europea</string>
     <string name="dictate__providers_region_jp">Japó</string>
     <string name="dictate__providers_region_in">Índia</string>
+    <string name="dictate__providers_region_cn">Xina (continental)</string>
     <string name="dictate__providers_region_global">Tot el món</string>
     <string name="dictate__providers_custom_title">Servidor personalitzat</string>
     <string name="dictate__providers_get_key">Obtén una clau API</string>
     <string name="dictate__providers_field_name">Nom</string>
     <string name="dictate__providers_field_transcription_model">Model de transcripció</string>
+    <string name="dictate__providers_field_transcription_reasoning">Esforç de raonament de la transcripció</string>
     <string name="dictate__providers_field_chat_model">Model de reformulació</string>
     <string name="dictate__providers_test">Prova la connexió</string>
     <string name="dictate__providers_test_transcribe">Prova la transcripció</string>
     <string name="dictate__providers_check_no_key">Introduïu primer la clau API.</string>
-    <string name="dictate__providers_check_credentials_ok">Credencials verificades · {count} models</string>
+    <plurals name="dictate__providers_check_credentials_ok">
+        <item quantity="one">Credencials verificades · {count} model</item>
+        <item quantity="other">Credencials verificades · {count} models</item>
+    </plurals>
     <string name="dictate__providers_check_credentials_ok_nocount">Credencials verificades</string>
-    <string name="dictate__providers_check_endpoint_ok">S’ha arribat al servidor · {count} models</string>
+    <plurals name="dictate__providers_check_endpoint_ok">
+        <item quantity="one">S’ha arribat al servidor · {count} model</item>
+        <item quantity="other">S’ha arribat al servidor · {count} models</item>
+    </plurals>
     <string name="dictate__providers_check_credentials_untested">La transcripció no s’ha provat.</string>
     <string name="dictate__providers_check_transcription_ok">Transcripció verificada</string>
     <string name="dictate__providers_check_transcription_text">Ha tornat com a: «{text}»</string>
@@ -1283,6 +1331,14 @@
     <string name="dictate__providers_check_failed_connection">La prova de connexió ha fallat</string>
     <string name="dictate__providers_check_failed_transcription">La prova de transcripció ha fallat</string>
     <string name="dictate__providers_check_err_auth">La clau s’ha rebutjat. Comproveu-la i que l’adreça pertanyi al mateix compte.</string>
+    <string name="dictate__providers_check_err_model">La clau funciona, però no pot fer servir aquest model. Tria un altre model o permet aquest a la configuració del projecte del proveïdor.</string>
+    <string name="dictate__error_model_unavailable">Model no disponible per a aquesta clau</string>
+    <string name="dictate__model_retiring_short">{provider} retira {model} el dia {date}</string>
+    <string name="dictate__model_retired_short">{provider} ha retirat {model}</string>
+    <string name="dictate__model_retiring_action">Canvia</string>
+    <string name="dictate__model_retiring_field">{provider} retira aquest model el dia {date}.</string>
+    <string name="dictate__model_retired_field">{provider} va retirar aquest model el dia {date}.</string>
+    <string name="dictate__model_replacement">Alternativa recomanada: {model}</string>
     <string name="dictate__providers_check_err_quota">La clau funciona, però el compte no té quota o ha superat un límit. Reviseu el vostre pla amb el proveïdor.</string>
     <string name="dictate__providers_check_err_network">No s’ha pogut arribar al servidor. Comproveu l’adreça i la connexió a internet.</string>
     <string name="dictate__providers_check_err_timeout">Sense resposta a temps. El proveïdor pot estar ocupat: torneu-ho a provar.</string>
@@ -1313,7 +1369,10 @@
     <string name="dictate__model_picker_title">Tria un model</string>
     <string name="dictate__model_picker_search">Cerca o escriu un id de model</string>
     <string name="dictate__model_picker_loading">Carregant els models…</string>
-    <string name="dictate__model_picker_count">{count} models</string>
+    <plurals name="dictate__model_picker_count">
+        <item quantity="one">{count} model</item>
+        <item quantity="other">{count} models</item>
+    </plurals>
     <string name="dictate__model_picker_refresh">Actualitza</string>
     <string name="dictate__model_picker_use_custom">Usa «{model}»</string>
     <string name="dictate__recording_group">Gravació</string>
@@ -1349,6 +1408,10 @@
     <string name="dictate__paragraph_split_title">Divideix en paràgrafs</string>
     <string name="dictate__paragraph_split_off">Desactivat</string>
     <string name="dictate__paragraph_split_value">Després de {n} paraules</string>
+    <string name="dictate__drop_final_full_stop_title">Omet el punt final</string>
+    <string name="dictate__seam_case_title">Ajusta la primera lletra a la frase</string>
+    <string name="dictate__seam_case_summary">Minúscula enmig d’una frase, majúscula després del final</string>
+    <string name="dictate__drop_final_full_stop_summary">Només quan un dictat és una sola frase; diverses frases conserven tots els signes</string>
     <string name="dictate__realtime_title">Transcripció en temps real</string>
     <string name="dictate__realtime_summary">Transcriu mentre parles en lloc de fer-ho en aturar, per als proveïdors que ho admeten</string>
     <string name="dictate__realtime_mode_off">Desactivat</string>
@@ -1372,7 +1435,7 @@
     <string name="dictate__providers_field_realtime_model">Model en temps real</string>
     <string name="dictate__providers_custom_realtime">Transmissió en temps real</string>
     <string name="dictate__providers_custom_realtime_summary">Aquest servidor parla el protocol realtime d\'OpenAI a /v1/realtime</string>
-    <string name="dictate__providers_custom_warm_up">Desperta abans de reformular</string>
+    <string name="dictate__providers_custom_warm_up">Desperta aviat</string>
     <string name="dictate__providers_custom_warm_up_summary">Contacta aviat amb el servidor perquè una màquina adormida pugui arrencar</string>
     <string name="dictate__providers_realtime_model_default">Predeterminat</string>
     <string name="dictate__instant_recording_title">Gravació instantània</string>
@@ -1482,7 +1545,9 @@
     <string name="dictate__prompt_auto_apply_title">Aplica automàticament</string>
     <string name="dictate__prompt_auto_apply_summary">Executa aquest prompt automàticament a cada transcripció</string>
     <string name="dictate__prompt_reasoning_title">Raonament</string>
-    <string name="dictate__prompt_reasoning_default">Per defecte</string>
+    <string name="dictate__prompt_reasoning_default">Configuració del proveïdor</string>
+    <string name="dictate__prompt_reasoning_little">Poc raonament</string>
+    <string name="dictate__prompt_reasoning_much">Molt raonament</string>
     <string name="dictate__prompt_badge_selection">Requereix una selecció</string>
     <string name="dictate__prompt_badge_auto">S\'aplica automàticament</string>
     <string name="dictate__example_prompt_fix_grammar_name">Corregeix la gramàtica</string>
@@ -1608,8 +1673,10 @@
         <item quantity="one">{count} idioma</item>
         <item quantity="other">{count} idiomes</item>
     </plurals>
-    <string name="dictate__local_fallback_title">Alternativa fora de línia</string>
-    <string name="dictate__local_fallback_summary">Quan no tens connexió, transcriu localment amb el model baixat després que falli el proveïdor</string>
+    <string name="dictate__fallback_title">Alternativa</string>
+    <string name="dictate__fallback_off">Desactivat</string>
+    <string name="dictate__fallback_hint">Se n’encarrega del dictat quan no es pot contactar amb el proveïdor de transcripció.</string>
+    <string name="dictate__providers_transcription_with_fallback">{provider} · Alternativa: {fallback}</string>
     <string name="backup_and_restore__back_up__files_dictate_prompts">Indicacions de reformulació desades</string>
     <string name="dictate__floating_button_undo_failed">No s\'ha pogut desfer — pot ser que el text hagi canviat.</string>
     <string name="dictate__floating_button_copy_to_clipboard_title">Copia cada dictat al porta-retalls</string>
@@ -1617,9 +1684,7 @@
     <string name="dictate__floating_button_copy_to_clipboard_summary_off">Els dictats només s\'insereixen, no es copien al porta-retalls.</string>
     <string name="dictate__floating_button_menu_group">Menú en mantenir premut</string>
     <string name="dictate__floating_button_menu_settings_title">Configuració de Dictate</string>
-    <string name="dictate__floating_button_undo_summary_off">No es mostra cap botó per desfer.</string>
-    <string name="dictate__floating_button_undo_summary_on">Després d\'un dictat, apareix un botó per desfer al costat del botó per eliminar el text inserit amb un sol toc.</string>
-    <string name="dictate__floating_button_undo_title">Botó per desfer</string>
+    <string name="dictate__floating_button_side_buttons_title">Botons addicionals</string>
     <string name="dictate__mappings_add">Afegeix una assignació</string>
     <string name="dictate__mappings_editor_title">Assignació</string>
     <string name="dictate__mappings_empty_summary">Afegeix una regla per substituir automàticament paraules o frases a cada transcripció — exacta, sense tokens d\'IA.</string>
@@ -1650,6 +1715,8 @@
     <string name="dictate__mappings_wholeword_summary">Substitueix només paraules independents, no coincidències dins de paraules més llargues.</string>
     <string name="dictate__mappings_wholeword_title">Només paraula sencera</string>
     <string name="dictate__wear_standalone_summary">Envia la teva clau API al rellotge perquè pugui dictar sense el telèfon a prop.</string>
+    <string name="dictate__wear_tether_notif_channel_name">Dictat des del rellotge</string>
+    <string name="dictate__wear_tether_notif_title">Transcrivint per al rellotge…</string>
     <string name="dictate__wear_standalone_title">Sincronitza la clau amb el rellotge</string>
     <string name="emoji__search__hint">Cerca emojis</string>
     <string name="emoji__row__open_panel">Obre tots els emojis</string>
@@ -1681,9 +1748,9 @@
     <string name="dictate__audio_source_voice_recognition_summary">Optimitzat per a la veu amb menys processament — prova-ho si la transcripció és inexacta</string>
     <string name="dictate__audio_source_unprocessed">Sense processar (cru)</string>
     <string name="dictate__audio_source_unprocessed_summary">Sense cap processament; recorre al reconeixement de veu si el teu telèfon no ho admet</string>
-    <string name="dictate__security_group">Seguretat</string>
     <string name="dictate__trust_user_certs_title">Confia en els certificats d\'usuari</string>
     <string name="dictate__trust_user_certs_summary">Confia en certificats de CA que has instal·lat tu mateix, per a punts auto-allotjats darrere d\'una CA privada.</string>
+    <string name="dictate__client_cert_title">Certificat de client</string>
     <string name="dictate__stats_title">Estadístiques</string>
     <string name="dictate__stats_menu_summary">Paraules, temps estalviat, ratxa i més</string>
     <string name="dictate__history_title">Historial</string>
@@ -1763,7 +1830,8 @@
     <string name="dictate__promo_milestone_count">%s dictats amb Dictate! 🎉</string>
     <string name="dictate__promo_milestone_action">Estadístiques</string>
     <string name="dictate__reasoning_effort_title">Esforç de raonament</string>
-    <string name="dictate__reasoning_effort_off">Desactivat</string>
+    <string name="dictate__reasoning_effort_off">Per defecte del proveïdor</string>
+    <string name="dictate__reasoning_effort_none">Sense raonament</string>
     <string name="dictate__reasoning_effort_off_summary">Predeterminat del proveïdor — deixa-ho desactivat per a models sense raonament</string>
     <string name="dictate__reasoning_effort_minimal">Mínim</string>
     <string name="dictate__reasoning_effort_minimal_summary">El més ràpid, poc raonament</string>
@@ -1772,6 +1840,9 @@
     <string name="dictate__reasoning_effort_medium">Mitjà</string>
     <string name="dictate__reasoning_effort_medium_summary">Equilibri entre raonament i velocitat</string>
     <string name="dictate__reasoning_effort_high">Alt</string>
+    <string name="dictate__reasoning_effort_xhigh">Molt alt</string>
+    <string name="dictate__reasoning_effort_max">Màxim</string>
+    <string name="dictate__reasoning_effort_app_default">{name} (per defecte)</string>
     <string name="dictate__reasoning_effort_high_summary">Màxim raonament, més lent</string>
     <string name="dictate__reasoning_effort_custom">Personalitzat</string>
     <string name="dictate__action_save_audio">Desa l\'àudio</string>
@@ -2079,6 +2150,103 @@
     <string name="apptour63__outro_eyebrow">Això és la 6.3</string>
     <string name="apptour63__outro_title">Menys marrades, el mateix teclat</string>
     <string name="apptour63__outro_body">No canvia res en la manera com dictes — la teva clau, el teu servidor o un model al dispositiu. Retrobaràs totes les visites a Configuració › Quant a.</string>
+    <string name="apptour64__cta_languages">Tria els idiomes</string>
+    <string name="apptour64__cta_providers">Mostra els proveïdors</string>
+    <string name="apptour64__intro_eyebrow">Dictate 6.4</string>
+    <string name="apptour64__intro_title">Traduït al telèfon, símbols al teu gust</string>
+    <string name="apptour64__intro_body">Escriu en un idioma i el camp s’omple en un altre, traduït en aquest dispositiu. Les dues pàgines de símbols poden dur les tecles que triïs. A més, hi ha proveïdors nous i un model sense connexió molt millor, una paraula que, en dir-la, converteix un dictat en una instrucció, i una revisió de privacitat i seguretat de tota l’aplicació.</string>
+    <string name="apptour64__translate_eyebrow">Nou: tradueix</string>
+    <string name="apptour64__translate_title">Una traducció que no surt mai del telèfon</string>
+    <string name="apptour64__translate_body">Toca Tradueix a la Smartbar i escriu al camp de sobre — el camp de l’aplicació s’omple amb la traducció a mesura que escrius. Els models de Mozilla fan la feina en aquest dispositiu, en 49 idiomes, i res del que escrius no s’envia enlloc. La tecla de retorn insereix la traducció acabada abans d’enviar, de manera que cap missatge no surt mig traduït. Cada idioma es baixa una sola vegada, i la llista en mostra la mida abans que el baixis.</string>
+    <string name="apptour64__symbols_eyebrow">Nou: els teus propis símbols</string>
+    <string name="apptour64__symbols_title">Els símbols que fas servir, on els vols</string>
+    <string name="apptour64__symbols_body">A Teclat › Símbols personalitzats, les dues pàgines de símbols passen a ser teves, en tots els idiomes. Toca una tecla a la imatge de la pàgina, tria què escriu i què ofereix la seva pulsació llarga, i arrossega-ho fins a l’ordre que vulguis. Una paleta recull els símbols que el teu teclat encara no té. Mentre no canviïs cap tecla, les pàgines són idèntiques a les de sèrie, i una disposició acabada es pot exportar per compartir-la.</string>
+    <string name="apptour64__providers_eyebrow">Proveïdors i models sense connexió</string>
+    <string name="apptour64__providers_title">Proveïdors nous i un model sense connexió millor</string>
+    <string name="apptour64__providers_body">El Grok d’xAI ara també transcriu, com a fitxer i en directe, amb la mateixa clau amb què reformula. Scaleway i OVHcloud mantenen l’àudio i el text dins de la UE. Sense connexió, el Parakeet Ultra substitueix el Parakeet TDT 0.6B v3: els mateixos 670 MB i els mateixos 25 idiomes, amb un 29 % menys d’errors en alemany. Si fas servir el v3, baixa l’Ultra a la llista de models al dispositiu i esborra l’antic — fins llavors el v3 continua funcionant. I la llista de proveïdors ara només mostra els que fas servir; tots els altres són a «Afegeix un proveïdor», amb un cercador.</string>
+    <string name="apptour64__command_eyebrow">Nou: paraula d’ordre</string>
+    <string name="apptour64__command_title">Digues la paraula i el dictat es converteix en una instrucció</string>
+    <string name="apptour64__command_body">Tria una paraula a Reformulació, per exemple «Jarvis». Un dictat que comenci amb aquesta paraula s’executa com una instrucció en directe: sobre el text seleccionat, o com una pregunta si no hi ha res seleccionat. Només compta la primera paraula, així que una frase que simplement la mencioni s’escriu com sempre. Els prompts automàtics també funcionen ara com cal: sempre reben el dictat sobre el qual actuen, i un que només contingui [text entre claudàtors] s’afegeix al final tal qual en lloc d’anar al model.</string>
+    <string name="apptour64__privacy_eyebrow">Privacitat i seguretat</string>
+    <string name="apptour64__privacy_title">Tota l’aplicació, revisada</string>
+    <string name="apptour64__privacy_body">S’ha revisat cada part del Dictate pel que fa a la privacitat i la seguretat, i el que ha sortit s’ha corregit. Un dictat en un camp de contrasenya o PIN es queda fora de l’historial, ara també amb el botó flotant. La còpia de seguretat al núvol d’Android només s’emporta les teves claus d’API xifrades d’extrem a extrem. I «Confia en els certificats d’usuari» ara es configura per a cada compte de proveïdor en lloc de per a tots alhora.</string>
+    <string name="apptour64__more_eyebrow">A més</string>
+    <string name="apptour64__more_title">Tota la resta de la 6.4</string>
+    <string name="apptour64__more_body">Els canvis més petits, per a qui vulgui els detalls. Si no t’interessen, passa endavant.</string>
+    <string name="apptour64__more_typing">Escriptura</string>
+    <string name="apptour64__more_typing_slips">Els suggeriments entenen les errades: una lletra a la tecla equivocada, dues lletres intercanviades, una errada en una paraula mig escrita. La paraula que volies apareix molt més sovint, i cada pulsació és més ràpida.</string>
+    <string name="apptour64__more_typing_autocorrect">Amb la correcció automàtica desactivada, les correccions continuen apareixent a la barra de suggeriments. L’interruptor només decideix si l’espai substitueix la paraula.</string>
+    <string name="apptour64__more_typing_glide">Escriure lliscant ara troba paraules que comencen o acaben amb una lletra accentuada — en hongarès, rus, finès, polonès, turc i més idiomes.</string>
+    <string name="apptour64__more_typing_swipe">Lliscar de costat sobre les lletres ja no canvia l’idioma, cosa que passava sobretot sense voler. La tecla del globus encara ho fa, i a «Gestos &amp; Escriure lliscant» pots recuperar el lliscament.</string>
+    <string name="apptour64__more_typing_punctuation">Un signe de puntuació just després d’una correcció automàtica ocupa el lloc del seu espai, i lliscar per la barra d’espai ja no surt de la seva línia.</string>
+    <string name="apptour64__more_typing_calculator">La calculadora respon abans del «=», i un toc al resultat completa la línia.</string>
+    <string name="apptour64__more_typing_size">El teclat recorda la seva mida per a cada idioma.</string>
+    <string name="apptour64__more_typing_languages">L’afrikaans ja és un idioma de teclat complet. Per a una disposició nova només cal triar l’idioma — els altres camps s’omplen sols.</string>
+    <string name="apptour64__more_dictation">Dictat</string>
+    <string name="apptour64__more_dictation_stop">Aturar un dictat que encara espera el servidor conserva la gravació, a punt per tornar-la a enviar.</string>
+    <string name="apptour64__more_dictation_timeout">Una connexió que s’encalla es rendeix després d’un sol temps d’espera en lloc de quatre, i una sol·licitud que el proveïdor ha rebutjat no es torna a enviar.</string>
+    <string name="apptour64__more_dictation_live">Una paraula que esborres durant un dictat en directe es queda esborrada, i dos dictats seguits porten un espai entre tots dos.</string>
+    <string name="apptour64__more_dictation_hold">En mantenir el micro per parlar: un toc lent continua sent un toc, i mantenir-lo menys d’un segon es descarta.</string>
+    <string name="apptour64__more_dictation_talkback">TalkBack pot trobar i prémer el micro, i anuncia què està fent el dictat.</string>
+    <string name="apptour64__more_clipboard">Porta-retalls i emojis</string>
+    <string name="apptour64__more_clipboard_pins">Els elements fixats ara queden a baix, amb pestanyes per saltar d’un grup a l’altre. «Elements fixats a dalt» recupera l’ordre antic.</string>
+    <string name="apptour64__more_clipboard_chips">Els xips d’enllaç, correu i número al costat d’un text copiat es poden desactivar.</string>
+    <string name="apptour64__more_clipboard_emoji">La fila d’emojis es desplaça i respon a la pulsació llarga, i la cerca d’emojis mostra dues files.</string>
+    <string name="apptour64__more_elsewhere">Botó flotant i rellotge</string>
+    <string name="apptour64__more_elsewhere_bubble">El botó flotant pot esperar que hi hagi un teclat obert abans d’aparèixer, i escriu al camp web que has tocat.</string>
+    <string name="apptour64__more_elsewhere_watch">Al rellotge, un dictat acaba com ho demana el seu camp — enviar, cercar o una marca de verificació —, amb enviament automàtic si el vols, i l’espera mostra els segons.</string>
+    <string name="apptour64__outro_eyebrow">Això és la 6.4</string>
+    <string name="apptour64__outro_title">Més al telèfon, més al teu gust</string>
+    <string name="apptour64__outro_body">La traducció i el nou model sense connexió funcionen sense xarxa, i tota la resta continua funcionant tal com ho vas configurar — la teva clau, el teu servidor o un model al dispositiu. Retrobaràs totes les visites a Configuració › Quant a.</string>
+    <string name="apptour65__intro_eyebrow">Dictate 6.5</string>
+    <string name="apptour65__intro_title">Menys errors sense connexió, i un pla B per al teu proveïdor</string>
+    <string name="apptour65__intro_body">El Fluid Speech Pro s’equivoca menys al mateix telèfon. Quan no es pot contactar amb el teu proveïdor, un altre en pren el relleu. El botó flotant s’encarrega dels dictats llargs, els proveïdors porten models més nous i les teves paraules personalitzades ara arriben a tots.</string>
+    <string name="apptour65__pro_eyebrow">Model nou sense connexió</string>
+    <string name="apptour65__pro_title">Fluid Speech Pro: menys errors, al mateix telèfon</string>
+    <string name="apptour65__pro_body">El Fluid Speech Pro és un model nou al dispositiu per a 25 idiomes europeus. Fa aproximadament una cinquena part menys d’errors que el Parakeet Ultra — en alemany, 4,7 paraules de cada cent en lloc de 5,7 — i és a penes més lent. Baixa’l a la llista de models al dispositiu (729 MB). L’Ultra es queda i continua funcionant; esborra’l quan hagis canviat si vols recuperar l’espai.</string>
+    <string name="apptour65__fallback_eyebrow">Nou: alternativa</string>
+    <string name="apptour65__fallback_title">Quan no es pot contactar amb el teu proveïdor, un altre en pren el relleu</string>
+    <string name="apptour65__fallback_body">A Proveïdors d’IA › Transcripció, tria un segon proveïdor com a alternativa. Si no es pot contactar amb el principal — no tens connexió, o el servidor de casa ha caigut —, l’alternativa s’encarrega del dictat en pocs segons, i una icona de desviació a la Smartbar ho indica. Un proveïdor que respon lentament o amb un error es queda el dictat, així que no es paga res dues vegades. Amb la transcripció al dispositiu com a alternativa, pots dictar fins i tot on no hi ha gens de cobertura.</string>
+    <string name="apptour65__floating_eyebrow">Botó flotant</string>
+    <string name="apptour65__floating_title">Dictats llargs des del botó flotant</string>
+    <string name="apptour65__floating_body">Amb el dictat llarg activat, el botó flotant té Següent al costat: cada part es transcriu mentre continues parlant, el rètol al costat del botó la mostra i el text sencer va al camp quan t’atures. El botó també es pot posar en pausa, i tries els seus botons addicionals en una sola llista. Si el mantens premut, s’obre un menú que també canvia l’idioma de transcripció.</string>
+    <string name="apptour65__providers_eyebrow">Proveïdors</string>
+    <string name="apptour65__providers_title">Models més nous, i les teves paraules personalitzades arreu</string>
+    <string name="apptour65__providers_body">ElevenLabs ara transcriu amb el model Scribe v3, que segons ElevenLabs fa un 27 % menys d’errors pel mateix preu; els comptes que havien triat el v2 el conserven. AssemblyAI ofereix el model «dictation»: text net en menys d’un segon, sense crosses ni falsos inicis, per unes tres vegades el preu. I les teves paraules personalitzades arriben a cada proveïdor al camp que hi té reservat, inclosa la transcripció en temps real. Deepgram, AssemblyAI i ElevenLabs en cobren una mica més.</string>
+    <string name="apptour65__more_title">Tota la resta de la 6.5</string>
+    <string name="apptour65__more_dictation_midsentence">Un dictat al mig d’una frase comença amb minúscula i deixa fora el punt final, i els noms conserven la majúscula.</string>
+    <string name="apptour65__more_dictation_fullstop">Interruptor nou a Sortida: «Omet el punt final» quan un dictat és una sola frase.</string>
+    <string name="apptour65__more_dictation_ondevice">La transcripció al dispositiu carrega el model mentre encara parles, així que el text arriba abans quan acabes.</string>
+    <string name="apptour65__more_dictation_share">Una gravació compartida amb el Dictate té la seva pròpia tria d’idioma, que es recorda per a la propera vegada.</string>
+    <string name="apptour65__more_dictation_voiceinput">Com a entrada de veu d’Android, el Dictate apareix en telèfons configurats en qualsevol idioma, respon a totes les aplicacions que ho demanen i ja no queda tapat per una barra de navegació amb botons.</string>
+    <string name="apptour65__more_providers">Proveïdors</string>
+    <string name="apptour65__more_providers_reasoning">L’esforç de raonament ara es configura a cada proveïdor i només ofereix els valors que accepta el seu model. Una tria que ja havies fet passa a la més propera.</string>
+    <string name="apptour65__more_providers_luna">OpenAI reformula per defecte amb el GPT-6 Luna, perquè OpenAI desactiva els models GPT-4 al gener.</string>
+    <string name="apptour65__more_providers_gemini">La transcripció en temps real de Gemini ja no repeteix text anterior després d’una pausa, i executa les instruccions que dius, com ara «fes-ho més formal».</string>
+    <string name="apptour65__more_providers_thinking">Els models de xat de Gemini poden transcriure amb l’esforç de raonament que triïs.</string>
+    <string name="apptour65__more_providers_models">AssemblyAI ara fa servir per defecte Universal-3.5 Pro, i Soniox, stt-async-v6.</string>
+    <string name="apptour65__more_providers_azure">Azure escriu les paraulotes tal com es diuen en lloc de fer-ho amb asteriscs.</string>
+    <string name="apptour65__more_providers_network">El proxy ara també porta la transcripció en temps real i les llistes de models, i un compte de proveïdor pot presentar un certificat de client, per a servidors darrere de Cloudflare Access.</string>
+    <string name="apptour65__more_providers_ownserver">Els prompts i les gravacions compartides funcionen amb un servidor propi que no necessita clau.</string>
+    <string name="apptour65__more_prompts">Prompts</string>
+    <string name="apptour65__more_prompts_instruction">La formatació automàtica segueix la instrucció de reformulació que vas escriure.</string>
+    <string name="apptour65__more_prompts_question">Un prompt actua sobre una pregunta dictada en lloc de respondre-la.</string>
+    <string name="apptour65__more_prompts_field">Un prompt sense res seleccionat actua sobre tot el camp, i t’ho diu quan una aplicació no en cedeix el contingut.</string>
+    <string name="apptour65__more_typing_polish">Els suggeriments en polonès recuperen les lletres que la gent omet: ą, ć, ę, ł, ń, ó, ś, ź, ż.</string>
+    <string name="apptour65__more_typing_addresses">Les adreces electròniques i els noms amb punts apareixen a la barra de suggeriments tal com els escrius.</string>
+    <string name="apptour65__more_typing_inside">Un suggeriment triat amb el cursor dins d’una paraula substitueix la paraula sencera.</string>
+    <string name="apptour65__more_typing_enter">Mantenir premuda la tecla de retorn envia una tecla de retorn real, per a terminals.</string>
+    <string name="apptour65__more_settings">Còpies de seguretat i configuració</string>
+    <string name="apptour65__more_settings_backup">Una còpia de seguretat pot incloure les teves claus d’API, protegides amb una contrasenya. La restauració combina sense duplicar res i només esborra el que has marcat.</string>
+    <string name="apptour65__more_settings_prompts">Els prompts desats es traslladen amb la còpia de seguretat pròpia d’Android i amb la transferència d’un telèfon a un altre.</string>
+    <string name="apptour65__more_settings_help">Una fila Ajuda a la pantalla inicial de la configuració obre la nova guia d’usuari.</string>
+    <string name="apptour65__more_settings_chinese">El Dictate ara està disponible en xinès tradicional (Taiwan), gràcies a un col·laborador.</string>
+    <string name="apptour65__sayova_eyebrow">Del desenvolupador del Dictate</string>
+    <string name="apptour65__sayova_title">SayOVA: un assistent d’IA al teu rellotge</string>
+    <string name="apptour65__sayova_body">Conversa amb Google Gemini o OpenAI directament des del teu rellotge Wear OS: parla amb naturalitat, interromp quan vulguis i llegeix la resposta a mesura que arriba. SayOVA fa d’intèrpret entre 21 idiomes, posa temporitzadors, desa notes i prepara missatges al teu telèfon. Com el Dictate, funciona amb la teva pròpia clau d’API, sense compte.</string>
+    <string name="apptour65__outro_eyebrow">Això és la 6.5</string>
+    <string name="apptour65__outro_title">Més fiable, dictis on dictis</string>
+    <string name="apptour65__outro_body">El Fluid Speech Pro funciona sense connexió, l’alternativa entra en joc quan el teu servidor no respon, i tota la resta continua funcionant tal com ho vas configurar — la teva clau, el teu servidor o un model al dispositiu. Retrobaràs totes les visites a Configuració › Quant a.</string>
     <string name="changelog__v5_0_0">• NOU: Escriptura lliscant — llisca per les tecles per escriure paraules senceres, amb diccionaris per idioma que es baixen a demanda. 👆\n• NOU: Suggeriments de paraules i correcció automàtica — els errors es corregeixen sols i la paraula que has escrit queda a un toc. ✨\n• NOU: Transcripció en temps real — mira com les teves paraules apareixen mentre parles, amb OpenAI, Deepgram, Soniox, AssemblyAI i ElevenLabs. ⚡\n• NOU: Tres proveïdors de transcripció més — ElevenLabs Scribe, Deepgram i AssemblyAI. ☁️\n• NOU: Disposició de dictat clàssica — la pantalla de veu sense teclat de Dictate 3 ha tornat, fixada o a un simple lliscament. 🎙️\n• NOU: Biblioteca d’indicacions de la comunitat — explora i comparteix indicacions de reformulació. 📚\n• NOU: Estadístiques de dictat amb fites. 📊\n• NOU: Model sense connexió NVIDIA Parakeet, a més d’un filtre de silenci que omet els enregistraments buits. 📴\n• Més: un botó flotant més estable, control de l’esforç de raonament, resposta hàptica, un nou tema E-Reader i desenes de correccions. 🛠️</string>
     <string name="media__tab__gifs">GIFs</string>
     <string name="prefs__media__gif__title">GIFs</string>
@@ -2093,6 +2261,11 @@
     <string name="prefs__media__gif_setup__step3">Copia la teva clau i enganxa-la al camp de sota.</string>
     <string name="prefs__media__gif_setup__open_klipy">Obre el KLIPY Partner Panel</string>
     <string name="prefs__media__gif_setup__key_label">Clau de l\'API de KLIPY</string>
+    <string name="prefs__media__gif_content_filter">Cerca segura</string>
+    <string name="prefs__media__gif_content_filter__high">Estricta</string>
+    <string name="prefs__media__gif_content_filter__medium">Moderada</string>
+    <string name="prefs__media__gif_content_filter__low">Lleugera</string>
+    <string name="prefs__media__gif_content_filter__off">Desactivada</string>
     <string name="prefs__media__gif_setup__privacy_note">Els teus termes de cerca només s\'envien a KLIPY mentre el tauler de GIFs està obert — mai durant el dictat.</string>
     <string name="gif__search_placeholder">Cerca a KLIPY</string>
     <string name="gif__powered_by">Amb la tecnologia de KLIPY</string>
@@ -2100,6 +2273,10 @@
     <string name="gif__error">No s\'han pogut carregar els GIFs. Comprova la connexió i la clau d\'API.</string>
     <string name="gif__setup_needed">Afegeix una clau gratuïta de l\'API de KLIPY a Configuració per cercar GIFs</string>
     <string name="gif__setup_needed_action">Configura la cerca de GIFs</string>
+    <string name="gif__search_off">La cerca de GIFs està desactivada</string>
+    <string name="quick_action__forward_delete__tooltip">Esborra el caràcter després del cursor</string>
+    <string name="dictate__error_no_rewording_model">Tria un model de reformulació per a %1$s</string>
+    <string name="dictate__model_placeholder_required">obligatori: tria o escriu un model</string>
     <string name="gif__copied_to_clipboard">GIF copiat al porta-retalls — mantén premut per enganxar</string>
     <string name="gif__insert_failed">No s\'ha pogut inserir el GIF</string>
     <string name="quick_action__ime_ui_mode_gif">GIF</string>
@@ -2196,6 +2373,25 @@
     <string name="dictate__action_top_up">Recarrega el saldo</string>
     <string name="dictate__promo_low_credit_message">Saldo gairebé esgotat.</string>
     <string name="dictate__promo_low_credit_action">Recarrega</string>
+    <string name="dictate__promo_sayova_message">App nova: IA al teu rellotge</string>
+    <string name="dictate__promo_sayova_action">Descobreix</string>
+    <string name="about__more_apps__title">Més apps</string>
+    <string name="about__more_apps__summary">SayOVA i TunerToGo per al teu rellotge</string>
+    <string name="about__more_apps__tunertogo_tagline">Afinador d’instruments per a Wear OS</string>
+    <string name="about__more_apps__tunertogo_description">Un afinador precís sempre al canell, a punt tan bon punt agafes l’instrument.</string>
+    <string name="about__more_apps__tunertogo_feature_instruments">Guitarra, baix, ukulele, violí i més, amb detecció automàtica de cordes</string>
+    <string name="about__more_apps__tunertogo_feature_chromatic">Mode cromàtic per a qualsevol altre instrument i per a la veu</string>
+    <string name="about__more_apps__tunertogo_feature_vibration">Una vibració curta quan la corda està afinada, sense apartar la vista de les clavilles</string>
+    <string name="about__more_apps__tunertogo_feature_privacy">Sense accés a internet ni anuncis: el so s’analitza al rellotge i mai no es desa</string>
+    <string name="about__more_apps__tunertogo_requirements">Cal un rellotge amb Wear OS 3 o posterior amb micròfon. Funciona sense app al mòbil.</string>
+    <string name="about__more_apps__intro">També de DevEmperor, el desenvolupador del Dictate:</string>
+    <string name="about__more_apps__sayova_tagline">Assistent de veu amb IA per a Wear OS</string>
+    <string name="about__more_apps__sayova_description">Parla amb Google Gemini o OpenAI des del rellotge: amb naturalitat, interromp quan vulguis i llegeix la resposta mentre l’escoltes.</string>
+    <string name="about__more_apps__sayova_feature_interpreter">Intèrpret entre 21 idiomes, amb les dues bandes com a text</string>
+    <string name="about__more_apps__sayova_feature_tasks">Posa temporitzadors i alarmes, desa notes i cerca al web</string>
+    <string name="about__more_apps__sayova_feature_phone">Prepara missatges, cites i rutes al mòbil, a punt perquè els enviïs</string>
+    <string name="about__more_apps__sayova_feature_privacy">La teva pròpia clau d’API: sense compte, sense seguiment, de codi obert</string>
+    <string name="about__more_apps__sayova_requirements">Cal un rellotge amb Wear OS 3 o posterior amb micròfon i una clau d’API de Google Gemini o OpenAI. El teu proveïdor factura l’ús.</string>
     <string name="prefs__media__sticker__title">Adhesius</string>
     <string name="prefs__media__sticker_folder__title">Carpeta d\'adhesius</string>
     <string name="prefs__media__sticker_folder__summary_unset">Trieu una carpeta amb imatges vostres</string>
@@ -2263,8 +2459,8 @@
     <string name="sticker__source_hint">Són punts de partida, no garanties: si la carpeta no hi és, el selector s\'obre com sempre. Les aplicacions que es guarden els adhesius per a elles, com el teclat de Samsung, només els poden compartir amb Dictate.</string>
     <string name="sticker__import_progress">Copiant {done} de {total}</string>
     <string name="sticker__import_cancel">Toqueu per aturar. El que s\'ha copiat es queda.</string>
-    <string name="sticker__refused_declares_nothing">Aquesta aplicació no accepta imatges del teclat: s\'ha copiat al porta-retalls, manteniu premut per enganxar</string>
-    <string name="sticker__refused_accepts_only">Aquesta aplicació només accepta {accepted} i aquest adhesiu és {own}: s\'ha copiat al porta-retalls, manteniu premut per enganxar</string>
+    <string name="sticker__refused_declares_nothing">S\'ha copiat: manteniu premut per enganxar. Aquesta aplicació no accepta imatges del teclat.</string>
+    <string name="sticker__refused_accepts_only">S\'ha copiat: manteniu premut per enganxar. Aquesta aplicació només accepta {accepted} i aquest adhesiu és {own}.</string>
     <string name="sticker__move_to_pack">Mou a un paquet</string>
     <string name="sticker__pack_none">Sense paquet</string>
     <string name="sticker__move_failed">No s\'ha pogut moure l\'adhesiu</string>

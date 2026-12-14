@@ -35,6 +35,7 @@ import dev.patrickgold.florisboard.ime.nlp.SuggestionProvider
 import dev.patrickgold.florisboard.ime.nlp.WordOrigin
 import dev.patrickgold.florisboard.ime.nlp.WordSuggestionCandidate
 import dev.patrickgold.florisboard.lib.devtools.flogDebug
+import dev.patrickgold.florisboard.lib.devtools.flogInfo
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -110,8 +111,8 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
                 if (word.length <= prefix.length || !lower.startsWith(prefix)) return@mapNotNull null
                 val suffix = word.substring(prefix.length)
                 // Fold one character rather than the whole suffix: this runs on every keystroke, and
-                // Normalizer.normalize is the expensive half of [DictFold.foldFrench].
-                val initial = DictFold.foldFrench(suffix.take(1)).firstOrNull() ?: return@mapNotNull null
+                // Normalizer.normalize is the expensive half of [DictFold.foldAccents].
+                val initial = DictFold.foldAccents(suffix.take(1)).firstOrNull() ?: return@mapNotNull null
                 if (initial in FRENCH_ELISION_INITIALS) prefix to suffix else null
             }
         }
@@ -336,6 +337,20 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
             word == "i" -> "I"
             else -> null
         }
+
+        /**
+         * Whether [word] (lowercase) is as usual with a capital as without in [language], while its
+         * dictionary entry is the small one: nothing about it says which a dictation opening with it in
+         * the middle of a sentence meant, so it keeps the capital its provider gave it (#476). German formal
+         * address, and „Guten Morgen“ — measured on the emulator as „Ich glaube, sie kommen“ and „Guten
+         * morgen“ before this list (2026-11-11). The bigram table cannot decide it: it is stored small.
+         * A language with a measured list beside its dictionary has that as well ([mixedCaseFor]).
+         */
+        internal fun capitalAlsoUsualIn(word: String, language: String): Boolean =
+            language.equals("de", ignoreCase = true) && word in GERMAN_CAPITAL_ALSO_USUAL
+
+        private val GERMAN_CAPITAL_ALSO_USUAL =
+            setOf("sie", "ihnen", "ihr", "ihre", "ihrem", "ihren", "ihrer", "ihres", "morgen")
 
         // Legacy ISO-639 codes that java.util.Locale still reports; map them to the modern code the
         // dictionary files use.
@@ -671,6 +686,25 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
         /** Every dictionary spelling that folds to [key], most frequent first. */
         fun formsOf(key: String): List<String> = variants[key] ?: listOfNotNull(canonical[key])
 
+        /**
+         * Whether this dictionary writes words with a capital where they take one, i.e. whether a word it
+         * stores small is small for a reason ([listKnowsCase]). The bundled English list stored everything
+         * small, `tuesday` included, until tools/glide-dict/recase.py gave it its capitals (#476);
+         * generate.py still writes a language without a Hunspell dictionary all in lowercase.
+         */
+        val knowsCase: Boolean by lazy { listKnowsCase(canonical.values) }
+
+        /**
+         * How to show [key] when a context table says the corpus wrote it [written] there (issue #451):
+         * the dictionary's own form of that spelling, so a noun keeps its capital; the corpus spelling
+         * itself when the dictionary has no such form; and the most frequent spelling without one. Showing
+         * the most frequent spelling regardless is what predicted `à` after French "il".
+         */
+        fun spell(key: String, written: String?): String {
+            if (written == null) return canonical[key] ?: key
+            return formsOf(key).firstOrNull { it.equals(written, ignoreCase = true) } ?: written
+        }
+
         companion object {
             /** For a subtype whose language has no dictionary at all — see [dictLangFor]. */
             val EMPTY = LowerIndex("", emptyMap(), emptyMap(), emptySet())
@@ -678,6 +712,26 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
     }
 
     private val lowerIndexByLang = guardedByLock { mutableMapOf<String, LowerIndex>() }
+
+    private val mixedCaseByLang = guardedByLock { mutableMapOf<String, Set<String>>() }
+
+    /**
+     * The words [lang]'s dictionary stores small although a corpus writes them with a capital mid-sentence at
+     * least half the time — `ben`, `terry`, `frank`, and `north` from North Carolina (#476). Too often small
+     * to be capitalised when typed, too often a name for a dictation to take a provider's capital off them.
+     * Measured by tools/glide-dict/recase.py --mixed into `ime/dict/<lang>_case_mixed.txt`: English and
+     * Croatian (rijeka, luka, hrvatska, sabor) first, then German (Essen, Zeit, Liebe, which its list writes
+     * small for the verbs) and thirteen more whose lists wrote names small (#480: João, Danmark, Paris).
+     * Empty for every other language. The file ships in the APK for a downloaded list too, so it needs no
+     * download of its own.
+     */
+    private suspend fun mixedCaseFor(lang: String): Set<String> = mixedCaseByLang.withLock { cache ->
+        cache.getOrPut(lang) {
+            runCatching { appContext.assets.readText("ime/dict/${lang}_case_mixed.txt") }.getOrNull()
+                ?.lineSequence()?.map { it.trim() }?.filter { it.isNotEmpty() }?.toSet()
+                .orEmpty()
+        }
+    }
 
     // Lexicographically sorted word list per language, used by the beam decoder to prune partial paths that
     // are no longer a prefix of any real word (issue #242). Shares its strings with the LowerIndex, so this
@@ -788,6 +842,69 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
         return false
     }
 
+    /**
+     * Which words a dictation may write small when it opens in the middle of a sentence (#476): those one
+     * of the user's keyboard languages writes small, and none only with a capital. The dictionaries store a
+     * word capitalised exactly when its lowercase spelling is wrong, so a German noun, a name or English `I`
+     * keep their capital; a word no dictionary knows keeps it too.
+     *
+     * Only dictionaries that write some words with a capital have a say ([LowerIndex.knowsCase]): the
+     * bundled English list used to store every word small, could not tell `again` from `tuesday`, and took
+     * the capital off every name (emulator, 2026-11-11) until it was re-cased. English `I` keeps its
+     * capital by the same rule that capitalises it when typed ([standaloneCapitalizationIn]), and a word as
+     * usual with a capital as without keeps the provider's ([capitalAlsoUsualIn], [mixedCaseFor]).
+     *
+     * Every configured keyboard language counts, not just the active one: a dictation is in whichever
+     * language the user spoke. Each index is loaded once and then shared with typing.
+     */
+    suspend fun writtenSmallMidSentence(): (String) -> Boolean {
+        val langs = LinkedHashSet<String>()
+        runCatching { subtypeManager.subtypes.forEach { s -> dictLangFor(s)?.let { langs.add(it) } } }
+        val indexes = langs.map { lowerIndexForLang(it) }.filter { it.freq.isNotEmpty() && it.knowsCase }
+        val mixed = langs.map { mixedCaseFor(it) }
+        return { word ->
+            val lower = word.lowercase()
+            val standalone = mixed.any { lower in it } ||
+                langs.any { standaloneCapitalizationIn(lower, it) != null || capitalAlsoUsualIn(lower, it) }
+            val spellings = indexes.mapNotNull { index ->
+                index.formsOf(index.fold(word)).firstOrNull { it.equals(word, ignoreCase = true) }
+            }
+            !standalone && spellings.isNotEmpty() && spellings.none { it.first().isUpperCase() }
+        }
+    }
+
+    /**
+     * True if [word] is spelled exactly so — accents included, case aside — in one of the user's *other*
+     * keyboard languages (multilingual typing, #190). Unlike [isKnownWord] this does not answer on the fold
+     * key: `slow` folds onto Polish słów, and is still an English word only as `slow`.
+     */
+    private suspend fun isWordInAnotherLanguage(word: String, subtype: Subtype): Boolean {
+        val active = dictLangFor(subtype) ?: return false
+        for (lang in acceptedDictLangs(subtype)) {
+            if (lang == active) continue
+            val index = lowerIndexForLang(lang)
+            if (index.formsOf(index.fold(word)).any { it.equals(word, ignoreCase = true) }) return true
+        }
+        return false
+    }
+
+    /**
+     * True if the user has made [word], spelled exactly so, their own: it is in their personal dictionary,
+     * by hand or promoted there — which taking a restoration back twice with Backspace does (each counts
+     * [WordLearningGate.REJECTION_WEIGHT]). The accent restoration answers to this before anything else,
+     * or `game` would become gamę every time it was typed. Merely learned is not enough, the same rung as
+     * for any correction: a word in the strip is "never known" ([WordLearningGate.Stage.SUGGESTED]).
+     */
+    private suspend fun isUsersOwnSpelling(word: String, subtype: Subtype): Boolean = isInUserDictionary(word, subtype)
+
+    /**
+     * True if [word] is a known word as written: [isKnownWord], minus the spellings that are known only
+     * because their accents fold away (`game` for gamę). Those are exactly the ones word learning has to
+     * see, or a restoration taken back could never be remembered.
+     */
+    private suspend fun isKnownAsWritten(word: String, subtype: Subtype): Boolean =
+        isKnownWord(word, subtype) && accentlessSpellingOf(word, subtype) == null
+
     /** True if [word] is a known dictionary word in any accepted language, or in the user dictionary. */
     private suspend fun isKnownWord(word: String, subtype: Subtype): Boolean {
         for (lang in acceptedDictLangs(subtype)) {
@@ -809,6 +926,31 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
             }
         }
         return isInUserDictionary(word, subtype)
+    }
+
+    /**
+     * The accented spellings [word] stands for, when it is known only because its accents were folded
+     * away — `zycie` for życie, `hote` for hôte — or null when it is a word as written (issue #451).
+     *
+     * [isKnownWord] answers on the fold key, which is right for the keyboard's own lookups and wrong for
+     * the spell checker: it called `zycie` correct, so the one Polish text it should have marked passed.
+     * Only for the languages that fold accents ([DictFold.foldsAccents]): Arabic folds too, but a vowelled
+     * مَدْرَسَة is correct Arabic, and underlining it is what its fold exists to stop. A word written this way
+     * in any other accepted language, or in the user's own dictionary, is a word.
+     */
+    private suspend fun accentlessSpellingOf(word: String, subtype: Subtype): List<String>? {
+        val spellings = ArrayList<String>()
+        for (lang in acceptedDictLangs(subtype)) {
+            val index = lowerIndexForLang(lang)
+            val forms = index.formsOf(index.fold(word))
+            if (forms.isEmpty()) continue
+            if (!DictFold.foldsAccents(lang) || forms.any { it.equals(word, ignoreCase = true) }) return null
+            // Only what the restoration would offer: `kompozycją` is a correct word the list lacks, not
+            // a misspelling of `kompozycja`.
+            forms.filterTo(spellings) { AccentRestoration.keepsTypedAccents(word, it) }
+        }
+        if (spellings.isEmpty() || isInUserDictionary(word, subtype)) return null
+        return spellings.distinct()
     }
 
     /** Dictionary words closest to (a misspelling of) [word], ranked by frequency. */
@@ -914,8 +1056,14 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
             emptyList()
         }
 
+        // A folded table merges `z moją` and `z moja`; it also kept how the corpus wrote the word there.
+        fun written(candidate: String): String? =
+            deepPrefix?.let { trigrams.spellingOf("$it $candidate")?.first }
+                ?: bigrams.spellingOf("$prevWord $candidate")?.first
+
         return mergePredictions(learnedPairs, deepPairs, corpusPairs + fallback, maxCandidateCount).map { (candidate, isLearned) ->
-            val text = index.canonical[candidate] ?: candidate
+            // A learned pair is stored as the user typed it, so it needs no spelling looked up.
+            val text = if (isLearned) index.canonical[candidate] ?: candidate else index.spell(candidate, written(candidate))
             WordSuggestionCandidate(
                 text = text,
                 confidence = (index.freq[candidate] ?: 0) / 255.0,
@@ -1201,7 +1349,47 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
                 runCatching { LearnedWordsStore.prune(appContext, lang) }
             }
         }
+        runCatching { forgetAccentlessLearnedWords(subtype) }
         Unit
+    }
+
+    /**
+     * Once per language that folds its accents: forgets the words the keyboard learned only because it
+     * could not see them (issue #451).
+     *
+     * Before Polish folded, `czesc` was a word the dictionary did not know, typed again and again by
+     * everyone who writes without diacritics — exactly what word learning exists to pick up, and from the
+     * third time on it sat in the personal dictionary. With the fold it is cześć without its accents, and a
+     * personal-dictionary entry is what tells the restoration a spelling is meant ([isUsersOwnSpelling]).
+     * Left alone, the vocabulary the keyboard built would be what keeps it from restoring exactly that
+     * user's commonest words. Seen on the emulator: two sightings under the previous release were enough.
+     *
+     * A word the user added by hand has no learned row and stays where it is; one the keyboard promoted
+     * leaves the personal dictionary with its row, as forgetting it from the strip does
+     * (`NlpManager.forgetLearnedWord`). Afterwards the same spelling can only come back by taking a
+     * restoration back twice, which is meant.
+     */
+    private suspend fun forgetAccentlessLearnedWords(subtype: Subtype) {
+        val lang = dictLangFor(subtype)?.takeIf { DictFold.foldsAccents(it) } ?: return
+        val index = lowerIndexForLang(lang)
+        // Not before the word list is there: it is what tells an accent-less spelling from a word.
+        if (index.freq.isEmpty()) return
+        val forgotten = LearnedWordsStore.forgetOnce(appContext, lang, "accentless_forgotten") { entry ->
+            val forms = index.formsOf(index.fold(entry.word))
+            forms.isNotEmpty() && forms.none { it.equals(entry.word, ignoreCase = true) } &&
+                forms.any { AccentRestoration.keepsTypedAccents(entry.word, it) }
+        } ?: return
+        val promoted = forgotten.filter { it.promoted }
+        if (promoted.isNotEmpty()) {
+            val dao = runCatching { DictionaryManager.default().florisUserDictionaryDao() }.getOrNull()
+            for (entry in promoted) {
+                runCatching { dao?.queryExactFuzzyLocale(entry.word, subtype.primaryLocale)?.forEach { dao.delete(it) } }
+            }
+            onPersonalVocabularyChanged()
+        }
+        if (forgotten.isNotEmpty()) {
+            flogInfo { "forgot ${forgotten.size} accent-less learned $lang words (${promoted.size} promoted)" }
+        }
     }
 
     override suspend fun spell(
@@ -1221,6 +1409,7 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
         if (index.freq.isEmpty()) return SpellingResult.unspecified()
         // Known in the active language OR any other configured keyboard language (multilingual, #190).
         if (isKnownWord(trimmed, subtype)) {
+            accentlessSpellingOf(trimmed, subtype)?.let { return SpellingResult.typo(it.toTypedArray()) }
             return SpellingResult.validWord()
         }
         // Unknown word → typo, offering the closest dictionary words as corrections (may be empty).
@@ -1388,7 +1577,61 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
         if (DictFold.hasNonTrivialFold(index.lang) && word.length >= 2) {
             val key = index.fold(word)
             val forms = index.formsOf(key)
-            if (forms.isNotEmpty() && forms.none { it == word }) {
+            // What the previous word says about the accents (issue #451), for the languages where that
+            // was measured: Polish `czesc` is `część` after `jedna` and `cześć` on its own, and `ze` is
+            // `że` after `wiem`. See [AccentRestoration].
+            val evidence = if (forms.isNotEmpty() && index.lang in AccentRestoration.LANGS) {
+                previousWordOf(content, index)?.let { prev ->
+                    val bigrams = bigramsFor(subtype)
+                    bigrams.spellingOf("$prev $key")?.let { (spelling, count) ->
+                        AccentRestoration.Evidence(spelling, count, bigrams.countOf("$prev $key"))
+                    }
+                }
+            } else {
+                null
+            }
+            // Compared in the casing the word was typed in: a sentence-initial `Ek` or `Je` *is* the
+            // dictionary's `ek` and `je`. Compared as stored, it read as a spelling to restore, and the
+            // strip held `Ek` as a correction of `Ek` — harmless until the next word's suggestions were
+            // late (the first words after Afrikaans loaded, on the emulator): the space then took the
+            // stale `Ek` and wrote it over `praat`.
+            val typedIsForm = forms.any { it == word || cased(it) == word }
+            // A spelling the user has made their own — put in the personal dictionary, or promoted there by
+            // taking the restoration back — is never restored again.
+            val ownSpelling = forms.isNotEmpty() && isUsersOwnSpelling(word, subtype)
+            val rival = if (typedIsForm && !ownSpelling) AccentRestoration.rival(word, forms, evidence) else null
+            if (rival != null) {
+                // A correct word the sentence would spell differently: offered beside it, and swapped in
+                // on Space only when the corpus leaves next to no doubt. The typed word stays left-most.
+                val (form, mayReplace) = rival
+                val freq = wordDataFor(subtype)[form] ?: index.freq[key] ?: 0
+                // Under its own key, not [TYPED_WORD_KEY]'s: it is a dictionary word, and the completions
+                // below would otherwise list it a second time.
+                out[word.lowercase()] = WordSuggestionCandidate(
+                    text = word, confidence = 1.0, isEligibleForAutoCommit = false, sourceProvider = this,
+                )
+                out.putIfAbsent(
+                    form.lowercase(),
+                    WordSuggestionCandidate(
+                        text = cased(form),
+                        confidence = freq / 255.0,
+                        isEligibleForAutoCommit = mayReplace && autoCorrectOn && freq >= AUTOCORRECT_MIN_FREQ,
+                        sourceProvider = this,
+                    ),
+                )
+            }
+            // A word the user's other keyboard language writes exactly so is theirs (#190): with English
+            // beside Polish, `slow` and `sad` must not become słów and sąd.
+            val restorations =
+                if (forms.isNotEmpty() && !typedIsForm && !ownSpelling && !isWordInAnotherLanguage(word, subtype)) {
+                    AccentRestoration.restorations(index.lang, word, forms, evidence)
+                } else {
+                    emptyList()
+                }
+            // The usual floor for a silent swap, except where the restoration was measured without one.
+            val restoreFloor =
+                if (index.lang in AccentRestoration.LANGS) AccentRestoration.MIN_FREQ else AUTOCORRECT_MIN_FREQ
+            if (restorations.isNotEmpty()) {
                 // Keep the typed spelling tappable and left-most so the restoration can be bypassed (#150).
                 out[TYPED_WORD_KEY + key] = WordSuggestionCandidate(
                     text = word, confidence = 1.0, isEligibleForAutoCommit = false, sourceProvider = this,
@@ -1396,17 +1639,17 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
                 // Each spelling reports its own frequency, not the key's — they are ordered by it, so
                 // showing them all at the most frequent one's confidence would flatten that order away.
                 val data = wordDataFor(subtype)
-                forms.forEachIndexed { i, form ->
+                restorations.forEachIndexed { i, form ->
                     val freq = data[form] ?: index.freq[key] ?: 0
                     out.putIfAbsent(
                         form.lowercase(),
                         WordSuggestionCandidate(
                             text = cased(form),
                             confidence = freq / 255.0,
-                            // Only the most frequent spelling may be swapped in silently, and only if it
-                            // is common enough to be worth overriding what was actually typed.
-                            isEligibleForAutoCommit =
-                                i == 0 && autoCorrectOn && freq >= AUTOCORRECT_MIN_FREQ,
+                            // Only the first spelling — the sentence's choice, else the most frequent —
+                            // may be swapped in silently, and only if it is common enough to be worth
+                            // overriding what was actually typed.
+                            isEligibleForAutoCommit = i == 0 && autoCorrectOn && freq >= restoreFloor,
                             sourceProvider = this,
                         ),
                     )
@@ -1530,7 +1773,15 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
                     // somebody's name rather than restored to `j'aime`, which the corpus attests 450 times
                     // and the name not at all. First claim wins, and the apostrophe block's is the one
                     // backed by a measurement.
-                    isEligibleForAutoCommit = autoCorrectOn && out.values.none { it.isEligibleForAutoCommit },
+                    //
+                    // A claim on this very slot for this very spelling is not another claim, though: in a
+                    // folding language the restoration above reaches a capitalised word first (`afrikaans`
+                    // folds onto Afrikaans) and proposes exactly what this block would. Counting that
+                    // proposal against itself replaced it with one that could never be taken, so `france`
+                    // and Afrikaans `engels` stayed lowercase while German `haus` became Haus.
+                    isEligibleForAutoCommit = autoCorrectOn && out.none { (key, candidate) ->
+                        candidate.isEligibleForAutoCommit && !(key == lower && candidate.text.toString() == canonical)
+                    },
                     sourceProvider = this,
                 )
             }
@@ -1655,6 +1906,20 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
             }
         }
 
+        // A finished address, offered as typed (discussion #445). The typed word only ever reached the strip
+        // beside a correction (issues #150, #241), and an address is never corrected (see
+        // [isDictionaryJudgeable]) — so it never appeared at all, and there was nothing to long-press to
+        // put it in the personal dictionary. Left-most, never auto-committed: it is what is already there.
+        // Not when the user's own copy of it is coming anyway, from the dictionary or the learned words.
+        if (WordRun.isAddressLike(word) && !isKnown && learned.none { (stored, _) -> stored.equals(word, ignoreCase = true) }) {
+            out.putIfAbsent(
+                word.lowercase(),
+                WordSuggestionCandidate(
+                    text = word, confidence = 1.0, isEligibleForAutoCommit = false, sourceProvider = this,
+                ),
+            )
+        }
+
         // The completions the sentence expects, ahead of the ones the language merely makes common
         // (issue #334, his §3.5 and §3.9). "brand ne" offers `new` before `near`, because `new` is what
         // follows `brand`; without a previous word this block is skipped and the strip is what it was.
@@ -1683,8 +1948,8 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
             val ctxTrigrams = trigramsFor(subtype)
             // Two words of evidence outrank one, but only when the exact triple is common enough to be
             // a fact about the language rather than an accident of the corpus.
-            val deep = if (contextWords.size >= 2 && !ctxTrigrams.isEmpty) {
-                val deepPrefix = contextWords.joinToString(" ")
+            val deepPrefix = if (contextWords.size >= 2 && !ctxTrigrams.isEmpty) contextWords.joinToString(" ") else null
+            val deep = if (deepPrefix != null) {
                 ctxTrigrams.topContinuations(deepPrefix, CONTEXT_COMPLETION_SCAN)
                     .firstOrNull { it.startsWith(foldedTyped) && index.freq.containsKey(it) }
                     ?.takeIf { ctxTrigrams.countOf("$deepPrefix $it") >= IN_WORD_PREDICTION_MIN_COUNT }
@@ -1699,7 +1964,11 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
             }
             for (continuation in orderContextCompletions(deep, blessed, CONTEXT_COMPLETION_MAX)) {
                 if (out.size >= completionCap) break
-                val text = cased(index.canonical[continuation] ?: continuation)
+                // In the spelling the corpus used after these words, not the language's commonest one.
+                val written = (if (continuation == deep) deepPrefix else null)
+                    ?.let { ctxTrigrams.spellingOf("$it $continuation")?.first }
+                    ?: ctxBigrams.spellingOf("$ctxPrevWord $continuation")?.first
+                val text = cased(index.spell(continuation, written))
                 out.putIfAbsent(
                     text.lowercase(),
                     WordSuggestionCandidate(
@@ -1881,6 +2150,18 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
             }
         }
 
+        // A name with a dot inside it, `my.company` or `internal.domain` (discussion #445). The break
+        // iterator already keeps it in one piece — a dot between letters joins a word in UAX#29 — but no
+        // dictionary word starts with it and none is one edit away, so the strip stayed empty and there was
+        // nothing to long-press. Offered as typed, and only when the strip would otherwise be empty: every
+        // word that has anything better keeps exactly the strip it had, and a sentence that lost its space
+        // after a full stop (`end.next`) merely gets a harmless offer of itself.
+        if (out.isEmpty() && WordRun.isDottedName(word)) {
+            out[word.lowercase()] = WordSuggestionCandidate(
+                text = word, confidence = 1.0, isEligibleForAutoCommit = false, sourceProvider = this,
+            )
+        }
+
         return out.values.take(maxCandidateCount)
     }
 
@@ -1944,7 +2225,7 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
         // order the user's own words by (issue #318, round 3). Those sightings are that record, so they
         // keep accruing. The cheap in-memory test comes first: the personal-dictionary query behind
         // [isInUserDictionary] must not run for every ordinary word.
-        val ourPromotedWord = if (!isKnownWord(trimmed, subtype)) {
+        val ourPromotedWord = if (!isKnownAsWritten(trimmed, subtype)) {
             false
         } else {
             val ours = (learnedSnapshotFor(subtype)?.scoreOfKey(folded) ?: 0.0) > 0.0 &&

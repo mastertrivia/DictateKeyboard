@@ -13,6 +13,7 @@ package dev.patrickgold.florisboard.dictate.provider
 import android.content.Context
 import com.k2fsa.sherpa.onnx.FeatureConfig
 import com.k2fsa.sherpa.onnx.OfflineCanaryModelConfig
+import com.k2fsa.sherpa.onnx.OfflineCohereTranscribeModelConfig
 import com.k2fsa.sherpa.onnx.OfflineDolphinModelConfig
 import com.k2fsa.sherpa.onnx.OfflineModelConfig
 import com.k2fsa.sherpa.onnx.OfflineRecognizer
@@ -26,6 +27,10 @@ import com.k2fsa.sherpa.onnx.VadModelConfig
 import dev.patrickgold.florisboard.dictate.TranscriptJoin
 import dev.patrickgold.florisboard.dictate.audio.AudioDecode
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.concurrent.Executors
@@ -95,6 +100,20 @@ class LocalTranscriptionProvider(
         LocalModelCatalog.byId(modelDir.name)?.maxSegmentSeconds ?: DEFAULT_MAX_SEGMENT_SECONDS
     }
 
+    /**
+     * Whether this model gets very quiet audio raised before it hears it — see [LocalModelSpec.raisesQuietAudio]
+     * and [RecognizerInput.raiseQuiet]. Applied to the whole recording before the VAD sees it, and again to
+     * every piece handed to the recognizer.
+     */
+    private val raisesQuietAudio: Boolean by lazy {
+        LocalModelCatalog.byId(modelDir.name)?.raisesQuietAudio == true
+    }
+
+    /** Silence appended to every piece, as a multiple of its length — see [LocalModelSpec.trailingSilence]. */
+    private val trailingSilence: Float by lazy {
+        LocalModelCatalog.byId(modelDir.name)?.trailingSilence ?: 0f
+    }
+
     /** Audio below this goes through in one piece, with no VAD and no seams. */
     private val singlePassSamples: Int get() = maxSegmentSeconds * AudioDecode.TARGET_SAMPLE_RATE
 
@@ -139,7 +158,7 @@ class LocalTranscriptionProvider(
             // offline fallback. Otherwise picking one would silently break every non-live path.
             val streaming = LocalModelCatalog.isStreaming(modelDir.name)
 
-            val samples = try {
+            val decoded = try {
                 AudioDecode.decodeToMono16k(request.audioFile)
             } catch (t: Throwable) {
                 throw DictateApiException(
@@ -148,10 +167,11 @@ class LocalTranscriptionProvider(
                     t,
                 )
             }
+            // Before the VAD sees it, for the models that need it: in a whisper-quiet recording the VAD
+            // finds too little speech to cut it properly. See [LocalModelSpec.raisesQuietAudio].
+            val samples = if (raisesQuietAudio) RecognizerInput.raiseQuiet(decoded) else decoded
 
-            // Honor the user's chosen input language like the cloud providers do; null/blank → Whisper
-            // auto-detect. Whisper expects the base ISO code (e.g. "de"), so drop any region suffix.
-            val language = request.language?.substringBefore('-')?.takeIf { it.isNotBlank() }.orEmpty()
+            val language = recognizerLanguage(request.language)
 
             if (streaming) {
                 return@withContext TranscriptionResult(tightened(transcribeStreaming(samples)))
@@ -186,6 +206,37 @@ class LocalTranscriptionProvider(
 
             TranscriptionResult(tightened(text))
         }
+
+    /**
+     * Loads this model into the recognizer cache and hands it straight back, so the next [transcribe] finds
+     * it in memory (#449). Meant for the moment a recording starts: the idle unload frees the model after a
+     * few minutes, and the first dictation after a pause used to pay the whole load after the stop —
+     * seconds for a 670 MB Parakeet, spent watching a spinner. [language] must be what the transcription
+     * will be asked for, since it is part of the cache key for the models that take one; a [transcribe]
+     * that arrives while this is still loading waits on the cache for the rest of it instead of loading a
+     * second copy. Never throws: a model that cannot be loaded here is loaded, and reported, by the
+     * transcription as before.
+     */
+    suspend fun preload(language: String?) = withContext(Dispatchers.Default) {
+        if (requiredFiles(modelDir.name).any { !File(modelDir, it).exists() }) return@withContext
+        runCatching {
+            if (LocalModelCatalog.isStreaming(modelDir.name)) {
+                OnlineRecognizerCache.acquire(modelDir, numThreads)
+                OnlineRecognizerCache.endUse()
+            } else {
+                RecognizerCache.acquire(modelDir, numThreads, recognizerLanguage(language))
+                RecognizerCache.endUse()
+            }
+        }
+    }
+
+    /**
+     * Honours the user's chosen input language like the cloud providers do; null/blank means Whisper's
+     * auto-detect. Whisper expects the base ISO code (e.g. "de"), so any region suffix is dropped. Shared by
+     * [transcribe] and [preload] so both ask the cache for the same entry.
+     */
+    private fun recognizerLanguage(language: String?): String =
+        language?.substringBefore('-')?.takeIf { it.isNotBlank() }.orEmpty()
 
     /**
      * The last thing every on-device transcript passes through: trimmed, and with the space taken back
@@ -246,7 +297,11 @@ class LocalTranscriptionProvider(
     private fun decodeOnce(recognizer: OfflineRecognizer, samples: FloatArray): String {
         val stream = recognizer.createStream()
         return try {
-            stream.acceptWaveform(samples, AudioDecode.TARGET_SAMPLE_RATE)
+            // A quiet piece of a recording that is loud overall is raised on its own; then the tail of
+            // silence that gives a length-budgeted decoder room. Both are no-ops for most models.
+            val raised = if (raisesQuietAudio) RecognizerInput.raiseQuiet(samples) else samples
+            val input = RecognizerInput.padWithSilence(raised, trailingSilence)
+            stream.acceptWaveform(input, AudioDecode.TARGET_SAMPLE_RATE)
             recognizer.decode(stream)
             recognizer.getResult(stream).text
         } finally {
@@ -399,6 +454,19 @@ class LocalTranscriptionProvider(
             OnlineRecognizerCache.unload() // the live streaming model (#233) is just as big
         }
 
+        private val resident = MutableStateFlow<Set<String>>(emptySet())
+
+        /**
+         * The models whose recognizer is in RAM and ready to decode, by id: at most one batch model and one
+         * live one. A model is not in here while it is being loaded, only once the load is done, so the
+         * Smartbar's phone icon can tell "loading the model" from "decoding" during *Transcribing…*.
+         */
+        val residentModels: StateFlow<Set<String>> = resident.asStateFlow()
+
+        internal fun markResident(modelId: String, loaded: Boolean) {
+            resident.update { if (loaded) it + modelId else it - modelId }
+        }
+
         /**
          * How long the recognizer may sit idle before it is unloaded from RAM; 0 disables the idle timer
          * (it is then freed only on memory pressure). Applied after the current/next transcription.
@@ -418,6 +486,8 @@ class LocalTranscriptionProvider(
 private object RecognizerCache {
     private var key: String? = null
     private var recognizer: OfflineRecognizer? = null
+    /** The id of the model [recognizer] was built from, as reported in [LocalTranscriptionProvider.residentModels]. */
+    private var modelId: String? = null
 
     // A borrowed recognizer must never be freed mid-decode: [acquire]/[endUse] track active users, and an
     // [unload] request while in use is deferred until the last user returns.
@@ -457,12 +527,12 @@ private object RecognizerCache {
         val rec = if (existing != null && cacheKey == key) {
             existing
         } else {
-            existing?.release()
-            recognizer = null
-            key = null
+            freeNow()
             buildRecognizer(encoder, decoder, tokens, joiner, model, kind, numThreads, language).also {
                 recognizer = it
                 key = cacheKey
+                modelId = modelDir.name
+                LocalTranscriptionProvider.markResident(modelDir.name, loaded = true)
             }
         }
         // A fresh use cancels any pending unload for the now-current model and marks it in use.
@@ -497,6 +567,8 @@ private object RecognizerCache {
         recognizer?.release()
         recognizer = null
         key = null
+        modelId?.let { LocalTranscriptionProvider.markResident(it, loaded = false) }
+        modelId = null
         releasePending = false
     }
 
@@ -552,6 +624,22 @@ private object RecognizerCache {
                     modelType = "canary",
                 )
             }
+            // Cohere Transcribe 2.0 Nano (#511): an encoder/decoder that, like Canary, is told its language
+            // and has no way to detect one through this runtime, so it takes the same fallback — see
+            // [cohereLanguage]. use_itn selects Cohere's "clean" transcript, which drops "um", "uh", stutters
+            // and false starts as every cloud provider here does by default; without it the model writes them
+            // down. use_punct does nothing for it (the model always punctuates) and is passed for clarity.
+            LocalModelKind.COHERE_TRANSCRIBE -> OfflineModelConfig(
+                cohereTranscribe = OfflineCohereTranscribeModelConfig(
+                    encoder = encoder.absolutePath,
+                    decoder = decoder.absolutePath,
+                    language = cohereLanguage(language),
+                    useItn = true,
+                    usePunct = true,
+                ),
+                tokens = tokens.absolutePath,
+                numThreads = numThreads,
+            )
             // SenseVoice (issue #262): one non-autoregressive model file, no encoder/decoder pair. Like
             // Canary it is told its language, but unlike Canary it accepts "auto" and detects — so an
             // unset or unsupported input language stays on detection rather than being forced to a guess.
@@ -605,6 +693,14 @@ private object RecognizerCache {
         language.lowercase().takeIf { it in CANARY_LANGUAGES } ?: "en"
 
     private val CANARY_LANGUAGES = setOf("en", "de", "fr", "es")
+
+    /**
+     * The language tag to hand Cohere Transcribe, by Canary's rule: one of the languages its catalog entry
+     * lists, otherwise English. The list is the entry's own rather than a copy, so the four the model knows
+     * but this runtime garbles (Chinese, Arabic, Greek, Polish, see the entry) are never asked for either.
+     */
+    private fun cohereLanguage(language: String): String =
+        language.lowercase().takeIf { it in LocalModelCatalog.COHERE_TRANSCRIBE_2_NANO.languages } ?: "en"
 
     /**
      * The language tag to hand SenseVoice. It speaks five and, unlike Canary, has a real "auto" mode, so

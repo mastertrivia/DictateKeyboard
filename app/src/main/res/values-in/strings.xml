@@ -128,6 +128,10 @@
     <string name="settings__home__ime_not_enabled" comment="Error message shown in Home fragment when Dictate Keyboard is not enabled in the system">{app_name} tidak diaktifkan di sistem dan tidak akan tersedia sebagai metode input di pilihan input.
 Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="settings__home__ime_not_selected" comment="Warning message shown in Home fragment when Dictate Keyboard is not selected as the default keyboard">{app_name} tidak dipilih sebagai metode masukan bawaan. Klik di sini untuk menyelesaikan masalah ini.</string>
+    <string name="dictate__settings_unreadable_card">Setelan Anda tidak dapat dibaca, jadi Dictate dimulai dengan setelan bawaan. Ketuk di sini untuk memulihkannya.</string>
+    <string name="dictate__settings_unreadable_title">Pulihkan setelan?</string>
+    <string name="dictate__settings_unreadable_message">Saat dimulai, Dictate tidak dapat membaca file setelannya. File itu disimpan tanpa diubah dan Dictate dimulai dengan setelan bawaan. “Pulihkan” mengembalikan penyedia, kunci, perintah, dan setelan Anda seperti semula. “Hapus” menghapus file lama.</string>
+    <string name="dictate__settings_restore_failed">Setelan lama masih tidak dapat dibaca.</string>
     <string name="settings__search__title" comment="Title of the settings search screen">Cari pengaturan</string>
     <string name="settings__search__placeholder" comment="Placeholder in the settings search field">Cari pengaturan…</string>
     <string name="settings__search__recent" comment="Header above recently used search terms">Pencarian terkini</string>
@@ -137,10 +141,14 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="settings__search__keywords__text_expansion" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the typing-shortcut setting, which lets a short trigger expand into a saved block of text. Translate as the words people in your language would actually type when looking for that feature, separated by spaces. Do not translate word for word; add or drop terms as makes sense.">ekspansi teks singkatan pintasan cuplikan makro teks otomatis templat snippet text expansion</string>
     <string name="settings__search__keywords__selection_metrics" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting which shows how many words and characters are selected. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">hitung kata jumlah kata karakter panjang statistik</string>
     <string name="settings__search__keywords__trim_on_copy" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting which removes spaces and line breaks at the ends of copied text. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">pangkas spasi hapus bersihkan salin potong</string>
+    <string name="settings__search__keywords__seam_case" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting which writes a dictation's first letter small inside a sentence and as a capital after its end. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">huruf besar huruf kecil kapital kapitalisasi huruf pertama</string>
+    <string name="settings__search__keywords__final_full_stop" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting which leaves the full stop off a dictation of one sentence. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">titik tanda baca akhir kalimat tanpa titik</string>
     <string name="settings__search__keywords__clear_cache">cache penyimpanan ruang berkas sementara mengosongkan hapus bersihkan</string>
+    <string name="settings__search__keywords__keyboard_size">tinggi pendek lebih besar lebih kecil ubah ukuran perbesar perkecil</string>
     <string name="settings__search__keywords__momentary_layer">tahan geser simbol lapisan tanda baca sementara sesaat 123 iphone</string>
     <string name="settings__search__keywords__emoji_row">emoji baris deret terbaru digunakan di atas papan ketik cepat</string>
     <string name="settings__search__keywords__request_timeout">batas waktu timeout lambat menunggu koneksi detik</string>
+    <string name="settings__search__keywords__floating_side_buttons">urungkan batal jeda lanjutkan buang</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Tata letak Bahasa &amp;</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Tampilkan nama-nama bahasa di</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Tampilkan label keyboard dalam bahasa subtipe</string>
@@ -435,6 +443,28 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="pref__keyboard__number_row__summary" comment="Preference summary">Tampilkan baris nomor di atas tata letak karakter</string>
     <string name="pref__keyboard__hinted_number_row_mode__label" comment="Preference title">Petunjuk baris nomor</string>
     <string name="pref__keyboard__hinted_symbols_mode__label" comment="Preference title">Simbol yang diisyaratkan</string>
+    <string name="settings__custom_symbols__title">Simbol khusus</string>
+    <string name="pref__keyboard__custom_symbols__label">Gunakan simbol khusus</string>
+    <string name="custom_symbols__edit_key">Edit tombol</string>
+    <string name="custom_symbols__key">Simbol</string>
+    <string name="custom_symbols__currency">Mata uang bahasa</string>
+    <string name="custom_symbols__long_press">Saat ditekan lama</string>
+    <string name="custom_symbols__add_placeholder">Tambah, mis. ✔ ☑ ✅</string>
+    <string name="custom_symbols__insert_as">Sisipkan sebagai</string>
+    <string name="custom_symbols__target_key">Tombol</string>
+    <string name="custom_symbols__target_long_press">Tekan lama</string>
+    <string name="custom_symbols__palette_math">Matematika</string>
+    <string name="custom_symbols__palette_arrows">Panah</string>
+    <string name="custom_symbols__palette_currencies">Mata uang</string>
+    <string name="custom_symbols__palette_punctuation">Tanda baca</string>
+    <string name="custom_symbols__palette_shapes">Bentuk</string>
+    <string name="custom_symbols__palette_greek">Yunani</string>
+    <string name="custom_symbols__palette_scripts">Superskrip &amp; subskrip</string>
+    <string name="custom_symbols__reset_all">Atur ulang semua tombol</string>
+    <string name="custom_symbols__reset_all_confirm">Kembalikan semua tombol ke bawaan?</string>
+    <string name="custom_symbols__import_confirm">Ganti simbol Anda dengan yang ada di file ini?</string>
+    <string name="custom_symbols__import_done">Simbol diimpor</string>
+    <string name="custom_symbols__import_invalid">Ini bukan file simbol</string>
     <string name="pref__keyboard__utility_key_enabled__label" comment="Preference title">Tampilkan tombol utilitas</string>
     <string name="pref__keyboard__utility_key_enabled__summary" comment="Preference summary">Menampilkan tombol utilitas yang dapat diatur di sebelah batang spasi</string>
     <string name="pref__keyboard__utility_key_action__label" comment="Preference title">Tindakan tombol utilitas</string>
@@ -443,6 +473,7 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="pref__keyboard__font_size_multiplier__label" comment="Preference title">Pengganda ukuran font</string>
     <string name="pref__keyboard__group_layout__label" comment="Preference group title">Tata letak</string>
     <string name="pref__keyboard__landscape_input_ui_mode__label" comment="Preference value">Masukan layar penuh lanskap</string>
+    <string name="pref__keyboard__keyboard_size__label">Ukuran keyboard</string>
     <string name="pref__keyboard__key_spacing__label" comment="Preference title">Jarak antartombol</string>
     <string name="pref__keyboard__key_spacing__summary" comment="Preference summary">{v}% vertikal, {h}% horizontal — jarak yang lebih lebar membuat tombol mengecil, bukan papan ketiknya.</string>
     <string name="pref__keyboard__group_keypress__label" comment="Preference group title">Tekanan tombol</string>
@@ -575,6 +606,7 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="pref__gestures__delete_key_long_press__label" comment="Preference title">Tekanan lama tombol hapus</string>
     <string name="pref__gestures__swipe_velocity_threshold__label" comment="Preference title">Ambang batas kecepatan geser</string>
     <string name="pref__gestures__swipe_distance_threshold__label" comment="Preference title">Ambang jarak geser</string>
+    <string name="settings__help__title">Bantuan</string>
     <string name="settings__other__title" comment="Title of Other settings">Lainnya</string>
     <string name="pref__other__settings_theme__label" comment="Label of Settings theme preference in Other">Pengaturan Tema</string>
     <string name="pref__other__settings_theme__auto_amoled" comment="Possible value of Settings theme preference in Other">Default sistem (AMOLED)</string>
@@ -625,11 +657,8 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="setup__select_ime__title">Pilih {app_name}</string>
     <string name="setup__select_ime__description">{app_name} sekarang sudah diaktifkan di sistem Anda. Untuk menggunakannya secara aktif, beralihlah ke {app_name} dengan memilihnya di dialog pemilih input!</string>
     <string name="setup__select_ime__switch_keyboard_btn">Ubah Papan Ketik</string>
-    <string name="setup__grant_notification_permission__title">Izinkan Notifikasi Pelaporan Crash</string>
-    <string name="setup__grant_notification_permission__description">Per-Android 13+, apl harus meminta izin untuk 
-        mengirim notifikasi. Pada Dictate, izin tersebut hanya digunakan untuk membuka jendela pelaporan crash pada saat terjadi crash.
-        Izin ini dapat diubah kapanpun pada setelan sistem.
-    </string>
+    <string name="setup__grant_notification_permission__title">Izinkan notifikasi</string>
+    <string name="setup__grant_notification_permission__description">Sejak Android 13, aplikasi harus meminta izin sebelum menampilkan notifikasi. Dictate Keyboard menampilkannya saat tombol mengambang merekam, saat model suara diunduh, dan saat jam tangan Anda mendikte melalui ponsel, serta membuka laporan crash jika aplikasi mogok. Anda dapat mengubahnya kapan saja di setelan sistem.</string>
     <string name="setup__grant_notification_permission__btn">Izinkan</string>
     <string name="setup__finish_up__title">Selesaikan</string>
     <string name="setup__finish_up__description_p1">{app_name} sekarang sudah diaktifkan di sistem ini dan siap untuk disesuaikan oleh Anda.</string>
@@ -653,6 +682,17 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="backup_and_restore__back_up__credentials_warning">Arsip ini memuat kunci API dan kata sandi Anda dalam teks biasa, beserta saldo Dictate Cloud Anda — siapa pun yang menerimanya bisa mendikte atas biaya Anda. Jangan meneruskannya, dan jika sudah, gantilah kuncinya di penyedia Anda. Semua hal lain yang dicentang di bawah ikut terbawa, termasuk riwayat transkripsi dan papan klip Anda.</string>
     <string name="backup_and_restore__back_up__credentials_excluded_note">Arsip ini tidak memuat kunci API, kata sandi, maupun saldo Dictate Cloud, jadi boleh diteruskan, tetapi juga tidak akan memulihkan milik Anda. Semua hal lain yang dicentang di bawah tetap ada di dalamnya, termasuk riwayat transkripsi dan papan klip Anda.</string>
     <string name="backup_and_restore__back_up__personal_content_note">Arsip ini tidak memuat kunci API dan kata sandi, tetapi memuat semua yang dicentang di bawah: riwayat transkripsi beserta rekaman yang disimpan, papan klip, prompt Anda, dan kata-kata yang dipelajari papan ketik dari Anda.</string>
+    <string name="backup_and_restore__back_up__encrypted_note">Arsip ini dienkripsi dengan kata sandi Anda, dan semua yang dicentang di bawah hanya dapat dipulihkan dengan kata sandi tersebut. Jika Anda lupa kata sandinya, tidak ada yang bisa memulihkan cadangan ini, bahkan Anda sendiri.</string>
+    <string name="backup_and_restore__back_up__password">Perlindungan kata sandi</string>
+    <string name="backup_and_restore__back_up__password_enabled">Enkripsi dengan kata sandi</string>
+    <string name="backup_and_restore__back_up__password_too_short">Minimal {count} karakter</string>
+    <string name="backup_and_restore__back_up__password_mismatch">Kata sandi tidak cocok</string>
+    <string name="backup_and_restore__password">Kata sandi</string>
+    <string name="backup_and_restore__password_repeat">Ulangi kata sandi</string>
+    <string name="backup_and_restore__restore__encrypted">Arsip cadangan ini dilindungi kata sandi. Masukkan kata sandi untuk melihat isinya.</string>
+    <string name="backup_and_restore__restore__unlock">Buka kunci</string>
+    <string name="backup_and_restore__restore__wrong_password">Kata sandi salah</string>
+    <string name="backup_and_restore__restore__encrypted_unreadable">Arsip ini tidak dapat dibuka. Arsip rusak, atau dibuat dengan versi Dictate yang lebih baru.</string>
     <string name="backup_and_restore__back_up__files_ime_keyboard">Ekstensi papan ketik</string>
     <string name="backup_and_restore__back_up__files_ime_spelling">Ekstensi / kamus ejaan</string>
     <string name="backup_and_restore__back_up__files_ime_theme">Ekstensi tema</string>
@@ -716,6 +756,7 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="clip__paste_item">Tempel</string>
     <string name="clip__back_to_text_input">Kembali ke teks input</string>
     <string name="clip__cant_paste">Aplikasi ini tidak mengizinkan untuk menempel konten ini.</string>
+    <string name="clip__media_copied_to_clipboard">Disalin — tekan lama untuk menempel. Aplikasi ini tidak menerima gambar dari papan ketik.</string>
     <string name="clipboard__cleared_primary_clip">Klip utama dibersihkan</string>
     <string name="clipboard__cleared_history">Riwayat dibersihkan</string>
     <string name="clipboard__cleared_full_history">Seluruh riwayat dibersihkan</string>
@@ -868,7 +909,7 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="ext__addon_management_box__managing_placeholder">Kelola {extensions}</string>
     <string name="ext__addon_management_box__addon_manager_info">Semua tugas yang terkait dengan mengimpor, mengekspor, membuat, menyesuaikan, dan menghapus ekstensi dapat ditangani melalui manajer addon terpusat.</string>
     <string name="ext__addon_management_box__go_to_page">Ke {ext_home_title}</string>
-    <string name="ext__home__info">Anda dapat mengunduh dan menginstal ekstensi dari Dictate Addons Store atau mengimpor file ekstensi apa pun yang telah Anda unduh dari internet.</string>
+    <string name="ext__home__info">Ekstensi menambahkan tema, tata letak keyboard, dan paket bahasa. Impor file ekstensi untuk menambahkannya; ekstensi yang Anda miliki tercantum di bawah.</string>
     <string name="ext__home__visit_store">Kunjungi Add-ons Store</string>
     <string name="ext__home__manage_extensions">Kelola ekstensi terpasang</string>
     <string name="ext__list__view_details">Lihat rincian</string>
@@ -1221,9 +1262,6 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="dictate__floating_button_apps_search">Cari aplikasi</string>
     <string name="dictate__floating_button_apps_none">Tidak ada aplikasi untuk “{search_term}”</string>
     <string name="dictate__floating_button_design_title">Gaya tombol</string>
-    <string name="dictate__floating_button_haptic_summary_off">Tanpa getaran saat diketuk.</string>
-    <string name="dictate__floating_button_haptic_summary_on">Getaran singkat saat Anda mengetuk tombol.</string>
-    <string name="dictate__floating_button_haptic_title">Getar saat diketuk</string>
     <string name="dictate__floating_button_no_prompts">Belum ada prompt penyusunan ulang — tambahkan di pengaturan Dictate.</string>
     <string name="dictate__floating_button_remember_position_summary_off">Satu posisi bersama untuk semua aplikasi.</string>
     <string name="dictate__floating_button_remember_position_summary_on">Setiap aplikasi menyimpan posisi tombolnya sendiri.</string>
@@ -1236,12 +1274,12 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="dictate__floating_button_snap_summary_on">Tombol menempel ke sisi terdekat setelah Anda menyeretnya.</string>
     <string name="dictate__floating_button_snap_title">Tempel ke tepi</string>
     <string name="dictate__interrupted_recording">Terputus ({time})</string>
+    <string name="dictate__transcription_stopped">Dihentikan, rekaman disimpan</string>
+    <string name="dictate__transcription_stopped_in_history">Dihentikan, rekaman ada di Riwayat</string>
     <string name="dictate__providers_summary_both">Transkripsi: {transcription} · Penyusunan ulang: {rewording}</string>
     <string name="dictate__remember_last_dictation_summary">Menyimpan dikte terakhir Anda agar tombol mengambang dapat membatalkannya dan tata letak klasik dapat menyisipkannya kembali.</string>
     <string name="dictate__remember_last_dictation_title">Ingat dikte terakhir</string>
     <string name="changelog__v4_2_0">• BARU: tombol dikte mengambang — dikte langsung ke aplikasi apa pun, bahkan saat keyboard lain aktif. Pilih dari tiga gaya (Pil, Cincin, Bola), lihat gelombang langsung saat Anda berbicara, seret ke mana saja dengan pengancingan tepi, atur warna dan ukurannya, dan tekan lama untuk menyusun ulang. Aktifkan di Setelan ▸ Dictate ▸ Tombol mengambang.\n• BARU: Google Gemini — gunakan kunci API AI Studio Anda sendiri untuk transkripsi dan penulisan ulang.\n• Prompt kini muncul secara bawaan dalam baris tetap di atas tombol.\n• Penyisipan teks yang lebih andal di seluruh aplikasi, termasuk peramban dan keyboard lain.</string>
-    <string name="dictate__promo_floating_button_message">Baru: dikte di app mana pun</string>
-    <string name="dictate__promo_floating_button_action">Coba</string>
     <string name="setup__floating_button__btn">Siapkan tombol mengambang</string>
     <string name="setup__nav_back">Kembali</string>
     <string name="setup__nav_next">Berikutnya</string>
@@ -1275,6 +1313,7 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="dictate__error_transcription_failed">Transkripsi gagal.</string>
     <string name="dictate__error_unknown">Kesalahan tidak diketahui saat transkripsi.</string>
     <string name="dictate__error_rewording_failed">Penyusunan ulang gagal.</string>
+    <string name="dictate__error_prompt_field_unreadable">Tidak dapat membaca seluruh teks – pilih teks terlebih dahulu</string>
     <string name="dictate__error_rewording_default_model">%1$s adalah model bawaan default %2$s, bukan yang kamu pilih. Pilih model penyusunan ulang di Penyedia AI.</string>
     <string name="dictate__notice_rewording_failed">Penyusunan ulang gagal – teks mentah dimasukkan</string>
     <string name="dictate__error_overlay_insert_clipboard">Aplikasi ini tidak menerima teksnya. Teks ada di papan klip — tekan lama kolomnya lalu tempel.</string>
@@ -1288,7 +1327,7 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="dictate__error_network">Tidak ada koneksi internet</string>
     <string name="dictate__error_server">Penyedia tidak tersedia – coba lagi</string>
     <string name="dictate__error_try_on_device">Tidak ada koneksi – coba di perangkat</string>
-    <string name="dictate__error_try_on_device_detail">Transkripsi di perangkat sama sekali tidak memerlukan koneksi — berguna saat penyedia diblokir maupun saat tidak ada sinyal. Siapkan di Penyedia AI, lalu aktifkan Cadangan luring agar mengambil alih dengan sendirinya.</string>
+    <string name="dictate__error_try_on_device_detail">Transkripsi di perangkat sama sekali tidak memerlukan koneksi — berguna saat penyedia diblokir maupun saat tidak ada sinyal. Siapkan di Penyedia AI, lalu pilih di Cadangan agar mengambil alih dengan sendirinya.</string>
     <string name="dictate__action_settings">Buka pengaturan</string>
     <string name="dictate__action_error_details">Tampilkan detail kesalahan</string>
     <string name="dictate__error_details_title">Detail kesalahan</string>
@@ -1322,6 +1361,7 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="dictate__model_default_summary">Bawaan penyedia</string>
     <string name="dictate__custom_server_title">Server kustom</string>
     <string name="dictate__base_url_title">URL dasar</string>
+    <string name="dictate__base_url_cleartext_warning">Tidak dienkripsi: kunci API dan rekaman Anda dikirim sebagai teks biasa. Aman di jaringan Anda sendiri, tetapi di Wi-Fi lain orang lain bisa membacanya.</string>
     <string name="dictate__base_url_placeholder">https://your-server/v1/</string>
     <string name="dictate__base_url_required">Diperlukan untuk penyedia kustom</string>
     <string name="dictate__value_not_set">Belum diatur</string>
@@ -1349,18 +1389,24 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="dictate__providers_region_eu">Uni Eropa</string>
     <string name="dictate__providers_region_jp">Jepang</string>
     <string name="dictate__providers_region_in">India</string>
+    <string name="dictate__providers_region_cn">Tiongkok (daratan)</string>
     <string name="dictate__providers_region_global">Seluruh dunia</string>
     <string name="dictate__providers_custom_title">Server kustom</string>
     <string name="dictate__providers_get_key">Dapatkan kunci API</string>
     <string name="dictate__providers_field_name">Nama</string>
     <string name="dictate__providers_field_transcription_model">Model transkripsi</string>
+    <string name="dictate__providers_field_transcription_reasoning">Upaya penalaran transkripsi</string>
     <string name="dictate__providers_field_chat_model">Model penyusunan ulang</string>
     <string name="dictate__providers_test">Uji koneksi</string>
     <string name="dictate__providers_test_transcribe">Uji transkripsi</string>
     <string name="dictate__providers_check_no_key">Masukkan kunci API Anda dulu.</string>
-    <string name="dictate__providers_check_credentials_ok">Kredensial terverifikasi · {count} model</string>
+    <plurals name="dictate__providers_check_credentials_ok">
+        <item quantity="other">Kredensial terverifikasi · {count} model</item>
+    </plurals>
     <string name="dictate__providers_check_credentials_ok_nocount">Kredensial terverifikasi</string>
-    <string name="dictate__providers_check_endpoint_ok">Server terjangkau · {count} model</string>
+    <plurals name="dictate__providers_check_endpoint_ok">
+        <item quantity="other">Server terjangkau · {count} model</item>
+    </plurals>
     <string name="dictate__providers_check_credentials_untested">Transkripsi belum diuji.</string>
     <string name="dictate__providers_check_transcription_ok">Transkripsi terverifikasi</string>
     <string name="dictate__providers_check_transcription_text">Hasilnya: “{text}”</string>
@@ -1368,6 +1414,14 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="dictate__providers_check_failed_connection">Uji koneksi gagal</string>
     <string name="dictate__providers_check_failed_transcription">Uji transkripsi gagal</string>
     <string name="dictate__providers_check_err_auth">Kunci ditolak. Periksa kunci dan pastikan alamatnya milik akun yang sama.</string>
+    <string name="dictate__providers_check_err_model">Kunci berfungsi, tetapi tidak boleh memakai model ini. Pilih model lain atau izinkan model ini di setelan proyek penyedia.</string>
+    <string name="dictate__error_model_unavailable">Model tidak tersedia untuk kunci ini</string>
+    <string name="dictate__model_retiring_short">{provider} akan menghentikan {model} pada {date}</string>
+    <string name="dictate__model_retired_short">{provider} telah menghentikan {model}</string>
+    <string name="dictate__model_retiring_action">Ubah</string>
+    <string name="dictate__model_retiring_field">{provider} akan menghentikan model ini pada {date}.</string>
+    <string name="dictate__model_retired_field">{provider} telah menghentikan model ini pada {date}.</string>
+    <string name="dictate__model_replacement">Pengganti yang disarankan: {model}</string>
     <string name="dictate__providers_check_err_quota">Kunci berfungsi, tetapi kuota akun habis atau melebihi batas. Periksa paket Anda di penyedia.</string>
     <string name="dictate__providers_check_err_network">Server tidak dapat dijangkau. Periksa alamat dan koneksi internet Anda.</string>
     <string name="dictate__providers_check_err_timeout">Tidak ada jawaban tepat waktu. Penyedia mungkin sibuk — coba lagi.</string>
@@ -1398,7 +1452,9 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="dictate__model_picker_title">Pilih model</string>
     <string name="dictate__model_picker_search">Cari atau ketik ID model</string>
     <string name="dictate__model_picker_loading">Memuat model…</string>
-    <string name="dictate__model_picker_count">{count} model</string>
+    <plurals name="dictate__model_picker_count">
+        <item quantity="other">{count} model</item>
+    </plurals>
     <string name="dictate__model_picker_refresh">Segarkan</string>
     <string name="dictate__model_picker_use_custom">Gunakan “{model}”</string>
     <string name="dictate__recording_group">Perekaman</string>
@@ -1434,6 +1490,10 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="dictate__paragraph_split_title">Bagi menjadi paragraf</string>
     <string name="dictate__paragraph_split_off">Nonaktif</string>
     <string name="dictate__paragraph_split_value">Setelah {n} kata</string>
+    <string name="dictate__drop_final_full_stop_title">Hilangkan titik di akhir</string>
+    <string name="dictate__seam_case_title">Sesuaikan huruf pertama dengan kalimat</string>
+    <string name="dictate__seam_case_summary">Huruf kecil di tengah kalimat, huruf besar setelah akhir kalimat</string>
+    <string name="dictate__drop_final_full_stop_summary">Hanya jika dikte berupa satu kalimat; beberapa kalimat tetap memakai semua tanda baca</string>
     <string name="dictate__realtime_title">Transkripsi waktu nyata</string>
     <string name="dictate__realtime_summary">Mentranskripsi saat Anda berbicara, bukan setelah berhenti, untuk penyedia yang mendukungnya</string>
     <string name="dictate__realtime_mode_off">Nonaktif</string>
@@ -1457,7 +1517,7 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="dictate__providers_field_realtime_model">Model waktu nyata</string>
     <string name="dictate__providers_custom_realtime">Streaming waktu nyata</string>
     <string name="dictate__providers_custom_realtime_summary">Server ini menggunakan protokol realtime OpenAI di /v1/realtime</string>
-    <string name="dictate__providers_custom_warm_up">Bangunkan sebelum penulisan ulang</string>
+    <string name="dictate__providers_custom_warm_up">Bangunkan lebih awal</string>
     <string name="dictate__providers_custom_warm_up_summary">Menghubungi server lebih awal agar mesin yang tidur sempat menyala</string>
     <string name="dictate__providers_realtime_model_default">Bawaan</string>
     <string name="dictate__instant_recording_title">Perekaman instan</string>
@@ -1567,7 +1627,9 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="dictate__prompt_auto_apply_title">Terapkan otomatis</string>
     <string name="dictate__prompt_auto_apply_summary">Jalankan perintah ini secara otomatis pada setiap transkripsi</string>
     <string name="dictate__prompt_reasoning_title">Penalaran</string>
-    <string name="dictate__prompt_reasoning_default">Bawaan</string>
+    <string name="dictate__prompt_reasoning_default">Pengaturan penyedia</string>
+    <string name="dictate__prompt_reasoning_little">Sedikit penalaran</string>
+    <string name="dictate__prompt_reasoning_much">Banyak penalaran</string>
     <string name="dictate__prompt_badge_selection">Memerlukan pilihan</string>
     <string name="dictate__prompt_badge_auto">Diterapkan otomatis</string>
     <string name="dictate__example_prompt_fix_grammar_name">Perbaiki Tata Bahasa</string>
@@ -1692,8 +1754,10 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <plurals name="dictate__local_model_languages">
         <item quantity="other">{count} bahasa</item>
     </plurals>
-    <string name="dictate__local_fallback_title">Cadangan luring</string>
-    <string name="dictate__local_fallback_summary">Saat luring, transkripsi di perangkat dengan model yang diunduh setelah penyedia gagal</string>
+    <string name="dictate__fallback_title">Cadangan</string>
+    <string name="dictate__fallback_off">Nonaktif</string>
+    <string name="dictate__fallback_hint">Mengambil alih dikte saat penyedia transkripsi tidak dapat dijangkau.</string>
+    <string name="dictate__providers_transcription_with_fallback">{provider} · Cadangan: {fallback}</string>
     <string name="backup_and_restore__back_up__files_dictate_prompts">Prompt penataan ulang yang tersimpan</string>
     <string name="dictate__floating_button_undo_failed">Tidak dapat membatalkan — teks mungkin telah berubah.</string>
     <string name="dictate__floating_button_copy_to_clipboard_title">Salin setiap dikte ke papan klip</string>
@@ -1701,9 +1765,7 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="dictate__floating_button_copy_to_clipboard_summary_off">Dikte hanya disisipkan, tidak disalin ke papan klip.</string>
     <string name="dictate__floating_button_menu_group">Menu saat ditahan</string>
     <string name="dictate__floating_button_menu_settings_title">Pengaturan Dictate</string>
-    <string name="dictate__floating_button_undo_summary_off">Tidak ada tombol urungkan yang ditampilkan.</string>
-    <string name="dictate__floating_button_undo_summary_on">Setelah dikte, tombol urungkan muncul di samping tombol untuk menghapus teks yang disisipkan dengan satu ketukan.</string>
-    <string name="dictate__floating_button_undo_title">Tombol urungkan</string>
+    <string name="dictate__floating_button_side_buttons_title">Tombol tambahan</string>
     <string name="dictate__mappings_add">Tambah pemetaan</string>
     <string name="dictate__mappings_editor_title">Pemetaan</string>
     <string name="dictate__mappings_empty_summary">Tambahkan aturan untuk mengganti otomatis kata atau frasa di tiap transkrip — tepat, tanpa token AI.</string>
@@ -1734,6 +1796,8 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="dictate__mappings_wholeword_summary">Hanya ganti kata yang berdiri sendiri, bukan kecocokan di dalam kata yang lebih panjang.</string>
     <string name="dictate__mappings_wholeword_title">Hanya seluruh kata</string>
     <string name="dictate__wear_standalone_summary">Kirim kunci API ke jam tangan agar bisa mendikte tanpa ponsel di dekatnya.</string>
+    <string name="dictate__wear_tether_notif_channel_name">Dikte dari jam tangan</string>
+    <string name="dictate__wear_tether_notif_title">Mentranskripsikan untuk jam tangan Anda…</string>
     <string name="dictate__wear_standalone_title">Sinkronkan kunci ke jam</string>
     <string name="emoji__search__hint">Cari emoji</string>
     <string name="emoji__row__open_panel">Buka semua emoji</string>
@@ -1765,9 +1829,9 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="dictate__audio_source_voice_recognition_summary">Disesuaikan untuk ucapan dengan lebih sedikit pemrosesan — coba ini jika transkripsi tidak akurat</string>
     <string name="dictate__audio_source_unprocessed">Tanpa pemrosesan (mentah)</string>
     <string name="dictate__audio_source_unprocessed_summary">Tanpa pemrosesan sama sekali; kembali ke Pengenalan suara jika ponsel Anda tidak mendukungnya</string>
-    <string name="dictate__security_group">Keamanan</string>
     <string name="dictate__trust_user_certs_title">Percayai sertifikat pengguna</string>
     <string name="dictate__trust_user_certs_summary">Percayai sertifikat CA yang Anda pasang, untuk endpoint swakelola di balik CA pribadi.</string>
+    <string name="dictate__client_cert_title">Sertifikat klien</string>
     <string name="dictate__stats_title">Statistik</string>
     <string name="dictate__stats_menu_summary">Kata, waktu hemat, streak, dan lainnya</string>
     <string name="dictate__history_title">Riwayat</string>
@@ -1847,7 +1911,8 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="dictate__promo_milestone_count">%s dikte dengan Dictate! 🎉</string>
     <string name="dictate__promo_milestone_action">Statistik</string>
     <string name="dictate__reasoning_effort_title">Upaya penalaran</string>
-    <string name="dictate__reasoning_effort_off">Mati</string>
+    <string name="dictate__reasoning_effort_off">Bawaan penyedia</string>
+    <string name="dictate__reasoning_effort_none">Tanpa penalaran</string>
     <string name="dictate__reasoning_effort_off_summary">Bawaan penyedia — biarkan mati untuk model non-penalaran</string>
     <string name="dictate__reasoning_effort_minimal">Minimal</string>
     <string name="dictate__reasoning_effort_minimal_summary">Tercepat, paling sedikit berpikir</string>
@@ -1856,6 +1921,9 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="dictate__reasoning_effort_medium">Sedang</string>
     <string name="dictate__reasoning_effort_medium_summary">Seimbang antara berpikir dan kecepatan</string>
     <string name="dictate__reasoning_effort_high">Tinggi</string>
+    <string name="dictate__reasoning_effort_xhigh">Sangat tinggi</string>
+    <string name="dictate__reasoning_effort_max">Maksimum</string>
+    <string name="dictate__reasoning_effort_app_default">{name} (bawaan)</string>
     <string name="dictate__reasoning_effort_high_summary">Paling banyak berpikir, lebih lambat</string>
     <string name="dictate__reasoning_effort_custom">Kustom</string>
     <string name="dictate__action_save_audio">Simpan audio</string>
@@ -2058,7 +2126,7 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="apptour60__chinese_body">Pinyin dengan baris kandidat — sebelumnya hanya ada Zhengma, yang nyaris tak dipakai siapa pun. Ditambah model di perangkat yang benar-benar dilatih untuk bahasa Mandarin, dan penyedia yang dapat dijangkau dari Tiongkok daratan.</string>
     <string name="apptour60__emoji_eyebrow">Emoji</string>
     <string name="apptour60__emoji_title">Cari emoji dalam bahasa Anda</string>
-    <string name="apptour60__emoji_body">Pencarian emoji mengenal enam bahasa. Kini lebih dari empat puluh — cari „heart", „心", atau „قلب" dan Anda sampai di emoji yang sama. Pencarian mengikuti bahasa papan ketik Anda.</string>
+    <string name="apptour60__emoji_body">Pencarian emoji mengenal enam bahasa. Kini lebih dari empat puluh — cari “heart”, “心”, atau “قلب” dan Anda sampai di emoji yang sama. Pencarian mengikuti bahasa papan ketik Anda.</string>
     <string name="apptour60__languages_eyebrow">Kamus</string>
     <string name="apptour60__languages_title">Tujuh bahasa yang tanpa saran</string>
     <string name="apptour60__languages_body">Bahasa Arab, Bengali, Finlandia, Hindi, Indonesia, Tamil, dan Urdu kini mendapat saran kata dan koreksi otomatis. Bahasa Islandia dan Georgia sebenarnya berisi bahasa yang salah dan dibangun ulang. Dan karakter tekan-lama pada 19 tata letak kini mengikuti apa yang benar-benar ditulis dalam bahasa itu.</string>
@@ -2163,6 +2231,103 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="apptour63__outro_eyebrow">Itulah 6.3</string>
     <string name="apptour63__outro_title">Lebih sedikit memutar, papan ketik yang sama</string>
     <string name="apptour63__outro_body">Tidak ada yang berubah dari cara kamu mendikte — kunci sendiri, server sendiri, atau model di perangkat. Semua panduan bisa kamu buka lagi di Setelan › Tentang.</string>
+    <string name="apptour64__cta_languages">Pilih bahasa</string>
+    <string name="apptour64__cta_providers">Lihat penyedia</string>
+    <string name="apptour64__intro_eyebrow">Dictate 6.4</string>
+    <string name="apptour64__intro_title">Diterjemahkan di ponsel, simbol pilihanmu sendiri</string>
+    <string name="apptour64__intro_body">Ketik dalam satu bahasa dan kolomnya terisi dalam bahasa lain, diterjemahkan di perangkat ini. Kedua halaman simbol kini bisa berisi tombol pilihanmu. Ada juga penyedia baru dan model luring yang jauh lebih baik, satu kata yang mengubah dikte menjadi instruksi, serta tinjauan privasi dan keamanan untuk seluruh aplikasi.</string>
+    <string name="apptour64__translate_eyebrow">Baru: terjemahan</string>
+    <string name="apptour64__translate_title">Terjemahan yang tak pernah keluar dari ponsel</string>
+    <string name="apptour64__translate_body">Ketuk “Terjemahkan” di Smartbar dan ketik di kolom di atasnya — kolom aplikasi terisi terjemahannya selagi kamu mengetik. Model dari Mozilla mengerjakannya di perangkat ini, dalam 49 bahasa, dan apa pun yang kamu ketik tidak dikirim ke mana pun. Enter memasukkan terjemahan yang sudah jadi sebelum mengirim, jadi pesan tidak pernah terkirim setengah diterjemahkan. Setiap bahasa cukup diunduh sekali, dan daftarnya menunjukkan ukurannya sebelum kamu mengunduhnya.</string>
+    <string name="apptour64__symbols_eyebrow">Baru: simbol milikmu sendiri</string>
+    <string name="apptour64__symbols_title">Simbol yang kamu pakai, di tempat yang kamu mau</string>
+    <string name="apptour64__symbols_body">Di Papan ketik › Simbol khusus, kedua halaman simbol menjadi milikmu, dalam setiap bahasa. Ketuk sebuah tombol di gambar halamannya, pilih apa yang diketiknya dan apa yang ditawarkan saat ditekan lama, lalu seret semuanya ke urutan yang kamu mau. Sebuah palet berisi simbol yang belum ada di papan ketikmu. Selama kamu belum mengubah satu tombol pun, halamannya tampak persis seperti bawaannya, dan tata letak yang sudah jadi bisa diekspor untuk dibagikan.</string>
+    <string name="apptour64__providers_eyebrow">Penyedia dan model luring</string>
+    <string name="apptour64__providers_title">Penyedia baru, dan model luring yang lebih baik</string>
+    <string name="apptour64__providers_body">Grok dari xAI kini juga mentranskripsi, sebagai berkas maupun secara langsung, dengan kunci yang sama yang dipakai untuk menyusun ulang. Scaleway dan OVHcloud menyimpan audio dan teks di dalam Uni Eropa. Untuk luring, Parakeet Ultra menggantikan Parakeet TDT 0.6B v3: sama-sama 670 MB dan 25 bahasa, dengan kesalahan 29% lebih sedikit dalam bahasa Jerman. Jika kamu memakai v3, unduh Ultra di daftar model di perangkat lalu hapus yang lama — v3 tetap berfungsi sampai kamu melakukannya. Dan daftar penyedia kini hanya menampilkan yang kamu pakai; semua yang lain ada di “Tambah penyedia”, lengkap dengan pencarian.</string>
+    <string name="apptour64__command_eyebrow">Baru: kata perintah</string>
+    <string name="apptour64__command_title">Ucapkan katanya, dan dikte menjadi instruksi</string>
+    <string name="apptour64__command_body">Pilih sebuah kata di Penyusunan ulang — misalnya “Jarvis”. Dikte yang diawali kata itu dijalankan sebagai perintah suara: pada teks yang dipilih, atau sebagai pertanyaan jika tidak ada yang dipilih. Hanya kata pertama yang dihitung, jadi kalimat yang sekadar menyebutnya tetap ditulis seperti biasa. Prompt otomatis kini juga bekerja sebagaimana mestinya: selalu mendapat dikte yang menjadi bahannya, dan prompt yang hanya berisi [teks dalam kurung siku] ditambahkan ke akhir apa adanya, bukan dikirim ke model.</string>
+    <string name="apptour64__privacy_eyebrow">Privasi dan keamanan</string>
+    <string name="apptour64__privacy_title">Seluruh aplikasi, diperiksa</string>
+    <string name="apptour64__privacy_body">Setiap bagian Dictate ditinjau dari sisi privasi dan keamanan, dan apa yang ditemukan sudah diperbaiki. Dikte ke kolom kata sandi atau PIN tidak masuk riwayat, kini juga lewat tombol mengambang. Cadangan cloud Android hanya membawa kunci API-mu dalam keadaan terenkripsi end-to-end. Dan “Percayai sertifikat pengguna” kini diatur per akun penyedia, bukan untuk semuanya sekaligus.</string>
+    <string name="apptour64__more_eyebrow">Selain itu</string>
+    <string name="apptour64__more_title">Semua hal lain di 6.4</string>
+    <string name="apptour64__more_body">Perubahan yang lebih kecil, untuk yang ingin tahu detailnya. Lewati saja kalau tidak.</string>
+    <string name="apptour64__more_typing">Mengetik</string>
+    <string name="apptour64__more_typing_slips">Saran kini bisa membaca salah ketik: huruf di tombol yang salah, dua huruf tertukar, kekeliruan di kata yang baru setengah diketik. Kata yang kamu maksud jauh lebih sering muncul, dan setiap tekanan tombol lebih cepat.</string>
+    <string name="apptour64__more_typing_autocorrect">Dengan Koreksi otomatis dimatikan, perbaikan tetap muncul di bilah saran. Sakelarnya kini hanya menentukan apakah Spasi menukar katanya.</string>
+    <string name="apptour64__more_typing_glide">Ketik geser kini menemukan kata yang diawali atau diakhiri huruf beraksen — dalam bahasa Hungaria, Rusia, Finlandia, Polandia, Turki, dan lainnya.</string>
+    <string name="apptour64__more_typing_swipe">Usapan menyamping di atas huruf tidak lagi mengganti bahasa, karena itu biasanya terjadi tanpa sengaja. Tombol globe tetap bisa, dan “Gestur &amp; Ketik geser” bisa mengembalikan usapan itu.</string>
+    <string name="apptour64__more_typing_punctuation">Tanda baca tepat setelah koreksi otomatis mengambil tempat spasinya, dan geseran di sepanjang bilah spasi tetap di barisnya.</string>
+    <string name="apptour64__more_typing_calculator">Kalkulator sudah menjawab sebelum “=”, dan ketukan pada hasilnya melengkapi baris itu.</string>
+    <string name="apptour64__more_typing_size">Papan ketik mengingat ukurannya untuk setiap bahasa.</string>
+    <string name="apptour64__more_typing_languages">Bahasa Afrikaans kini menjadi bahasa papan ketik yang lengkap. Untuk tata letak baru cukup pilih bahasanya — kolom lainnya terisi sendiri.</string>
+    <string name="apptour64__more_dictation">Dikte</string>
+    <string name="apptour64__more_dictation_stop">Menghentikan dikte yang masih menunggu server tetap menyimpan rekamannya, siap dikirim lagi.</string>
+    <string name="apptour64__more_dictation_timeout">Koneksi yang macet menyerah setelah satu batas waktu, bukan empat, dan permintaan yang ditolak penyedia tidak dikirim lagi.</string>
+    <string name="apptour64__more_dictation_live">Kata yang kamu hapus selama dikte langsung tetap terhapus, dan dua dikte berturut-turut mendapat spasi di antaranya.</string>
+    <string name="apptour64__more_dictation_hold">Menahan mikrofon untuk bicara: ketukan yang pelan tetap dihitung ketukan, dan tahanan kurang dari satu detik dibuang.</string>
+    <string name="apptour64__more_dictation_talkback">TalkBack bisa menemukan dan menekan mikrofon, dan menyebutkan apa yang sedang dilakukan dikte.</string>
+    <string name="apptour64__more_clipboard">Papan klip dan emoji</string>
+    <string name="apptour64__more_clipboard_pins">Klip yang disematkan kini ada di bawah, dengan tab untuk melompat antarkelompok. “Item yang disematkan di atas” mengembalikan urutan lama.</string>
+    <string name="apptour64__more_clipboard_chips">Chip tautan, email, dan nomor di samping teks yang disalin kini bisa dimatikan.</string>
+    <string name="apptour64__more_clipboard_emoji">Baris emoji bisa digulir dan merespons tekan lama, dan pencarian emoji menampilkan dua baris.</string>
+    <string name="apptour64__more_elsewhere">Tombol mengambang dan jam tangan</string>
+    <string name="apptour64__more_elsewhere_bubble">Tombol mengambang bisa menunggu papan ketik terbuka sebelum muncul, dan menulis ke kolom web yang kamu ketuk.</string>
+    <string name="apptour64__more_elsewhere_watch">Di jam tangan, dikte selesai sesuai permintaan kolomnya — kirim, cari, atau tanda centang — dengan kirim otomatis jika kamu mau, dan saat menunggu, hitungan detiknya terlihat.</string>
+    <string name="apptour64__outro_eyebrow">Itulah 6.4</string>
+    <string name="apptour64__outro_title">Lebih banyak di ponsel, lebih sesuai seleramu</string>
+    <string name="apptour64__outro_body">Terjemahan dan model luring yang baru bekerja tanpa koneksi, dan semua yang lain tetap berjalan seperti yang kamu atur — kunci sendiri, server sendiri, atau model di perangkat. Semua panduan bisa kamu buka lagi di Setelan › Tentang.</string>
+    <string name="apptour65__intro_eyebrow">Dictate 6.5</string>
+    <string name="apptour65__intro_title">Lebih sedikit salah saat luring, dan rencana B untuk penyediamu</string>
+    <string name="apptour65__intro_body">Fluid Speech Pro membuat lebih sedikit kesalahan langsung di ponsel. Saat penyediamu tidak dapat dijangkau, penyedia lain mengambil alih. Tombol mengambang kini menangani dikte panjang, para penyedia membawa model yang lebih baru, dan kata kustommu kini sampai ke semuanya.</string>
+    <string name="apptour65__pro_eyebrow">Model luring baru</string>
+    <string name="apptour65__pro_title">Fluid Speech Pro: lebih sedikit salah, langsung di ponsel</string>
+    <string name="apptour65__pro_body">Fluid Speech Pro adalah model di perangkat yang baru untuk 25 bahasa Eropa. Kesalahannya sekitar seperlima lebih sedikit daripada Parakeet Ultra — dalam bahasa Jerman 4,7 kata dari seratus, bukan 5,7 — dan nyaris tidak lebih lambat. Unduh di daftar model di perangkat (729 MB). Ultra tetap ada dan tetap berfungsi; hapus setelah kamu beralih jika ingin ruangnya kembali.</string>
+    <string name="apptour65__fallback_eyebrow">Baru: cadangan</string>
+    <string name="apptour65__fallback_title">Saat penyediamu tidak dapat dijangkau, penyedia lain mengambil alih</string>
+    <string name="apptour65__fallback_body">Di Penyedia AI › Transkripsi, pilih penyedia kedua sebagai cadangan. Jika penyedia utamamu tidak dapat dijangkau — kamu sedang luring, atau server di rumah sedang mati — cadangan mengambil alih dikte dalam hitungan detik, dan ikon jalan memutar di Smartbar menandainya. Penyedia yang menjawab lambat atau dengan kesalahan tetap memegang diktenya, jadi tidak ada yang dibayar dua kali. Dengan transkripsi di perangkat sebagai cadangan, kamu bahkan bisa mendikte di tempat yang sama sekali tidak ada sinyal.</string>
+    <string name="apptour65__floating_eyebrow">Tombol mengambang</string>
+    <string name="apptour65__floating_title">Dikte panjang dari tombol mengambang</string>
+    <string name="apptour65__floating_body">Dengan Dikte panjang aktif, tombol mengambang mendapat Berikutnya di sampingnya: setiap bagian ditranskripsi selagi kamu terus bicara, teks keterangan di samping tombol menampilkannya, dan seluruh teks masuk ke kolom saat kamu berhenti. Tombolnya kini juga bisa menjeda, dan tombol tambahannya kamu pilih dalam satu daftar. Menahannya membuka menu yang juga bisa mengganti bahasa transkripsi.</string>
+    <string name="apptour65__providers_eyebrow">Penyedia</string>
+    <string name="apptour65__providers_title">Model yang lebih baru, dan kata kustommu di mana-mana</string>
+    <string name="apptour65__providers_body">ElevenLabs kini mentranskripsi dengan Scribe v3, yang menurut ElevenLabs membuat 27% lebih sedikit kesalahan dengan harga yang sama; akun yang memilih v2 tetap memakainya. AssemblyAI menawarkan model “dictation”: teks yang sudah dirapikan dalam waktu kurang dari sedetik, tanpa kata pengisi dan ucapan yang diulang dari awal, dengan harga sekitar tiga kali lipat. Dan kata kustommu kini sampai ke setiap penyedia lewat kolom yang disediakannya untuk itu, termasuk transkripsi waktu nyata. Deepgram, AssemblyAI, dan ElevenLabs mengenakan sedikit biaya tambahan untuk itu.</string>
+    <string name="apptour65__more_title">Semua hal lain di 6.5</string>
+    <string name="apptour65__more_dictation_midsentence">Dikte di tengah kalimat diawali huruf kecil dan tanpa titik di akhir, sementara nama tetap berhuruf kapital.</string>
+    <string name="apptour65__more_dictation_fullstop">Sakelar baru di Keluaran: Hilangkan titik di akhir saat dikte hanya satu kalimat.</string>
+    <string name="apptour65__more_dictation_ondevice">Transkripsi di perangkat memuat modelnya selagi kamu masih bicara, jadi teksnya muncul lebih cepat setelah kamu berhenti.</string>
+    <string name="apptour65__more_dictation_share">Rekaman yang dibagikan ke Dictate punya pilihan bahasanya sendiri, yang diingat untuk berikutnya.</string>
+    <string name="apptour65__more_dictation_voiceinput">Sebagai input suara Android, Dictate kini ditemukan di ponsel dengan bahasa apa pun, menjawab setiap aplikasi yang memintanya, dan tidak lagi tertutup bilah navigasi tombol.</string>
+    <string name="apptour65__more_providers">Penyedia</string>
+    <string name="apptour65__more_providers_reasoning">Upaya penalaran kini diatur di setiap penyedia, hanya dengan nilai yang diterima modelnya. Pilihan yang sudah kamu buat pindah ke nilai terdekat.</string>
+    <string name="apptour65__more_providers_luna">OpenAI kini menyusun ulang dengan GPT-6 Luna secara bawaan, karena OpenAI mematikan model GPT-4 pada bulan Januari.</string>
+    <string name="apptour65__more_providers_gemini">Transkripsi waktu nyata Gemini tidak lagi mengulang teks sebelumnya setelah jeda, dan menjalankan instruksi yang kamu ucapkan, seperti “buat lebih formal”.</string>
+    <string name="apptour65__more_providers_thinking">Model obrolan Gemini bisa mentranskripsi dengan tingkat berpikir pilihanmu.</string>
+    <string name="apptour65__more_providers_models">AssemblyAI kini memakai Universal-3.5 Pro secara bawaan, dan Soniox memakai stt-async-v6.</string>
+    <string name="apptour65__more_providers_azure">Azure menulis kata-kata kasar apa adanya, bukan sebagai tanda bintang.</string>
+    <string name="apptour65__more_providers_network">Proksi kini juga membawa transkripsi waktu nyata dan daftar model, dan akun penyedia bisa menunjukkan sertifikat klien, untuk server di balik Cloudflare Access.</string>
+    <string name="apptour65__more_providers_ownserver">Prompt dan rekaman yang dibagikan berfungsi dengan server milikmu sendiri yang tidak memerlukan kunci.</string>
+    <string name="apptour65__more_prompts">Prompt</string>
+    <string name="apptour65__more_prompts_instruction">Pemformatan otomatis mengikuti instruksi penyusunan ulang yang kamu tulis.</string>
+    <string name="apptour65__more_prompts_question">Prompt kini mengolah pertanyaan yang didiktekan, bukan menjawabnya.</string>
+    <string name="apptour65__more_prompts_field">Prompt tanpa teks yang dipilih bekerja pada seluruh kolom, dan memberi tahu jika aplikasi tidak mau menyerahkan isi kolomnya.</string>
+    <string name="apptour65__more_typing_polish">Saran bahasa Polandia mengembalikan huruf yang sering dihilangkan orang: ą, ć, ę, ł, ń, ó, ś, ź, ż.</string>
+    <string name="apptour65__more_typing_addresses">Alamat email dan nama bertitik muncul di bilah saran, persis seperti yang kamu ketik.</string>
+    <string name="apptour65__more_typing_inside">Saran yang dipilih saat kursor berada di dalam kata menggantikan seluruh kata itu.</string>
+    <string name="apptour65__more_typing_enter">Menekan lama Enter mengirim tombol Enter sungguhan, untuk terminal.</string>
+    <string name="apptour65__more_settings">Pencadangan dan setelan</string>
+    <string name="apptour65__more_settings_backup">Pencadangan kini bisa menyertakan kunci API-mu, dikunci dengan kata sandi. Pemulihan menggabungkan data tanpa menggandakan apa pun dan hanya menghapus yang kamu centang.</string>
+    <string name="apptour65__more_settings_prompts">Prompt tersimpan ikut pindah lewat pencadangan bawaan Android dan transfer dari ponsel ke ponsel.</string>
+    <string name="apptour65__more_settings_help">Baris Bantuan di layar utama setelan membuka panduan pengguna yang baru.</string>
+    <string name="apptour65__more_settings_chinese">Dictate kini tersedia dalam bahasa Tionghoa Tradisional (Taiwan), berkat seorang kontributor.</string>
+    <string name="apptour65__sayova_eyebrow">Dari pengembang Dictate</string>
+    <string name="apptour65__sayova_title">SayOVA: asisten AI di jam tanganmu</string>
+    <string name="apptour65__sayova_body">Bicaralah dengan Google Gemini atau OpenAI langsung dari jam tangan Wear OS milikmu: bicara secara alami, sela kapan saja, dan baca jawabannya selagi ia menjawab. SayOVA menjadi juru bahasa antara 21 bahasa, memasang pengatur waktu, menyimpan catatan, dan menyiapkan pesan di ponselmu. Seperti Dictate, ia berjalan dengan kunci API-mu sendiri, tanpa akun.</string>
+    <string name="apptour65__outro_eyebrow">Itulah 6.5</string>
+    <string name="apptour65__outro_title">Lebih andal, di mana pun kamu mendikte</string>
+    <string name="apptour65__outro_body">Fluid Speech Pro bekerja tanpa koneksi, cadangan turun tangan saat servermu tidak ada, dan semua yang lain tetap berjalan seperti yang kamu atur — kunci sendiri, server sendiri, atau model di perangkat. Semua panduan bisa kamu buka lagi di Setelan › Tentang.</string>
     <string name="changelog__v5_0_0">• BARU: Ketik geser — geser di atas tombol untuk mengetik kata utuh, dengan kamus per bahasa yang diunduh sesuai permintaan. 👆\n• BARU: Saran kata &amp; koreksi otomatis — salah ketik diperbaiki otomatis dan kata yang Anda ketik tetap tinggal satu ketukan. ✨\n• BARU: Transkripsi waktu nyata — saksikan kata-kata Anda muncul saat berbicara, dengan OpenAI, Deepgram, Soniox, AssemblyAI, dan ElevenLabs. ⚡\n• BARU: Tiga penyedia transkripsi lagi — ElevenLabs Scribe, Deepgram, dan AssemblyAI. ☁️\n• BARU: Tata letak dikte klasik — layar suara tanpa keyboard dari Dictate 3 kembali, terkunci atau tinggal satu geseran. 🎙️\n• BARU: Pustaka prompt komunitas — jelajahi dan bagikan prompt penyusunan ulang. 📚\n• BARU: Statistik dikte dengan tonggak. 📊\n• BARU: Model luring NVIDIA Parakeet, ditambah filter keheningan yang melewati rekaman kosong. 📴\n• Lainnya: tombol mengambang yang lebih stabil, kontrol upaya penalaran, umpan balik haptik, tema E-Reader baru, dan puluhan perbaikan. 🛠️</string>
     <string name="media__tab__gifs">GIF</string>
     <string name="prefs__media__gif__title">GIF</string>
@@ -2177,6 +2342,11 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="prefs__media__gif_setup__step3">Salin kunci Anda dan tempel ke kolom di bawah.</string>
     <string name="prefs__media__gif_setup__open_klipy">Buka KLIPY Partner Panel</string>
     <string name="prefs__media__gif_setup__key_label">Kunci API KLIPY</string>
+    <string name="prefs__media__gif_content_filter">Penelusuran aman</string>
+    <string name="prefs__media__gif_content_filter__high">Ketat</string>
+    <string name="prefs__media__gif_content_filter__medium">Sedang</string>
+    <string name="prefs__media__gif_content_filter__low">Ringan</string>
+    <string name="prefs__media__gif_content_filter__off">Nonaktif</string>
     <string name="prefs__media__gif_setup__privacy_note">Istilah pencarian Anda hanya dikirim ke KLIPY saat panel GIF terbuka — tidak pernah selama pendiktean.</string>
     <string name="gif__search_placeholder">Cari di KLIPY</string>
     <string name="gif__powered_by">Didukung oleh KLIPY</string>
@@ -2184,6 +2354,10 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="gif__error">Tidak dapat memuat GIF. Periksa koneksi dan kunci API Anda.</string>
     <string name="gif__setup_needed">Tambahkan kunci API KLIPY gratis di Pengaturan untuk mencari GIF</string>
     <string name="gif__setup_needed_action">Siapkan pencarian GIF</string>
+    <string name="gif__search_off">Pencarian GIF dimatikan</string>
+    <string name="quick_action__forward_delete__tooltip">Hapus karakter setelah kursor</string>
+    <string name="dictate__error_no_rewording_model">Pilih model penyusunan ulang untuk %1$s</string>
+    <string name="dictate__model_placeholder_required">wajib: pilih atau ketik model</string>
     <string name="gif__copied_to_clipboard">GIF disalin ke papan klip — tekan lama untuk menempel</string>
     <string name="gif__insert_failed">Tidak dapat menyisipkan GIF</string>
     <string name="quick_action__ime_ui_mode_gif">GIF</string>
@@ -2280,6 +2454,25 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="dictate__action_top_up">Isi ulang saldo</string>
     <string name="dictate__promo_low_credit_message">Saldo hampir habis.</string>
     <string name="dictate__promo_low_credit_action">Isi ulang</string>
+    <string name="dictate__promo_sayova_message">App baru: AI di jam tangan</string>
+    <string name="dictate__promo_sayova_action">Lihat</string>
+    <string name="about__more_apps__title">App lainnya</string>
+    <string name="about__more_apps__summary">SayOVA dan TunerToGo untuk jam tangan Anda</string>
+    <string name="about__more_apps__tunertogo_tagline">Penyetem instrumen untuk Wear OS</string>
+    <string name="about__more_apps__tunertogo_description">Penyetem presisi yang selalu ada di pergelangan tangan, siap begitu Anda mengambil instrumen.</string>
+    <string name="about__more_apps__tunertogo_feature_instruments">Gitar, bas, ukulele, biola, dan lainnya, dengan deteksi senar otomatis</string>
+    <string name="about__more_apps__tunertogo_feature_chromatic">Mode kromatik untuk instrumen lain dan untuk suara Anda</string>
+    <string name="about__more_apps__tunertogo_feature_vibration">Getaran singkat saat senar sudah pas, jadi mata tetap pada pasak</string>
+    <string name="about__more_apps__tunertogo_feature_privacy">Tanpa akses internet, tanpa iklan: suara dianalisis di jam tangan dan tidak pernah disimpan</string>
+    <string name="about__more_apps__tunertogo_requirements">Memerlukan jam tangan dengan Wear OS 3 atau lebih baru dan mikrofon. Berfungsi tanpa aplikasi ponsel.</string>
+    <string name="about__more_apps__intro">Juga dari DevEmperor, pengembang Dictate:</string>
+    <string name="about__more_apps__sayova_tagline">Asisten suara AI untuk Wear OS</string>
+    <string name="about__more_apps__sayova_description">Bicara dengan Google Gemini atau OpenAI langsung dari jam tangan: bicara secara alami, menyela kapan saja, dan membaca jawaban sambil mendengarkannya.</string>
+    <string name="about__more_apps__sayova_feature_interpreter">Juru bahasa antara 21 bahasa, kedua pihak ditampilkan sebagai teks</string>
+    <string name="about__more_apps__sayova_feature_tasks">Menyetel timer dan alarm, menyimpan catatan, dan mencari di web</string>
+    <string name="about__more_apps__sayova_feature_phone">Menyiapkan pesan, janji, dan rute di ponsel Anda, siap Anda kirim</string>
+    <string name="about__more_apps__sayova_feature_privacy">Kunci API Anda sendiri: tanpa akun, tanpa pelacakan, open source</string>
+    <string name="about__more_apps__sayova_requirements">Memerlukan jam tangan dengan Wear OS 3 atau lebih baru dan mikrofon, serta kunci API dari Google Gemini atau OpenAI. Penggunaan ditagih oleh penyedia Anda.</string>
     <string name="prefs__media__sticker__title">Stiker</string>
     <string name="prefs__media__sticker_folder__title">Folder stiker</string>
     <string name="prefs__media__sticker_folder__summary_unset">Pilih folder berisi gambar milikmu sendiri</string>
@@ -2347,8 +2540,8 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="sticker__source_hint">Ini titik awal, bukan jaminan — kalau foldernya tidak ada, pemilih terbuka seperti biasa. Aplikasi yang menyimpan stikernya sendiri, seperti papan ketik Samsung, hanya bisa dibagikan ke Dictate.</string>
     <string name="sticker__import_progress">Menyalin {done} dari {total}</string>
     <string name="sticker__import_cancel">Ketuk untuk berhenti. Yang sudah tersalin tetap ada.</string>
-    <string name="sticker__refused_declares_nothing">Aplikasi ini tidak menerima gambar dari papan ketik — disalin ke papan klip, tekan lama untuk menempel</string>
-    <string name="sticker__refused_accepts_only">Aplikasi ini hanya menerima {accepted}, stiker ini {own} — disalin ke papan klip, tekan lama untuk menempel</string>
+    <string name="sticker__refused_declares_nothing">Disalin — tekan lama untuk menempel. Aplikasi ini tidak menerima gambar dari papan ketik.</string>
+    <string name="sticker__refused_accepts_only">Disalin — tekan lama untuk menempel. Aplikasi ini hanya menerima {accepted}, stiker ini {own}.</string>
     <string name="sticker__move_to_pack">Pindahkan ke paket</string>
     <string name="sticker__pack_none">Tanpa paket</string>
     <string name="sticker__move_failed">Stiker tidak dapat dipindahkan</string>

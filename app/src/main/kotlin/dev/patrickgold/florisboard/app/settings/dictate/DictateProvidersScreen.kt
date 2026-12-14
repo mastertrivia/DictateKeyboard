@@ -11,6 +11,7 @@
 package dev.patrickgold.florisboard.app.settings.dictate
 
 import android.content.Context
+import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -18,22 +19,31 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.automirrored.filled.AltRoute
 import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.CloudDone
 import androidx.compose.material.icons.filled.Dns
+import androidx.compose.material.icons.filled.Error
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Key
 import androidx.compose.material.icons.filled.Lan
@@ -44,7 +54,6 @@ import androidx.compose.material.icons.filled.SmartToy
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.filled.Watch
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -53,11 +62,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -69,9 +77,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -85,12 +102,15 @@ import dev.patrickgold.florisboard.app.settings.search.settingsSearchAnchor
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.app.LocalNavController
 import dev.patrickgold.florisboard.app.Routes
+import dev.patrickgold.florisboard.dictate.data.prefs.DictateLegacyMigrator
 import dev.patrickgold.florisboard.dictate.dictateProxyConfig
 import dev.patrickgold.florisboard.dictate.provider.ConnectionCheck
 import dev.patrickgold.florisboard.dictate.provider.ConnectionCheckSample
 import dev.patrickgold.florisboard.dictate.provider.ConnectionCheckScope
 import dev.patrickgold.florisboard.dictate.provider.DictateApiException
 import dev.patrickgold.florisboard.dictate.provider.LocalModelCatalog
+import dev.patrickgold.florisboard.dictate.ModelRetirementText
+import dev.patrickgold.florisboard.dictate.provider.ModelCatalog
 import dev.patrickgold.florisboard.dictate.provider.LocalModelManager
 import dev.patrickgold.florisboard.dictate.provider.OpenAiCompatibleClient
 import dev.patrickgold.florisboard.dictate.provider.ProviderAccount
@@ -100,10 +120,13 @@ import dev.patrickgold.florisboard.dictate.provider.ProviderPreset
 import dev.patrickgold.florisboard.dictate.provider.ProviderRegion
 import dev.patrickgold.florisboard.dictate.provider.ProviderRegistry
 import dev.patrickgold.florisboard.dictate.provider.TranscriptionApi
+import dev.patrickgold.florisboard.dictate.provider.TranscriptionFallback
 import dev.patrickgold.florisboard.dictate.provider.chatModelFor
 import dev.patrickgold.florisboard.dictate.provider.singleCallApplies
+import dev.patrickgold.florisboard.dictate.transcriptionReasoningWire
 import dev.patrickgold.florisboard.lib.compose.FlorisHyperlinkText
 import dev.patrickgold.florisboard.lib.compose.FlorisScreen
+import dev.patrickgold.florisboard.lib.compose.SwitchRow
 import dev.patrickgold.florisboard.lib.util.launchUrl
 import dev.patrickgold.jetpref.datastore.model.collectAsState
 import dev.patrickgold.jetpref.datastore.ui.DialogSliderPreference
@@ -116,7 +139,9 @@ import kotlinx.coroutines.launch
 import org.florisboard.lib.android.stringRes
 import org.florisboard.lib.compose.florisDialogScroll
 import org.florisboard.lib.compose.persistentVerticalScrollbar
+import org.florisboard.lib.compose.resourcesContext
 import org.florisboard.lib.compose.stringRes
+import org.florisboard.lib.kotlin.curlyFormat
 
 /**
  * What the setup wizard asked this screen to open as it appears (issue #273).
@@ -155,8 +180,16 @@ fun DictateProvidersScreen() = FlorisScreen {
         val accounts by prefs.dictate.providerAccounts.collectAsState()
         val activeTranscriptionId by prefs.dictate.transcriptionProviderId.collectAsState()
         val activeRewordingId by prefs.dictate.rewordingProviderId.collectAsState()
+        val storedFallbackId by prefs.dictate.transcriptionFallbackId.collectAsState()
         val scope = rememberCoroutineScope()
         val isInstalled: (String) -> Boolean = { LocalModelManager.isInstalled(context, it) }
+        // The fallback that would actually take over (#455), the same answer the dictation path gets: a
+        // choice that is the active provider, or no longer set up, stands down and reads as off.
+        val effectiveFallbackId = TranscriptionFallback.effectiveId(
+            storedFallbackId,
+            activeTranscriptionId,
+            ProviderListing.transcriptionChoices(accounts, selectedId = "", isInstalled).map { it.first },
+        )
 
         // The provider currently being edited in the dialog (null = closed).
         var editingId by remember { mutableStateOf<String?>(null) }
@@ -198,15 +231,17 @@ fun DictateProvidersScreen() = FlorisScreen {
             .sortedBy { it.displayName.lowercase() }
 
         PreferenceGroup(title = stringRes(R.string.dictate__providers_active_group)) {
-            // Custom picker (issue #104): the transcription provider list, plus an offline-fallback
-            // checkbox as an extra item at the bottom of the same dialog (hidden when the chosen
-            // provider is already the on-device one, where a fallback makes no sense).
-            // Both pickers offer only what can do the job right now, plus the current choice (see
+            // The pickers offer only what can do the job right now, plus the current choice (see
             // [ProviderListing.isPickable]); everything else is set up through "Add a provider" first,
             // which the pickers link to. Offering every preset meant offering the chance to pick one
             // that could only answer "no API key" at the moment of dictating.
             TranscriptionProviderPreference(
                 entries = ProviderListing.transcriptionChoices(accounts, activeTranscriptionId, isInstalled),
+                // Only what could take over right now. The provider list keeps its current choice listed when
+                // it is no longer set up, so that confirming does not quietly drop it; a fallback in that state
+                // already reads as Off, and offering it again would offer something that does nothing.
+                fallbackChoices = ProviderListing.transcriptionChoices(accounts, selectedId = "", isInstalled),
+                effectiveFallbackId = effectiveFallbackId,
             )
             // When the active transcription provider runs single-call multimodal (#130), rewording happens
             // inside that one call, so the rewording provider here is currently unused — surfaced as a
@@ -226,7 +261,7 @@ fun DictateProvidersScreen() = FlorisScreen {
         PreferenceGroup(title = stringRes(R.string.dictate__providers_manage_group)) {
             val keySet = stringRes(R.string.dictate__providers_status_key_set)
             val noKey = stringRes(R.string.dictate__providers_status_no_key)
-            val activeIds = setOf(activeTranscriptionId, activeRewordingId)
+            val activeIds = setOfNotNull(activeTranscriptionId, activeRewordingId, effectiveFallbackId)
 
             // The user's own providers only, with on-device and Dictate Cloud always among them (see
             // [ProviderListing.isListed]); the other presets wait behind "Add a provider" at the end.
@@ -242,7 +277,7 @@ fun DictateProvidersScreen() = FlorisScreen {
                 )
             fun roles(id: String): (@Composable () -> Unit)? =
                 if (id in activeIds) {
-                    { ActiveRoleIcons(id, activeTranscriptionId, activeRewordingId) }
+                    { ActiveRoleIcons(id, activeTranscriptionId, activeRewordingId, effectiveFallbackId) }
                 } else {
                     null
                 }
@@ -346,7 +381,10 @@ fun DictateProvidersScreen() = FlorisScreen {
                     localFromSetup = false
                 },
                 onSave = { updated, makeActive ->
-                    writeKeyring(accounts.put(updated))
+                    val keyring = accounts.put(updated)
+                    writeKeyring(keyring)
+                    // Moved to a region without speech-to-text, it cannot stay the transcription provider.
+                    scope.launch { DictateLegacyMigrator.moveTranscriptionOffUnsupportedAccounts(keyring) }
                     // A server of the user's own speaks both halves of the OpenAI API, and someone who
                     // added one during setup meant it to be the way the app works from now on.
                     if (activateOnSave) {
@@ -471,33 +509,56 @@ private fun RewordingProviderPreference(entries: List<Pair<String, String>>, sho
 }
 
 /**
- * Active-transcription-provider picker (issue #104). Opens a dialog listing the transcription-capable
- * providers as radio options, with the **offline fallback** toggle as an extra checkbox item at the
- * bottom of the same dialog. The checkbox is hidden when the chosen provider is the on-device one (a
- * local fallback is meaningless there). Both the selection and the toggle are committed on confirm.
+ * Active-transcription-provider picker (issue #104): the transcription-capable providers as radio options,
+ * and under them the fallback (#455), both committed on confirm.
+ *
+ * The fallback is the provider that takes over when this one cannot do it: the on-device engine when the
+ * phone is offline, as #104's checkbox in this dialog did, or any other set-up provider when this one cannot
+ * be reached — a server at home, from anywhere else. It lives in this dialog because it only means something
+ * next to the provider it stands in for. [fallbackChoices] are the set-up transcription providers; the one
+ * picked above is left out of them, and a fallback that is the same as the provider just picked reads as
+ * off. [effectiveFallbackId] is the fallback that applies now, null for off. Not offered while the on-device
+ * engine is picked: it never fails for want of a connection, so there is nothing to fall back from — and the
+ * stored choice is left alone then, so picking a cloud provider again brings it back.
+ *
+ * The row's summary names the fallback too, so the choice is visible without opening the dialog.
  */
 @Composable
-private fun TranscriptionProviderPreference(entries: List<Pair<String, String>>) {
+private fun TranscriptionProviderPreference(
+    entries: List<Pair<String, String>>,
+    fallbackChoices: List<Pair<String, String>>,
+    effectiveFallbackId: String?,
+) {
     val prefs by FlorisPreferenceStore
     val navController = LocalNavController.current
     val scope = rememberCoroutineScope()
     val selectedId by prefs.dictate.transcriptionProviderId.collectAsState()
-    val fallbackEnabled by prefs.dictate.localFallbackEnabled.collectAsState()
     var open by remember { mutableStateOf(false) }
 
+    val providerName = entries.firstOrNull { it.first == selectedId }?.second ?: selectedId
+    val fallbackName = fallbackChoices.firstOrNull { it.first == effectiveFallbackId }?.second
     Preference(
         icon = Icons.Default.Mic,
         modifier = Modifier.settingsSearchAnchor("dictate__providers_active_transcription"),
         title = stringRes(R.string.dictate__providers_active_transcription),
-        summary = entries.firstOrNull { it.first == selectedId }?.second ?: selectedId,
+        summary = if (fallbackName == null) {
+            providerName
+        } else {
+            stringRes(
+                R.string.dictate__providers_transcription_with_fallback,
+                "provider" to providerName,
+                "fallback" to fallbackName,
+            )
+        },
         onClick = { open = true },
     )
 
     if (open) {
         var sel by remember { mutableStateOf(selectedId) }
-        var fb by remember { mutableStateOf(fallbackEnabled) }
-        val selectionIsLocal =
-            ProviderRegistry.byId(sel)?.transcriptionApi == TranscriptionApi.LOCAL_ONDEVICE
+        var fallback by remember { mutableStateOf(effectiveFallbackId ?: TranscriptionFallback.OFF) }
+        val selectionIsLocal = ProviderRegistry.byId(sel)?.transcriptionApi == TranscriptionApi.LOCAL_ONDEVICE
+        // A provider cannot fall back onto itself: picking the fallback above turns it off below.
+        val shownFallback = if (fallback == sel) TranscriptionFallback.OFF else fallback
         JetPrefAlertDialog(
             title = stringRes(R.string.dictate__providers_active_transcription),
             confirmLabel = stringRes(R.string.action__ok),
@@ -505,59 +566,112 @@ private fun TranscriptionProviderPreference(entries: List<Pair<String, String>>)
             onConfirm = {
                 scope.launch {
                     prefs.dictate.transcriptionProviderId.set(sel)
-                    prefs.dictate.localFallbackEnabled.set(fb)
+                    if (!selectionIsLocal) prefs.dictate.transcriptionFallbackId.set(shownFallback)
                 }
                 open = false
             },
             onDismiss = { open = false },
         ) {
-            val scrollState = rememberScrollState()
-            val scrollbarColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
             Column {
-                Column(
-                    modifier = Modifier
-                        .heightIn(max = 320.dp)
-                        .persistentVerticalScrollbar(scrollState, scrollbarColor)
-                        .verticalScroll(scrollState)
-                        .padding(end = 6.dp),
-                ) {
-                    entries.forEach { (id, label) ->
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable { sel = id },
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            RadioButton(selected = sel == id, onClick = { sel = id })
-                            Text(label, modifier = Modifier.padding(start = 8.dp))
-                        }
-                    }
-                    AddProviderPickerRow(onClick = {
+                ProviderRadioList(
+                    entries = entries,
+                    selected = sel,
+                    onSelect = { sel = it },
+                    onAddProvider = {
                         open = false
                         navController.navigate(Routes.Settings.DictateProvidersAdd)
-                    })
-                }
-                // Extra item at the bottom: offline fallback (only when the choice isn't already local).
+                    },
+                )
                 if (!selectionIsLocal) {
                     HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { fb = !fb }
-                            .padding(vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Checkbox(checked = fb, onCheckedChange = { fb = it })
-                        Column(modifier = Modifier.padding(start = 8.dp).weight(1f)) {
-                            Text(stringRes(R.string.dictate__local_fallback_title))
-                            Text(
-                                text = stringRes(R.string.dictate__local_fallback_summary),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                    }
+                    FallbackField(
+                        choices = listOf(TranscriptionFallback.OFF to stringRes(R.string.dictate__fallback_off)) +
+                            fallbackChoices.filter { it.first != sel },
+                        selected = shownFallback,
+                        onSelect = { fallback = it },
+                    )
                 }
+            }
+        }
+    }
+}
+
+/** The scrolling radio list of the transcription picker, with "Add a provider" at its foot. */
+@Composable
+private fun ProviderRadioList(
+    entries: List<Pair<String, String>>,
+    selected: String,
+    onSelect: (String) -> Unit,
+    onAddProvider: () -> Unit,
+) {
+    val scrollState = rememberScrollState()
+    val scrollbarColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
+    Column(
+        modifier = Modifier
+            .heightIn(max = 320.dp)
+            .persistentVerticalScrollbar(scrollState, scrollbarColor)
+            .verticalScroll(scrollState)
+            .padding(end = 6.dp),
+    ) {
+        entries.forEach { (id, label) ->
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { onSelect(id) },
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                RadioButton(selected = selected == id, onClick = { onSelect(id) })
+                Text(label, modifier = Modifier.padding(start = 8.dp))
+            }
+        }
+        AddProviderPickerRow(onClick = onAddProvider)
+    }
+}
+
+/**
+ * The fallback choice in the transcription picker (#455), as a drop-down like the region field, so the
+ * dialog keeps one list of radio buttons. The line under it says when the fallback takes over, which its
+ * name cannot: a provider that is reached but slow keeps the dictation.
+ */
+@Composable
+private fun FallbackField(
+    choices: List<Pair<String, String>>,
+    selected: String,
+    onSelect: (String) -> Unit,
+) {
+    var expanded by remember { mutableStateOf(false) }
+    Box {
+        OutlinedTextField(
+            modifier = Modifier.padding(top = 4.dp).fillMaxWidth(),
+            value = choices.firstOrNull { it.first == selected }?.second.orEmpty(),
+            onValueChange = {},
+            readOnly = true,
+            singleLine = true,
+            label = { Text(stringRes(R.string.dictate__fallback_title)) },
+            leadingIcon = { Icon(Icons.AutoMirrored.Filled.AltRoute, contentDescription = null) },
+            trailingIcon = { Icon(Icons.Default.ArrowDropDown, contentDescription = null) },
+            supportingText = { Text(stringRes(R.string.dictate__fallback_hint)) },
+        )
+        // As in [RegionField]: a read-only text field swallows the tap meant to open the list, so a
+        // transparent layer over it opens it. It stops above the supporting line, which is not a target.
+        Box(
+            modifier = Modifier
+                .matchParentSize()
+                .padding(bottom = 24.dp)
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                ) { expanded = true },
+        )
+        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            choices.forEach { (id, label) ->
+                DropdownMenuItem(
+                    text = { Text(label) },
+                    onClick = {
+                        expanded = false
+                        onSelect(id)
+                    },
+                )
             }
         }
     }
@@ -566,16 +680,25 @@ private fun TranscriptionProviderPreference(entries: List<Pair<String, String>>)
 /**
  * The job icons at the end of a provider row: a microphone where it transcribes, the rewording icon where
  * it rewords — the same two icons the active-provider rows at the top of the screen carry, so the pair
- * reads as a pointer back up there. Nothing at all on a provider that is set up but not in use.
+ * reads as a pointer back up there, and the detour sign on the fallback (#455). Nothing at all on a provider
+ * that is set up but not in use.
  */
 @Composable
-private fun ActiveRoleIcons(id: String, transcriptionId: String, rewordingId: String) {
+private fun ActiveRoleIcons(id: String, transcriptionId: String, rewordingId: String, fallbackId: String?) {
     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         val tint = MaterialTheme.colorScheme.onSurfaceVariant
         if (id == transcriptionId) {
             Icon(
                 imageVector = Icons.Default.Mic,
                 contentDescription = stringRes(R.string.dictate__providers_active_transcription),
+                modifier = Modifier.size(20.dp),
+                tint = tint,
+            )
+        }
+        if (id == fallbackId) {
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.AltRoute,
+                contentDescription = stringRes(R.string.dictate__fallback_title),
                 modifier = Modifier.size(20.dp),
                 tint = tint,
             )
@@ -663,10 +786,10 @@ private fun providerSummary(
     // Resolved the way a dictation resolves them: an empty field is the preset default showing through,
     // and the rewording model follows the merged single-call field when that is on (#313).
     val models = buildList {
-        if (preset.capabilities.transcription) {
+        if (ProviderRegistry.transcribesAt(preset, stored.customBaseUrl)) {
             add(stored.transcriptionModel.ifBlank { preset.defaultTranscriptionModel.orEmpty() })
         }
-        if (preset.capabilities.chat) add(chatModelFor(stored, preset, fallback = ""))
+        if (preset.capabilities.chat) add(chatModelFor(stored, preset))
     }.filter { it.isNotBlank() }.distinct()
     return models.joinToString(" · ").ifBlank { providerCapabilities(preset) }
 }
@@ -713,7 +836,6 @@ internal fun ProviderEditorDialog(
     // Data residency (#403): where the provider publishes regional addresses, the base URL is chosen from
     // that list rather than typed. Empty for everyone who serves the world from one address.
     val regions = preset?.regions.orEmpty()
-    val showTranscription = preset?.capabilities?.transcription ?: true
     val showChat = preset?.capabilities?.chat ?: true
 
     var displayName by remember { mutableStateOf(account.displayName) }
@@ -727,6 +849,8 @@ internal fun ProviderEditorDialog(
             account.customBaseUrl.ifBlank { if (preset?.allowsCustomBaseUrl == true) preset.baseUrl else "" },
         )
     }
+    // Follows the region as it is picked: SiliconFlow International has no speech-to-text to configure.
+    val showTranscription = preset?.let { ProviderRegistry.transcribesAt(it, baseUrl) } ?: true
     // Model fields hold what the *user* chose and nothing else; the preset default appears greyed out
     // behind an empty one, which says what is running without pretending someone picked it. Filling the
     // default in as a value was the older answer to the same question, and it cost more than it gave: it
@@ -756,6 +880,10 @@ internal fun ProviderEditorDialog(
         )
     }
     var chatModel by remember { mutableStateOf(account.chatModel) }
+    // The rewording model's reasoning effort, in its own words (provider catalog, 2026-11-04).
+    var chatReasoning by remember { mutableStateOf(account.chatReasoning) }
+    // And the transcription model's, where that is a chat model that thinks first (#477).
+    var transcriptionReasoning by remember { mutableStateOf(account.transcriptionReasoning) }
     var realtimeModel by remember {
         mutableStateOf(if (legacyStreamingPick) account.transcriptionModel else account.realtimeModel)
     }
@@ -770,6 +898,10 @@ internal fun ProviderEditorDialog(
     var customRealtime by remember { mutableStateOf(account.customRealtime) }
     // Wake-on-demand (#189): whether this endpoint sits in front of a machine that sleeps between jobs.
     var customWarmUp by remember { mutableStateOf(account.customWarmUp) }
+    // User-installed CAs, for this endpoint alone (#383).
+    var trustUserCerts by remember { mutableStateOf(account.trustUserCerts) }
+    // A client certificate for mutual TLS (#498), by its KeyChain alias.
+    var clientCertAlias by remember { mutableStateOf(account.clientCertAlias) }
     var pickerKind by remember { mutableStateOf<ModelKind?>(null) }
 
     // Effective preset to drive the model picker / connection test. Custom endpoints get a base-URL-only
@@ -779,6 +911,44 @@ internal fun ProviderEditorDialog(
         preset.allowsCustomBaseUrl -> preset.copy(baseUrl = baseUrl.ifBlank { preset.baseUrl })
         else -> preset
     }
+
+    // The model rewording runs on as the dialog stands now, worked out as the rewording itself will, and what
+    // the catalog knows about its reasoning. A choice the model does not take (it was changed since) is
+    // shown and saved as the default, and so is the word the default sends anyway: Luna's "none" would
+    // otherwise be listed twice, as "No thinking (default)" and "No thinking".
+    val reasoningModel = chatModelFor(
+        account.copy(chatModel = chatModel, transcriptionModel = transcriptionModel, transcriptionViaChat = transcriptionViaChat),
+        effectivePreset,
+    )
+    val reasoningSpec = ModelCatalog.spec(effectivePreset.id, reasoningModel)
+    val reasoningValues = reasoningSpec?.reasoning?.values
+    val reasoningAppDefault = reasoningSpec?.reasoning?.sentByDefault
+    val cleanReasoning = chatReasoning.trim()
+        .takeIf { reasoningValues == null || (it in reasoningValues && it != reasoningAppDefault) }.orEmpty()
+
+    // A model its provider switches off (#503), said under the field it is chosen in, with the date and the
+    // provider's own suggestion; an empty field follows the preset, which never names one. Written with the
+    // context stringRes reads from, so it speaks the dialog's language rather than the activity's.
+    val textContext = resourcesContext()
+    fun retiring(model: String): String? = ModelCatalog.retirement(effectivePreset.id, model)
+        ?.let { ModelRetirementText.field(textContext, effectivePreset.displayName, it) }
+
+    // The same for the model that transcribes (#477), offered only where a chat model does that outside single
+    // call: with single call on, the one model has the one setting above. Its default is the catalog's for
+    // transcriptions, not the rewording's.
+    val transcribingModel = transcriptionModel.trim().ifBlank { effectivePreset.defaultTranscriptionModel.orEmpty() }
+    val transcriptionThinks = !singleCallApplies(transcriptionViaChat, effectivePreset, transcribingModel) &&
+        ProviderRegistry.transcribesWithChatModel(effectivePreset, transcribingModel)
+    val transcriptionSpec = ModelCatalog.spec(effectivePreset.id, transcribingModel)
+    val transcriptionValues = transcriptionSpec?.reasoning?.values
+    val transcriptionAppDefault = transcriptionSpec?.reasoning?.transcriptionDefault
+    val cleanTranscriptionReasoning = transcriptionReasoning.trim()
+        .takeIf { transcriptionValues == null || (it in transcriptionValues && it != transcriptionAppDefault) }.orEmpty()
+    // What Test transcription sends, so it is a test of the dictation the settings make.
+    val testReasoning = transcriptionReasoningWire(
+        account.copy(chatReasoning = cleanReasoning, transcriptionReasoning = cleanTranscriptionReasoning),
+        effectivePreset, transcribingModel, chatAudio = transcriptionViaChat,
+    )
 
     // Nothing here asks what a model can do. Which fields are shown is the switch's business alone, and
     // what belongs in the merged field is the user's — the app cannot know, and a version that guessed
@@ -838,8 +1008,12 @@ internal fun ProviderEditorDialog(
                     customBaseUrl = baseUrl.trim(),
                     customRealtime = customRealtime,
                     customWarmUp = customWarmUp,
+                    trustUserCerts = trustUserCerts,
+                    clientCertAlias = clientCertAlias,
                     transcriptionModel = transcriptionModel.trim(),
                     chatModel = chatModel.trim(),
+                    chatReasoning = cleanReasoning,
+                    transcriptionReasoning = cleanTranscriptionReasoning,
                     realtimeModel = realtimeModel.trim(),
                     cachedModels = cachedModels,
                     cachedAudioModels = cachedAudioModels,
@@ -952,6 +1126,18 @@ internal fun ProviderEditorDialog(
                     ),
                     keyboardType = KeyboardType.Uri,
                 )
+                // An http:// address is allowed on purpose, for a server on the user's own network (#136).
+                // It sends the key and the recording as plain text, which nothing else on screen says,
+                // and the same address used on someone else's Wi-Fi may answer from someone else's
+                // machine (#383).
+                if (baseUrl.trim().startsWith("http://", ignoreCase = true)) {
+                    Text(
+                        text = stringRes(R.string.dictate__base_url_cleartext_warning),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.padding(top = 4.dp),
+                    )
+                }
             }
             EditorField(
                 label = stringRes(R.string.dictate__api_key_title),
@@ -970,12 +1156,18 @@ internal fun ProviderEditorDialog(
                 apiKey.trim(),
                 transcriptionModel.trim(),
                 transcriptionViaChat,
+                testReasoning,
+                trustUserCerts,
+                clientCertAlias,
             ) {
                 ProviderCheckSection(
                     preset = effectivePreset,
                     apiKey = apiKey,
                     transcriptionModel = transcriptionModel,
                     transcriptionViaChat = transcriptionViaChat,
+                    transcriptionReasoning = testReasoning,
+                    trustUserCerts = trustUserCerts,
+                    clientCertAlias = clientCertAlias,
                     showTranscription = showTranscription,
                 )
             }
@@ -998,7 +1190,19 @@ internal fun ProviderEditorDialog(
                     placeholder = preset?.defaultTranscriptionModel
                         ?: stringRes(R.string.dictate__model_placeholder),
                     onBrowse = { pickerKind = ModelKind.TRANSCRIPTION },
+                    warning = retiring(transcriptionModel),
                 )
+                // Beside the model it belongs to, like the rewording's; not for a model the catalog knows to have
+                // no setting.
+                if (transcriptionThinks && !(transcriptionSpec != null && transcriptionValues == null)) {
+                    ReasoningField(
+                        label = stringRes(R.string.dictate__providers_field_transcription_reasoning),
+                        values = transcriptionValues,
+                        value = if (transcriptionValues == null) transcriptionReasoning else cleanTranscriptionReasoning,
+                        appDefault = transcriptionAppDefault,
+                        onValueChange = { transcriptionReasoning = it },
+                    )
+                }
                 // Streaming runs over a different endpoint and protocol than batch STT, so it gets its own
                 // field rather than being folded into the picker above (#248, based on #243). It used to be
                 // hidden on the assumption that each provider has exactly one usable streaming model, which
@@ -1012,32 +1216,19 @@ internal fun ProviderEditorDialog(
                         placeholder = preset.defaultRealtimeModel
                             ?: stringRes(R.string.dictate__model_placeholder),
                         onBrowse = { showRealtimePicker = true },
+                        warning = retiring(realtimeModel),
                     )
                 }
                 // A server of the user's own can stream too (#249), if it speaks the OpenAI realtime
                 // protocol under /v1/realtime — which several self-hosted transcription servers do. There
                 // is no way to tell without connecting, so this is a switch rather than a guess.
                 if (isCustom) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { customRealtime = !customRealtime }
-                            .padding(top = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
-                            Text(
-                                text = stringRes(R.string.dictate__providers_custom_realtime),
-                                style = MaterialTheme.typography.bodyLarge,
-                            )
-                            Text(
-                                text = stringRes(R.string.dictate__providers_custom_realtime_summary),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                        Switch(checked = customRealtime, onCheckedChange = { customRealtime = it })
-                    }
+                    SwitchRow(
+                        title = stringRes(R.string.dictate__providers_custom_realtime),
+                        summary = stringRes(R.string.dictate__providers_custom_realtime_summary),
+                        checked = customRealtime,
+                        onCheckedChange = { customRealtime = it },
+                    )
                     // Optional: many self-hosted servers serve whatever model they were started with, so a
                     // blank box means "whatever you have".
                     if (customRealtime) {
@@ -1056,37 +1247,25 @@ internal fun ProviderEditorDialog(
                     label = stringRes(R.string.dictate__providers_field_chat_model),
                     value = chatModel,
                     onValueChange = { chatModel = it },
+                    // No default of its own means none at all — an empty box no longer borrows OpenAI's —
+                    // so the hint says a model is needed instead of promising a default.
                     placeholder = preset?.defaultChatModel
-                        ?: stringRes(R.string.dictate__model_placeholder),
+                        ?: stringRes(R.string.dictate__model_placeholder_required),
                     onBrowse = { pickerKind = ModelKind.CHAT },
+                    warning = retiring(chatModel),
                 )
-                // Wake-on-demand (#189): a GPU box that sleeps between jobs only starts waking when
-                // something reaches it, so the first rewording otherwise pays for the whole boot. Offered
-                // only for endpoints of the user's own — nowhere else is there a machine to wake.
-                if (isCustom) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { customWarmUp = !customWarmUp }
-                            .padding(top = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
-                            Text(
-                                text = stringRes(R.string.dictate__providers_custom_warm_up),
-                                style = MaterialTheme.typography.bodyLarge,
-                            )
-                            Text(
-                                text = stringRes(R.string.dictate__providers_custom_warm_up_summary),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                        Switch(checked = customWarmUp, onCheckedChange = { customWarmUp = it })
-                    }
-                }
             }
-            // Single-call multimodal (issue #130): kept at the bottom; when on, this one model transcribes
+            // Reasoning effort, beside the model it belongs to; also with single call on, where the merged
+            // model rewords. Not offered for a model the catalog knows to have no setting that does anything.
+            if (showChat && !(reasoningSpec != null && reasoningValues == null)) {
+                ReasoningField(
+                    values = reasoningValues,
+                    value = if (reasoningValues == null) chatReasoning else cleanReasoning,
+                    appDefault = reasoningAppDefault,
+                    onValueChange = { chatReasoning = it },
+                )
+            }
+            // Single-call multimodal (issue #130): kept below the models; when on, this one model transcribes
             // and formats in a single request and the rewording field above is folded into it. Offered for
             // any provider with a chat endpoint, which is the prerequisite for input_audio.
             //
@@ -1095,27 +1274,41 @@ internal fun ProviderEditorDialog(
             // mislead, and a wrong warning about a model that works is worse than none. Picking a model
             // that can do both is the user's job here, and it is one the app cannot do for them.
             if (showTranscription && showChat) {
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            stringRes(R.string.dictate__providers_single_call_title),
-                            style = MaterialTheme.typography.bodyLarge,
-                        )
-                        Text(
-                            stringRes(R.string.dictate__providers_single_call_summary),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    Switch(
-                        checked = transcriptionViaChat,
-                        onCheckedChange = { transcriptionViaChat = it },
-                    )
-                }
+                SwitchRow(
+                    modifier = Modifier.padding(top = 4.dp),
+                    title = stringRes(R.string.dictate__providers_single_call_title),
+                    summary = stringRes(R.string.dictate__providers_single_call_summary),
+                    checked = transcriptionViaChat,
+                    onCheckedChange = { transcriptionViaChat = it },
+                )
             }
+            // Wake-on-demand (#189): a machine that sleeps between jobs, or a server that unloads its model
+            // when idle, only starts coming back once something reaches it, so the first request otherwise
+            // pays for the whole wake-up. Since #446 it is woken for whichever job it does — when a
+            // recording starts if it transcribes, when a rewording is certain if it rewords — so it belongs
+            // to the server rather than to either model, and sits below both. That also keeps it in sight
+            // when single-call folds the two into one request. Offered only for endpoints of the user's
+            // own — nowhere else is there a machine to wake.
+            if (isCustom) {
+                SwitchRow(
+                    title = stringRes(R.string.dictate__providers_custom_warm_up),
+                    summary = stringRes(R.string.dictate__providers_custom_warm_up_summary),
+                    checked = customWarmUp,
+                    onCheckedChange = { customWarmUp = it },
+                )
+            }
+            // Per account since #383: the app-wide switch it replaces also opened every cloud provider's
+            // traffic to whoever holds a certificate from the CA it was turned on for. Any account may need
+            // it, not only a server of the user's own — a company's TLS-inspecting proxy sits in front of all.
+            SwitchRow(
+                title = stringRes(R.string.dictate__trust_user_certs_title),
+                summary = stringRes(R.string.dictate__trust_user_certs_summary),
+                checked = trustUserCerts,
+                onCheckedChange = { trustUserCerts = it },
+            )
+            // Mutual TLS (#498), for an endpoint behind Cloudflare Access or similar. Android's own dialog picks
+            // the certificate and grants access to it; only its alias is kept here.
+            ClientCertificateRow(alias = clientCertAlias, onAliasChange = { clientCertAlias = it })
         }
         }
     }
@@ -1125,6 +1318,8 @@ internal fun ProviderEditorDialog(
             kind = kind,
             preset = effectivePreset,
             apiKey = apiKey,
+            trustUserCerts = trustUserCerts,
+            clientCertAlias = clientCertAlias,
             current = if (kind == ModelKind.TRANSCRIPTION) transcriptionModel else chatModel,
             cachedModels = cachedModels,
             cachedAudioModels = cachedAudioModels,
@@ -1237,12 +1432,16 @@ private fun ProviderCheckSection(
     apiKey: String,
     transcriptionModel: String,
     transcriptionViaChat: Boolean,
+    transcriptionReasoning: String?,
+    trustUserCerts: Boolean,
+    clientCertAlias: String,
     showTranscription: Boolean,
 ) {
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
     val prefs by FlorisPreferenceStore
-    var running by remember { mutableStateOf(false) }
+    // The check in flight: true for the transcription test, false for the connection test, null for none.
+    var running by remember { mutableStateOf<Boolean?>(null) }
     var result by remember { mutableStateOf<CheckOutcome?>(null) }
     // Green and red, not the scheme's primary and error. A verdict is the one place in this app where
     // the colour carries meaning rather than decoration, and `primary` is the user's own accent (#387) —
@@ -1265,7 +1464,7 @@ private fun ProviderCheckSection(
             result = CheckOutcome(false, context.stringRes(R.string.dictate__providers_check_no_key), null)
             return
         }
-        running = true
+        running = transcription
         result = null
         scope.launch {
             result = try {
@@ -1277,61 +1476,116 @@ private fun ProviderCheckSection(
                     baseUrlOverride = preset.baseUrl,
                     proxy = prefs.dictate.dictateProxyConfig(),
                     useChatAudio = transcriptionViaChat,
-                    trustUserCerts = prefs.dictate.trustUserCertificates.get(),
+                    trustUserCerts = trustUserCerts,
+                    clientCertAlias = clientCertAlias,
                 )
                 checkOutcome(context, check(client))
             } catch (e: Exception) {
                 failureOutcome(context, e, transcription)
             } finally {
-                running = false
+                running = null
             }
         }
     }
 
-    Column(modifier = Modifier.fillMaxWidth().padding(top = 4.dp)) {
+    Column(modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
+        // Side by side, half the width each. They used to sit in a flow, right-aligned, because two text
+        // buttons do not fit in the dialog's ~230 dp and a row squeezed the second label until it broke
+        // mid-word ("Test transcriptio / n") — so the flow put each on a line of its own, two full rows for
+        // two buttons (Jannis, 2026-11-05: too much room). Now a label that does not fit wraps between its
+        // words inside its own button, in the smaller label size that keeps every word of the 21 languages
+        // whole, and the row takes the height of the taller one.
         Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.End,
+            modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            if (running) {
-                CircularProgressIndicator(modifier = Modifier.padding(end = 8.dp).size(16.dp))
-            }
-            TextButton(
-                enabled = !running,
+            CheckButton(
+                label = stringRes(R.string.dictate__providers_test),
+                running = running == false,
+                enabled = running == null,
+                modifier = Modifier.weight(1f).fillMaxHeight(),
                 onClick = { startCheck(transcription = false) { it.checkCredentials() } },
-            ) {
-                Text(stringRes(R.string.dictate__providers_test))
-            }
+            )
             if (showTranscription) {
-                TextButton(
-                    enabled = !running,
+                CheckButton(
+                    label = stringRes(R.string.dictate__providers_test_transcribe),
+                    running = running == true,
+                    enabled = running == null,
+                    modifier = Modifier.weight(1f).fillMaxHeight(),
                     onClick = {
                         startCheck(transcription = true) { client ->
                             client.checkTranscription(
                                 sample = ConnectionCheckSample.file(context),
                                 model = model,
                                 language = ConnectionCheckSample.LANGUAGE,
+                                reasoningEffort = transcriptionReasoning,
                             )
                         }
                     },
-                ) {
-                    Text(stringRes(R.string.dictate__providers_test_transcribe))
-                }
+                )
             }
         }
+        // One block instead of two lines in two sizes: the verdict in its colour, then the detail, after a
+        // mark that says pass or fail before a word is read. Announced when it appears, since the buttons
+        // that started it do not move.
         result?.let { outcome ->
-            Text(
-                text = outcome.headline,
-                color = if (outcome.ok) okColor else errColor,
-                style = MaterialTheme.typography.bodyMedium,
-            )
-            outcome.detail?.let { detail ->
+            val color = if (outcome.ok) okColor else errColor
+            Row(
+                modifier = Modifier
+                    .padding(top = 8.dp)
+                    .semantics { liveRegion = LiveRegionMode.Polite },
+                verticalAlignment = Alignment.Top,
+            ) {
+                Icon(
+                    imageVector = if (outcome.ok) Icons.Default.CheckCircle else Icons.Default.Error,
+                    contentDescription = null,
+                    tint = color,
+                    modifier = Modifier.padding(top = 1.dp).size(16.dp),
+                )
+                Spacer(Modifier.width(8.dp))
                 Text(
-                    text = detail,
+                    text = buildAnnotatedString {
+                        withStyle(SpanStyle(color = color, fontWeight = FontWeight.Medium)) {
+                            append(outcome.headline)
+                        }
+                        outcome.detail?.let {
+                            append(" – ")
+                            append(it)
+                        }
+                    },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+            }
+        }
+    }
+}
+
+/** One of the two check buttons; while its check runs, a spinner stands in for the label at the same size. */
+@Composable
+private fun CheckButton(
+    label: String,
+    running: Boolean,
+    enabled: Boolean,
+    modifier: Modifier,
+    onClick: () -> Unit,
+) {
+    OutlinedButton(
+        onClick = onClick,
+        enabled = enabled,
+        modifier = modifier,
+        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp),
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelMedium,
+                textAlign = TextAlign.Center,
+                maxLines = 2,
+                modifier = Modifier.alpha(if (running) 0f else 1f),
+            )
+            if (running) {
+                CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
             }
         }
     }
@@ -1352,20 +1606,21 @@ private fun checkOutcome(context: Context, check: ConnectionCheck): CheckOutcome
     ConnectionCheckScope.CREDENTIALS -> CheckOutcome(
         ok = true,
         headline = check.liveModelCount
-            ?.let { context.stringRes(R.string.dictate__providers_check_credentials_ok, "count" to it.toString()) }
+            ?.let { context.modelCount(R.plurals.dictate__providers_check_credentials_ok, it) }
             ?: context.stringRes(R.string.dictate__providers_check_credentials_ok_nocount),
         detail = context.stringRes(R.string.dictate__providers_check_credentials_untested),
     )
     // Keyless by design, so there is nothing to verify and the honest verdict is smaller, not bigger.
     ConnectionCheckScope.ENDPOINT -> CheckOutcome(
         ok = true,
-        headline = context.stringRes(
-            R.string.dictate__providers_check_endpoint_ok,
-            "count" to (check.liveModelCount ?: 0),
-        ),
+        headline = context.modelCount(R.plurals.dictate__providers_check_endpoint_ok, check.liveModelCount ?: 0),
         detail = context.stringRes(R.string.dictate__providers_check_credentials_untested),
     )
 }
+
+/** A verdict that counts models, in the plural form [count] asks for: a server with one model said "1 models". */
+private fun Context.modelCount(@PluralsRes id: Int, count: Int): String =
+    resources.getQuantityString(id, count).curlyFormat("count" to count)
 
 /**
  * Turns a failed check into a verdict plus the next thing to do.
@@ -1380,6 +1635,7 @@ private fun failureOutcome(context: Context, e: Exception, transcription: Boolea
     val advice = context.stringRes(
         when (kind) {
             DictateApiException.Kind.INVALID_API_KEY -> R.string.dictate__providers_check_err_auth
+            DictateApiException.Kind.MODEL_UNAVAILABLE -> R.string.dictate__providers_check_err_model
             DictateApiException.Kind.QUOTA_EXCEEDED -> R.string.dictate__providers_check_err_quota
             DictateApiException.Kind.NETWORK -> R.string.dictate__providers_check_err_network
             DictateApiException.Kind.TIMEOUT -> R.string.dictate__providers_check_err_timeout
@@ -1405,6 +1661,50 @@ private fun failureOutcome(context: Context, e: Exception, transcription: Boolea
 }
 
 /**
+ * The account's reasoning effort. For a model the catalog knows, a choice among [values], the model's own
+ * words, plus the default; for any other, free text. [appDefault] names what the default sends, where the app
+ * sends one of its own.
+ */
+@Composable
+private fun ReasoningField(
+    values: List<String>?,
+    value: String,
+    appDefault: String?,
+    onValueChange: (String) -> Unit,
+    label: String = stringRes(R.string.dictate__reasoning_effort_title),
+) {
+    val defaultLabel = reasoningWordLabel("", appDefault)
+    if (values == null) {
+        // A model the catalog does not know, or a server of the user's own: its words are unknown, so the
+        // field takes whatever the server expects (`none`, `max`…), and blank is the default.
+        EditorField(label = label, value = value, onValueChange = onValueChange, placeholder = defaultLabel)
+        return
+    }
+    var dialogOpen by remember { mutableStateOf(false) }
+    Box(modifier = Modifier.padding(top = 8.dp)) {
+        OutlinedTextField(
+            value = reasoningWordLabel(value, appDefault),
+            onValueChange = {},
+            readOnly = true,
+            singleLine = true,
+            label = { Text(label) },
+            trailingIcon = { Icon(Icons.Default.ArrowDropDown, contentDescription = null) },
+        )
+        // A read-only text field does not take a click itself; this layer does, over all of it.
+        Box(modifier = Modifier.matchParentSize().clickable { dialogOpen = true })
+    }
+    if (dialogOpen) {
+        ReasoningChoiceDialog(
+            options = listOf("") + values.filter { it != appDefault },
+            initial = value,
+            label = { reasoningWordLabel(it, appDefault) },
+            onConfirm = { onValueChange(it); dialogOpen = false },
+            onDismiss = { dialogOpen = false },
+        )
+    }
+}
+
+/**
  * A single labeled text field inside the provider editor dialog. When [onBrowse] is set, a trailing
  * button opens the model picker (the field still accepts free-text input).
  */
@@ -1417,6 +1717,9 @@ private fun EditorField(
     isSecret: Boolean = false,
     keyboardType: KeyboardType = KeyboardType.Text,
     onBrowse: (() -> Unit)? = null,
+    // A fact about the value the user cannot see from the field itself, shown as an error under it: so far
+    // only that its provider switches the model off (#503).
+    warning: String? = null,
 ) {
     // Secret fields (API keys) start masked but can be revealed with the eye toggle (issue #195).
     var reveal by remember { mutableStateOf(false) }
@@ -1425,6 +1728,8 @@ private fun EditorField(
         value = value,
         onValueChange = onValueChange,
         singleLine = true,
+        isError = warning != null,
+        supportingText = warning?.let { { Text(it) } },
         label = { Text(label) },
         placeholder = { if (placeholder.isNotEmpty()) Text(placeholder) },
         visualTransformation = if (isSecret && !reveal) PasswordVisualTransformation() else VisualTransformation.None,
@@ -1533,6 +1838,7 @@ private fun RegionField(
  */
 @StringRes
 private fun regionLabelOf(id: String): Int = when (id) {
+    "cn" -> R.string.dictate__providers_region_cn
     "us" -> R.string.dictate__providers_region_us
     "eu" -> R.string.dictate__providers_region_eu
     "jp" -> R.string.dictate__providers_region_jp
@@ -1542,3 +1848,50 @@ private fun regionLabelOf(id: String): Int = when (id) {
 
 /** The host of a base URL, which is the whole of what a region actually changes. */
 private fun hostOf(url: String): String = url.substringAfter("://").substringBefore('/')
+
+/**
+ * The client certificate an account presents for mutual TLS (#498). Tapping opens Android's own certificate
+ * picker, which lists the certificates installed on the device, offers to install one, and grants this app
+ * access to the one chosen. Only its alias comes back, and only the alias is stored.
+ */
+@Composable
+private fun ClientCertificateRow(alias: String, onAliasChange: (String) -> Unit) {
+    val context = LocalContext.current
+    val activity = remember(context) { context.findActivity() }
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(enabled = activity != null) {
+                // The answer arrives on a binder thread; the editor's state belongs to the main one.
+                val main = android.os.Handler(android.os.Looper.getMainLooper())
+                android.security.KeyChain.choosePrivateKeyAlias(
+                    activity!!,
+                    { chosen -> if (chosen != null) main.post { onAliasChange(chosen) } },
+                    null, null, null, -1, alias.ifBlank { null },
+                )
+            }
+            .padding(vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(stringRes(R.string.dictate__client_cert_title), style = MaterialTheme.typography.bodyLarge)
+            Text(
+                alias.ifBlank { stringRes(R.string.dictate__value_not_set) },
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        if (alias.isNotBlank()) {
+            IconButton(onClick = { onAliasChange("") }) {
+                Icon(Icons.Default.Close, contentDescription = stringRes(R.string.action__clear))
+            }
+        }
+    }
+}
+
+/** The activity behind a Compose context, which Android's certificate picker needs to show itself over. */
+private tailrec fun android.content.Context.findActivity(): android.app.Activity? = when (this) {
+    is android.app.Activity -> this
+    is android.content.ContextWrapper -> baseContext.findActivity()
+    else -> null
+}

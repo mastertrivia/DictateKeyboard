@@ -130,6 +130,10 @@
     <string name="settings__home__title" comment="Title of the Home screen">Приветствуем в {app_name}</string>
     <string name="settings__home__ime_not_enabled" comment="Error message shown in Home fragment when Dictate Keyboard is not enabled in the system">{app_name} не включена в системе и поэтому не будет доступна в качестве метода ввода. Нажмите здесь, чтобы исправить эту проблему.</string>
     <string name="settings__home__ime_not_selected" comment="Warning message shown in Home fragment when Dictate Keyboard is not selected as the default keyboard">{app_name} не выбрана в качестве метода ввода по умолчанию. Нажмите здесь, чтобы исправить эту проблему.</string>
+    <string name="dictate__settings_unreadable_card">Не удалось прочитать ваши настройки, поэтому Dictate запустился со значениями по умолчанию. Нажмите здесь, чтобы вернуть их.</string>
+    <string name="dictate__settings_unreadable_title">Восстановить?</string>
+    <string name="dictate__settings_unreadable_message">При запуске Dictate не смог прочитать свой файл настроек. Он сохранил файл нетронутым и запустился со значениями по умолчанию. «Восстановление» вернёт ваших поставщиков, ключи, промпты и настройки в прежнем виде. «Удалить» сотрёт старый файл.</string>
+    <string name="dictate__settings_restore_failed">Старые настройки по-прежнему не удаётся прочитать.</string>
     <string name="settings__search__title" comment="Title of the settings search screen">Поиск по настройкам</string>
     <string name="settings__search__placeholder" comment="Placeholder in the settings search field">Поиск по настройкам…</string>
     <string name="settings__search__recent" comment="Header above recently used search terms">Недавние запросы</string>
@@ -139,10 +143,14 @@
     <string name="settings__search__keywords__text_expansion" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the typing-shortcut setting, which lets a short trigger expand into a saved block of text. Translate as the words people in your language would actually type when looking for that feature, separated by spaces. Do not translate word for word; add or drop terms as makes sense.">расширение текста сокращение аббревиатура фрагмент макрос автотекст шаблон snippet text expansion</string>
     <string name="settings__search__keywords__selection_metrics" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting which shows how many words and characters are selected. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">количество слов счётчик слов символы длина статистика</string>
     <string name="settings__search__keywords__trim_on_copy" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting which removes spaces and line breaks at the ends of copied text. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">обрезать пробелы удалить очистить копировать вырезать</string>
+    <string name="settings__search__keywords__seam_case" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting which writes a dictation's first letter small inside a sentence and as a capital after its end. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">заглавная строчная заглавные буквы строчные буквы первая буква регистр</string>
+    <string name="settings__search__keywords__final_full_stop" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting which leaves the full stop off a dictation of one sentence. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">точка пунктуация знаки препинания конец предложения без точки</string>
     <string name="settings__search__keywords__clear_cache">кэш память место временные файлы освободить удалить очистить</string>
+    <string name="settings__search__keywords__keyboard_size">высота высокая низкая больше меньше изменить размер увеличить уменьшить</string>
     <string name="settings__search__keywords__momentary_layer">удержать провести символ слой пунктуация временно на мгновение 123 iphone</string>
     <string name="settings__search__keywords__emoji_row">эмодзи ряд строка панель недавние использованные над клавиатурой быстрый смайлик</string>
     <string name="settings__search__keywords__request_timeout">тайм-аут время ожидания медленно ждать соединение секунды</string>
+    <string name="settings__search__keywords__floating_side_buttons">отменить отмена пауза приостановить продолжить сбросить</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Языки и раскладки</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Подписи к языкам</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Отображать надписи на клавиатуре на языке подтипов</string>
@@ -443,6 +451,28 @@
     <string name="pref__keyboard__number_row__summary" comment="Preference summary">Показывать цифровой над символьной раскладкой</string>
     <string name="pref__keyboard__hinted_number_row_mode__label" comment="Preference title">Подсказка в цифровом ряду</string>
     <string name="pref__keyboard__hinted_symbols_mode__label" comment="Preference title">Подсказки символов</string>
+    <string name="settings__custom_symbols__title">Свои символы</string>
+    <string name="pref__keyboard__custom_symbols__label">Использовать свои символы</string>
+    <string name="custom_symbols__edit_key">Изменить клавишу</string>
+    <string name="custom_symbols__key">Символ</string>
+    <string name="custom_symbols__currency">Валюта языка</string>
+    <string name="custom_symbols__long_press">При удержании</string>
+    <string name="custom_symbols__add_placeholder">Добавить, напр. ✔ ☑ ✅</string>
+    <string name="custom_symbols__insert_as">Вставить как</string>
+    <string name="custom_symbols__target_key">Клавиша</string>
+    <string name="custom_symbols__target_long_press">Удержание</string>
+    <string name="custom_symbols__palette_math">Математика</string>
+    <string name="custom_symbols__palette_arrows">Стрелки</string>
+    <string name="custom_symbols__palette_currencies">Валюты</string>
+    <string name="custom_symbols__palette_punctuation">Пунктуация</string>
+    <string name="custom_symbols__palette_shapes">Фигуры</string>
+    <string name="custom_symbols__palette_greek">Греческий</string>
+    <string name="custom_symbols__palette_scripts">Верхний и нижний индекс</string>
+    <string name="custom_symbols__reset_all">Сбросить все клавиши</string>
+    <string name="custom_symbols__reset_all_confirm">Вернуть все клавиши к значениям по умолчанию?</string>
+    <string name="custom_symbols__import_confirm">Заменить ваши символы символами из этого файла?</string>
+    <string name="custom_symbols__import_done">Символы импортированы</string>
+    <string name="custom_symbols__import_invalid">Это не файл символов</string>
     <string name="pref__keyboard__utility_key_enabled__label" comment="Preference title">Показать служебную клавишу</string>
     <string name="pref__keyboard__utility_key_enabled__summary" comment="Preference summary">Показывает настраиваемую служебную клавишу рядом с пробелом</string>
     <string name="pref__keyboard__utility_key_action__label" comment="Preference title">Действие служебной клавиши</string>
@@ -451,6 +481,7 @@
     <string name="pref__keyboard__font_size_multiplier__label" comment="Preference title">Множитель размера шрифта</string>
     <string name="pref__keyboard__group_layout__label" comment="Preference group title">Внешний вид</string>
     <string name="pref__keyboard__landscape_input_ui_mode__label" comment="Preference value">На весь экран в альбомном режиме</string>
+    <string name="pref__keyboard__keyboard_size__label">Размер клавиатуры</string>
     <string name="pref__keyboard__key_spacing__label" comment="Preference title">Промежуток между клавишами</string>
     <string name="pref__keyboard__key_spacing__summary" comment="Preference summary">{v}% по вертикали, {h}% по горизонтали — больший промежуток уменьшает клавиши, а не клавиатуру.</string>
     <string name="pref__keyboard__group_keypress__label" comment="Preference group title">Нажатие клавиши</string>
@@ -583,6 +614,7 @@
     <string name="pref__gestures__delete_key_long_press__label" comment="Preference title">Долгое нажатие «Удалить»</string>
     <string name="pref__gestures__swipe_velocity_threshold__label" comment="Preference title">Порог скорости жеста</string>
     <string name="pref__gestures__swipe_distance_threshold__label" comment="Preference title">Порог срабатывания жеста</string>
+    <string name="settings__help__title">Справка</string>
     <string name="settings__other__title" comment="Title of Other settings">Прочее</string>
     <string name="pref__other__settings_theme__label" comment="Label of Settings theme preference in Other">Настройки темы</string>
     <string name="pref__other__settings_theme__auto_amoled" comment="Possible value of Settings theme preference in Other">Как в системе (AMOLED)</string>
@@ -633,11 +665,8 @@
     <string name="setup__select_ime__title">Выберите {app_name}</string>
     <string name="setup__select_ime__description">{app_name} активирована. Чтобы ею пользоваться, переключитесь на {app_name} в окне способа ввода!</string>
     <string name="setup__select_ime__switch_keyboard_btn">Переключить клавиатуру</string>
-    <string name="setup__grant_notification_permission__title">Разрешить уведомления об ошибках</string>
-    <string name="setup__grant_notification_permission__description">Начиная с Android 13, приложения должны
-        запрашивать разрешение для отправки уведомлений. Dictate будет использовать это только для отправки отчёта о сбое при вылете приложения.
-        Данное разрешение всегда можно отозвать в настройках устройства.
-    </string>
+    <string name="setup__grant_notification_permission__title">Разрешить уведомления</string>
+    <string name="setup__grant_notification_permission__description">Начиная с Android 13 приложения должны спрашивать разрешение, прежде чем показывать уведомления. Dictate Keyboard показывает уведомление, пока плавающая кнопка записывает, пока скачивается речевая модель и пока ваши часы диктуют через телефон, а при сбое приложения открывает отчёт об ошибке. Это можно изменить в любой момент в настройках системы.</string>
     <string name="setup__grant_notification_permission__btn">Предоставить разрешение</string>
     <string name="setup__finish_up__title">Готово</string>
     <string name="setup__finish_up__description_p1">Клавиатура {app_name} активирована и готова к дальнейшей настройке.</string>
@@ -663,6 +692,17 @@
     <string name="backup_and_restore__back_up__credentials_warning">Этот архив содержит ваши ключи API и пароли в открытом виде, а также баланс Dictate Cloud — любой, кто его получит, сможет диктовать за ваш счёт. Не передавайте его, а если уже передали, смените ключ у провайдера. Всё остальное, что отмечено ниже, уезжает вместе с ним, включая историю расшифровок и буфер обмена.</string>
     <string name="backup_and_restore__back_up__credentials_excluded_note">В этом архиве нет ни ключей API, ни паролей, ни баланса Dictate Cloud, поэтому его можно передать, но и ваши он не восстановит. Всё остальное, что отмечено ниже, в нём остаётся, включая историю расшифровок и буфер обмена.</string>
     <string name="backup_and_restore__back_up__personal_content_note">В этом архиве нет ключей API и паролей, но есть всё, что отмечено ниже: история расшифровок вместе с сохранёнными записями, буфер обмена, ваши промпты и слова, которые клавиатура выучила у вас.</string>
+    <string name="backup_and_restore__back_up__encrypted_note">Этот архив зашифрован вашим паролем, и всё, что отмечено ниже, можно восстановить только с ним. Если вы забудете пароль, никто не сможет восстановить эту резервную копию — даже вы.</string>
+    <string name="backup_and_restore__back_up__password">Защита паролем</string>
+    <string name="backup_and_restore__back_up__password_enabled">Зашифровать паролем</string>
+    <string name="backup_and_restore__back_up__password_too_short">Не менее {count} символов</string>
+    <string name="backup_and_restore__back_up__password_mismatch">Пароли не совпадают</string>
+    <string name="backup_and_restore__password">Пароль</string>
+    <string name="backup_and_restore__password_repeat">Повторите пароль</string>
+    <string name="backup_and_restore__restore__encrypted">Этот архив резервной копии защищён паролем. Введите его, чтобы увидеть содержимое.</string>
+    <string name="backup_and_restore__restore__unlock">Разблокировать</string>
+    <string name="backup_and_restore__restore__wrong_password">Неверный пароль</string>
+    <string name="backup_and_restore__restore__encrypted_unreadable">Не удаётся открыть этот архив. Он повреждён или создан более новой версией Dictate.</string>
     <string name="backup_and_restore__back_up__files_ime_keyboard">Клавиатурные расширения</string>
     <string name="backup_and_restore__back_up__files_ime_spelling">Расширения для правописания / словари</string>
     <string name="backup_and_restore__back_up__files_ime_theme">Расширения оформления</string>
@@ -726,6 +766,7 @@
     <string name="clip__paste_item">Вставить</string>
     <string name="clip__back_to_text_input">Вернуться к вводу текста</string>
     <string name="clip__cant_paste">Приложение не позволяет вставлять такие данные.</string>
+    <string name="clip__media_copied_to_clipboard">Скопировано — удерживайте для вставки. Это приложение не принимает изображения с клавиатуры.</string>
     <string name="clipboard__cleared_primary_clip">Очищена основная запись</string>
     <string name="clipboard__cleared_history">Очищена история</string>
     <string name="clipboard__cleared_full_history">Очищена полная история</string>
@@ -883,7 +924,7 @@
     <string name="ext__addon_management_box__managing_placeholder">Управление {extensions}</string>
     <string name="ext__addon_management_box__addon_manager_info">Все задачи, связанные с импортом, экспортом, созданием, персонализацией и удалением расширений могут быть выполнены через централизованный менеджер расширений.</string>
     <string name="ext__addon_management_box__go_to_page">Перейти к {ext_home_title}</string>
-    <string name="ext__home__info">Вы можете скачать и установить расширения через магазин расширений Dictate или импортировать любые файлы расширений, скачанные из интернета.</string>
+    <string name="ext__home__info">Расширения добавляют темы, раскладки клавиатуры и языковые пакеты. Импортируйте файл расширения, чтобы добавить его; установленные расширения перечислены ниже.</string>
     <string name="ext__home__visit_store">Магазин расширений</string>
     <string name="ext__home__manage_extensions">Установленные расширения</string>
     <string name="ext__list__view_details">Подробности</string>
@@ -1272,9 +1313,6 @@
     <string name="dictate__floating_button_apps_search">Поиск приложений</string>
     <string name="dictate__floating_button_apps_none">Приложение по запросу «{search_term}» не найдено</string>
     <string name="dictate__floating_button_design_title">Стиль кнопки</string>
-    <string name="dictate__floating_button_haptic_summary_off">Без вибрации при касании.</string>
-    <string name="dictate__floating_button_haptic_summary_on">Короткая вибрация при касании кнопки.</string>
-    <string name="dictate__floating_button_haptic_title">Вибрация при касании</string>
     <string name="dictate__floating_button_no_prompts">Пока нет подсказок для переформулирования — добавьте их в настройках Dictate.</string>
     <string name="dictate__floating_button_remember_position_summary_off">Одна общая позиция для всех приложений.</string>
     <string name="dictate__floating_button_remember_position_summary_on">Каждое приложение хранит собственную позицию кнопки.</string>
@@ -1287,12 +1325,12 @@
     <string name="dictate__floating_button_snap_summary_on">После перетаскивания кнопка прилипает к ближайшему краю.</string>
     <string name="dictate__floating_button_snap_title">Прилипать к краю</string>
     <string name="dictate__interrupted_recording">Прервано ({time})</string>
+    <string name="dictate__transcription_stopped">Остановлено, запись сохранена</string>
+    <string name="dictate__transcription_stopped_in_history">Остановлено, запись в Истории</string>
     <string name="dictate__providers_summary_both">Расшифровка: {transcription} · Переформулирование: {rewording}</string>
     <string name="dictate__remember_last_dictation_summary">Сохраняет последнюю диктовку, чтобы плавающая кнопка могла её отменить, а классическая раскладка — вставить снова.</string>
     <string name="dictate__remember_last_dictation_title">Запоминать последнюю диктовку</string>
     <string name="changelog__v4_2_0">• НОВОЕ: плавающая кнопка диктовки — диктуйте прямо в любом приложении, даже когда активна другая клавиатура. Выберите один из трёх стилей (Капсула, Кольцо, Сфера), смотрите живую форму волны во время речи, перетаскивайте куда угодно с прилипанием к краям, задавайте цвет и размер и удерживайте для переформулирования. Включите в Настройках ▸ Dictate ▸ Плавающая кнопка.\n• НОВОЕ: Google Gemini — используйте свой ключ API из AI Studio для транскрипции и переформулирования.\n• Запросы теперь по умолчанию отображаются в постоянной строке над клавишами.\n• Более надёжная вставка текста в приложениях, включая браузеры и другие клавиатуры.</string>
-    <string name="dictate__promo_floating_button_message">Новое: диктуйте везде</string>
-    <string name="dictate__promo_floating_button_action">Попробовать</string>
     <string name="setup__floating_button__btn">Настроить плавающую кнопку</string>
     <string name="setup__nav_back">Назад</string>
     <string name="setup__nav_next">Далее</string>
@@ -1326,6 +1364,7 @@
     <string name="dictate__error_transcription_failed">Не удалось выполнить транскрибирование.</string>
     <string name="dictate__error_unknown">Неизвестная ошибка при транскрибировании.</string>
     <string name="dictate__error_rewording_failed">Не удалось переформулировать.</string>
+    <string name="dictate__error_prompt_field_unreadable">Не удалось прочитать весь текст – сначала выделите его</string>
     <string name="dictate__error_rewording_default_model">%1$s — встроенная модель по умолчанию для %2$s, а не выбранная вами. Выберите модель перефразирования в разделе «Поставщики ИИ».</string>
     <string name="dictate__notice_rewording_failed">Не удалось переформулировать – вставлен исходный текст</string>
     <string name="dictate__error_overlay_insert_clipboard">Это приложение не приняло текст. Он в буфере обмена — нажмите и удерживайте поле, затем вставьте.</string>
@@ -1339,7 +1378,7 @@
     <string name="dictate__error_network">Нет подключения к интернету</string>
     <string name="dictate__error_server">Поставщик недоступен — повторите попытку</string>
     <string name="dictate__error_try_on_device">Нет связи — попробуйте на устройстве</string>
-    <string name="dictate__error_try_on_device_detail">Расшифровке на устройстве связь не нужна вообще — это помогает и когда поставщик заблокирован, и когда нет сети. Настройте её в разделе Поставщики ИИ и включите Офлайн-резерв, чтобы она подключалась сама.</string>
+    <string name="dictate__error_try_on_device_detail">Расшифровке на устройстве связь не нужна вообще — это помогает и когда поставщик заблокирован, и когда нет сети. Настройте её в разделе Поставщики ИИ и выберите её в пункте Резерв, чтобы она подключалась сама.</string>
     <string name="dictate__action_settings">Открыть настройки</string>
     <string name="dictate__action_error_details">Показать сведения об ошибке</string>
     <string name="dictate__error_details_title">Сведения об ошибке</string>
@@ -1373,6 +1412,7 @@
     <string name="dictate__model_default_summary">По умолчанию поставщика</string>
     <string name="dictate__custom_server_title">Пользовательский сервер</string>
     <string name="dictate__base_url_title">Базовый URL</string>
+    <string name="dictate__base_url_cleartext_warning">Без шифрования: ключ API и ваши записи передаются открытым текстом. В вашей собственной сети это нормально, но в любой другой сети Wi-Fi их может прочитать кто-то ещё.</string>
     <string name="dictate__base_url_placeholder">https://ваш-сервер/v1/</string>
     <string name="dictate__base_url_required">Обязательно для пользовательского поставщика</string>
     <string name="dictate__value_not_set">Не задано</string>
@@ -1400,18 +1440,30 @@
     <string name="dictate__providers_region_eu">Европейский союз</string>
     <string name="dictate__providers_region_jp">Япония</string>
     <string name="dictate__providers_region_in">Индия</string>
+    <string name="dictate__providers_region_cn">Китай (материковый)</string>
     <string name="dictate__providers_region_global">Весь мир</string>
     <string name="dictate__providers_custom_title">Пользовательский сервер</string>
     <string name="dictate__providers_get_key">Получить API-ключ</string>
     <string name="dictate__providers_field_name">Имя</string>
     <string name="dictate__providers_field_transcription_model">Модель транскрибирования</string>
+    <string name="dictate__providers_field_transcription_reasoning">Усилие рассуждения при транскрибировании</string>
     <string name="dictate__providers_field_chat_model">Модель переформулирования</string>
     <string name="dictate__providers_test">Проверить подключение</string>
     <string name="dictate__providers_test_transcribe">Проверить транскрибирование</string>
     <string name="dictate__providers_check_no_key">Сначала введите свой API-ключ.</string>
-    <string name="dictate__providers_check_credentials_ok">Данные доступа подтверждены · моделей: {count}</string>
+    <plurals name="dictate__providers_check_credentials_ok">
+        <item quantity="one">Данные доступа подтверждены · {count} модель</item>
+        <item quantity="few">Данные доступа подтверждены · {count} модели</item>
+        <item quantity="many">Данные доступа подтверждены · {count} моделей</item>
+        <item quantity="other">Данные доступа подтверждены · {count} моделей</item>
+    </plurals>
     <string name="dictate__providers_check_credentials_ok_nocount">Данные доступа подтверждены</string>
-    <string name="dictate__providers_check_endpoint_ok">Сервер доступен · моделей: {count}</string>
+    <plurals name="dictate__providers_check_endpoint_ok">
+        <item quantity="one">Сервер доступен · {count} модель</item>
+        <item quantity="few">Сервер доступен · {count} модели</item>
+        <item quantity="many">Сервер доступен · {count} моделей</item>
+        <item quantity="other">Сервер доступен · {count} моделей</item>
+    </plurals>
     <string name="dictate__providers_check_credentials_untested">Транскрибирование не проверялось.</string>
     <string name="dictate__providers_check_transcription_ok">Транскрибирование подтверждено</string>
     <string name="dictate__providers_check_transcription_text">Вернулось так: «{text}»</string>
@@ -1419,6 +1471,14 @@
     <string name="dictate__providers_check_failed_connection">Проверка соединения не удалась</string>
     <string name="dictate__providers_check_failed_transcription">Проверка транскрибирования не удалась</string>
     <string name="dictate__providers_check_err_auth">Ключ отклонён. Проверьте его и то, относится ли адрес к той же учётной записи.</string>
+    <string name="dictate__providers_check_err_model">Ключ работает, но не может использовать эту модель. Выберите другую модель или разрешите эту в настройках проекта у провайдера.</string>
+    <string name="dictate__error_model_unavailable">Модель недоступна для этого ключа</string>
+    <string name="dictate__model_retiring_short">{provider} отключит {model} {date}</string>
+    <string name="dictate__model_retired_short">Поставщик {provider} отключил {model}</string>
+    <string name="dictate__model_retiring_action">Изменить</string>
+    <string name="dictate__model_retiring_field">{provider} отключит эту модель {date}.</string>
+    <string name="dictate__model_retired_field">Поставщик {provider} отключил эту модель {date}.</string>
+    <string name="dictate__model_replacement">Рекомендуемая замена: {model}</string>
     <string name="dictate__providers_check_err_quota">Ключ работает, но на счёте нет квоты или превышен лимит. Проверьте свой тариф у провайдера.</string>
     <string name="dictate__providers_check_err_network">Не удалось связаться с сервером. Проверьте адрес и подключение к интернету.</string>
     <string name="dictate__providers_check_err_timeout">Ответ не пришёл вовремя. Провайдер может быть загружен — попробуйте ещё раз.</string>
@@ -1449,7 +1509,12 @@
     <string name="dictate__model_picker_title">Выберите модель</string>
     <string name="dictate__model_picker_search">Найдите или введите id модели</string>
     <string name="dictate__model_picker_loading">Загрузка моделей…</string>
-    <string name="dictate__model_picker_count">{count} моделей</string>
+    <plurals name="dictate__model_picker_count">
+        <item quantity="one">{count} модель</item>
+        <item quantity="few">{count} модели</item>
+        <item quantity="many">{count} моделей</item>
+        <item quantity="other">{count} моделей</item>
+    </plurals>
     <string name="dictate__model_picker_refresh">Обновить</string>
     <string name="dictate__model_picker_use_custom">Использовать «{model}»</string>
     <string name="dictate__recording_group">Запись</string>
@@ -1485,6 +1550,10 @@
     <string name="dictate__paragraph_split_title">Разбивать на абзацы</string>
     <string name="dictate__paragraph_split_off">Выкл.</string>
     <string name="dictate__paragraph_split_value">После {n} слов</string>
+    <string name="dictate__drop_final_full_stop_title">Без точки в конце</string>
+    <string name="dictate__seam_case_title">Первая буква по смыслу предложения</string>
+    <string name="dictate__seam_case_summary">Строчная в середине предложения, заглавная после его конца</string>
+    <string name="dictate__drop_final_full_stop_summary">Только если диктовка — одно предложение; в нескольких предложениях остаются все знаки</string>
     <string name="dictate__realtime_title">Транскрипция в реальном времени</string>
     <string name="dictate__realtime_summary">Расшифровывает уже во время речи, а не после остановки, для поддерживающих это провайдеров</string>
     <string name="dictate__realtime_mode_off">Выключено</string>
@@ -1508,7 +1577,7 @@
     <string name="dictate__providers_field_realtime_model">Модель реального времени</string>
     <string name="dictate__providers_custom_realtime">Потоковая передача в реальном времени</string>
     <string name="dictate__providers_custom_realtime_summary">Этот сервер поддерживает протокол OpenAI realtime по адресу /v1/realtime</string>
-    <string name="dictate__providers_custom_warm_up">Будить перед переформулированием</string>
+    <string name="dictate__providers_custom_warm_up">Будить заранее</string>
     <string name="dictate__providers_custom_warm_up_summary">Заранее обращается к серверу, чтобы спящая машина успела запуститься</string>
     <string name="dictate__providers_realtime_model_default">По умолчанию</string>
     <string name="dictate__instant_recording_title">Мгновенная запись</string>
@@ -1618,7 +1687,9 @@
     <string name="dictate__prompt_auto_apply_title">Применять автоматически</string>
     <string name="dictate__prompt_auto_apply_summary">Запускать этот промпт автоматически при каждой транскрипции</string>
     <string name="dictate__prompt_reasoning_title">Рассуждение</string>
-    <string name="dictate__prompt_reasoning_default">По умолчанию</string>
+    <string name="dictate__prompt_reasoning_default">Настройка поставщика</string>
+    <string name="dictate__prompt_reasoning_little">Мало рассуждения</string>
+    <string name="dictate__prompt_reasoning_much">Много рассуждения</string>
     <string name="dictate__prompt_badge_selection">Требует выделения</string>
     <string name="dictate__prompt_badge_auto">Применяется автоматически</string>
     <string name="dictate__example_prompt_fix_grammar_name">Исправить грамматику</string>
@@ -1746,8 +1817,10 @@
         <item quantity="many">{count} языков</item>
         <item quantity="other">{count} языков</item>
     </plurals>
-    <string name="dictate__local_fallback_title">Офлайн-резерв</string>
-    <string name="dictate__local_fallback_summary">Без сети транскрибируйте на устройстве скачанной моделью после сбоя провайдера</string>
+    <string name="dictate__fallback_title">Резерв</string>
+    <string name="dictate__fallback_off">Выключено</string>
+    <string name="dictate__fallback_hint">Берёт диктовку на себя, когда поставщик транскрибирования недоступен.</string>
+    <string name="dictate__providers_transcription_with_fallback">{provider} · Резерв: {fallback}</string>
     <string name="backup_and_restore__back_up__files_dictate_prompts">Сохранённые промпты переформулирования</string>
     <string name="dictate__floating_button_undo_failed">Не удалось отменить — возможно, текст изменился.</string>
     <string name="dictate__floating_button_copy_to_clipboard_title">Копировать каждую диктовку в буфер обмена</string>
@@ -1755,9 +1828,7 @@
     <string name="dictate__floating_button_copy_to_clipboard_summary_off">Диктовки только вставляются, но не копируются в буфер обмена.</string>
     <string name="dictate__floating_button_menu_group">Меню при удержании</string>
     <string name="dictate__floating_button_menu_settings_title">Настройки Dictate</string>
-    <string name="dictate__floating_button_undo_summary_off">Кнопка отмены не показывается.</string>
-    <string name="dictate__floating_button_undo_summary_on">После диктовки рядом с кнопкой появляется кнопка отмены, позволяющая удалить вставленный текст одним нажатием.</string>
-    <string name="dictate__floating_button_undo_title">Кнопка отмены</string>
+    <string name="dictate__floating_button_side_buttons_title">Дополнительные кнопки</string>
     <string name="dictate__mappings_add">Добавить замену</string>
     <string name="dictate__mappings_editor_title">Замена</string>
     <string name="dictate__mappings_empty_summary">Добавьте правило для автозамены слов или фраз в каждой расшифровке — точно, без токенов ИИ.</string>
@@ -1788,6 +1859,8 @@
     <string name="dictate__mappings_wholeword_summary">Заменять только отдельные слова, а не совпадения внутри более длинных слов.</string>
     <string name="dictate__mappings_wholeword_title">Только слово целиком</string>
     <string name="dictate__wear_standalone_summary">Отправьте свой ключ API на часы, чтобы диктовать без телефона рядом.</string>
+    <string name="dictate__wear_tether_notif_channel_name">Диктовка с часов</string>
+    <string name="dictate__wear_tether_notif_title">Расшифровка для ваших часов…</string>
     <string name="dictate__wear_standalone_title">Синхронизировать ключ с часами</string>
     <string name="emoji__search__hint">Поиск эмодзи</string>
     <string name="emoji__row__open_panel">Открыть все эмодзи</string>
@@ -1819,9 +1892,9 @@
     <string name="dictate__audio_source_voice_recognition_summary">Настроен для речи с меньшей обработкой — попробуйте, если транскрипция неточная</string>
     <string name="dictate__audio_source_unprocessed">Без обработки (сырой)</string>
     <string name="dictate__audio_source_unprocessed_summary">Совсем без обработки; возвращается к Распознаванию речи, если телефон не поддерживает</string>
-    <string name="dictate__security_group">Безопасность</string>
     <string name="dictate__trust_user_certs_title">Доверять сертификатам пользователя</string>
     <string name="dictate__trust_user_certs_summary">Доверять установленным вами сертификатам ЦС для своих эндпоинтов за частным ЦС.</string>
+    <string name="dictate__client_cert_title">Сертификат клиента</string>
     <string name="dictate__stats_title">Статистика</string>
     <string name="dictate__stats_menu_summary">Слова, сэкономленное время, серия и другое</string>
     <string name="dictate__history_title">История</string>
@@ -1901,7 +1974,8 @@
     <string name="dictate__promo_milestone_count">%s диктовок с Dictate! 🎉</string>
     <string name="dictate__promo_milestone_action">Статистика</string>
     <string name="dictate__reasoning_effort_title">Усилие рассуждения</string>
-    <string name="dictate__reasoning_effort_off">Выкл.</string>
+    <string name="dictate__reasoning_effort_off">По умолчанию поставщика</string>
+    <string name="dictate__reasoning_effort_none">Без рассуждения</string>
     <string name="dictate__reasoning_effort_off_summary">По умолчанию у провайдера — для нерассуждающих моделей оставьте выкл.</string>
     <string name="dictate__reasoning_effort_minimal">Минимальное</string>
     <string name="dictate__reasoning_effort_minimal_summary">Самое быстрое, минимум размышлений</string>
@@ -1910,6 +1984,9 @@
     <string name="dictate__reasoning_effort_medium">Среднее</string>
     <string name="dictate__reasoning_effort_medium_summary">Баланс размышлений и скорости</string>
     <string name="dictate__reasoning_effort_high">Высокое</string>
+    <string name="dictate__reasoning_effort_xhigh">Очень высокое</string>
+    <string name="dictate__reasoning_effort_max">Максимальное</string>
+    <string name="dictate__reasoning_effort_app_default">{name} (по умолчанию)</string>
     <string name="dictate__reasoning_effort_high_summary">Больше всего размышлений, медленнее</string>
     <string name="dictate__reasoning_effort_custom">Пользовательский</string>
     <string name="dictate__action_save_audio">Сохранить аудио</string>
@@ -2217,6 +2294,103 @@
     <string name="apptour63__outro_eyebrow">Это 6.3</string>
     <string name="apptour63__outro_title">Меньше обходных путей, та же клавиатура</string>
     <string name="apptour63__outro_body">В том, как вы диктуете, ничего не меняется — свой ключ, свой сервер или модель на устройстве. Все обзоры снова доступны в Настройки › О приложении.</string>
+    <string name="apptour64__cta_languages">Выбрать языки</string>
+    <string name="apptour64__cta_providers">Показать провайдеров</string>
+    <string name="apptour64__intro_eyebrow">Dictate 6.4</string>
+    <string name="apptour64__intro_title">Перевод на телефоне и символы на свой вкус</string>
+    <string name="apptour64__intro_body">Вы печатаете на одном языке, а поле заполняется на другом — переводит само устройство. Обе страницы символов теперь вмещают те клавиши, которые выберете вы. А ещё новые провайдеры и гораздо более точная офлайн-модель, слово, превращающее диктовку в инструкцию, и проверка всего приложения на конфиденциальность и безопасность.</string>
+    <string name="apptour64__translate_eyebrow">Новое: перевод</string>
+    <string name="apptour64__translate_title">Перевод, который не покидает телефон</string>
+    <string name="apptour64__translate_body">Нажмите «Перевести» в Smartbar и печатайте в поле над ней — поле приложения по ходу заполняется переводом. Работу делают модели Mozilla прямо на этом устройстве, для 49 языков, и ничего из набранного никуда не отправляется. Enter сначала вставляет готовый перевод и лишь затем отправляет, так что сообщение никогда не уйдёт переведённым наполовину. Каждый язык скачивается один раз, и список заранее показывает его размер.</string>
+    <string name="apptour64__symbols_eyebrow">Новое: свои символы</string>
+    <string name="apptour64__symbols_title">Ваши символы — там, где они вам нужны</string>
+    <string name="apptour64__symbols_body">В разделе Клавиатура › Свои символы обе страницы символов становятся вашими, для каждого языка. Нажмите клавишу на изображении страницы, выберите, что она печатает и что предлагает при долгом нажатии, и расставьте всё перетаскиванием в нужном порядке. На палитре есть символы, которых на вашей клавиатуре ещё нет. Пока вы не измените ни одной клавиши, страницы выглядят точно как встроенные, а готовую раскладку можно экспортировать и поделиться ею.</string>
+    <string name="apptour64__providers_eyebrow">Провайдеры и офлайн-модели</string>
+    <string name="apptour64__providers_title">Новые провайдеры и улучшенная офлайн-модель</string>
+    <string name="apptour64__providers_body">Grok от xAI теперь ещё и расшифровывает речь — из файла и вживую, тем же ключом, которым переформулирует. Scaleway и OVHcloud держат аудио и текст в пределах ЕС. Среди офлайн-моделей Parakeet Ultra приходит на смену Parakeet TDT 0.6B v3: те же 670 МБ и те же 25 языков, но на 29 % меньше ошибок в немецком. Если вы пользуетесь v3, скачайте Ultra в списке моделей на устройстве и удалите старую — до тех пор v3 продолжит работать. А список провайдеров теперь показывает только те, которыми вы пользуетесь; все остальные собраны в разделе «Добавить поставщика», где есть поиск.</string>
+    <string name="apptour64__command_eyebrow">Новое: командное слово</string>
+    <string name="apptour64__command_title">Скажите слово — и диктовка станет инструкцией</string>
+    <string name="apptour64__command_body">Выберите слово в разделе «Переформулирование» — скажем, «Джарвис». Диктовка, которая с него начинается, выполняется как голосовая инструкция: над выделенным текстом или как вопрос, если ничего не выделено. Считается только первое слово, поэтому фраза, где оно просто упоминается, записывается как обычно. И автоматические промпты теперь работают как задумано: они всегда получают диктовку, к которой применяются, а промпт, в котором есть только [текст в квадратных скобках], добавляется в конец как есть, вместо того чтобы уходить модели.</string>
+    <string name="apptour64__privacy_eyebrow">Конфиденциальность и безопасность</string>
+    <string name="apptour64__privacy_title">Проверено всё приложение</string>
+    <string name="apptour64__privacy_body">Каждую часть Dictate проверили на конфиденциальность и безопасность, и всё найденное исправлено. Диктовка в поле пароля или PIN-кода не попадает в историю — теперь и через плавающую кнопку. Облачное резервное копирование Android сохраняет ваши API-ключи только со сквозным шифрованием. А «Доверять сертификатам пользователя» теперь задаётся для каждой учётной записи провайдера отдельно, а не для всех сразу.</string>
+    <string name="apptour64__more_eyebrow">А ещё</string>
+    <string name="apptour64__more_title">Всё остальное в 6.4</string>
+    <string name="apptour64__more_body">Мелкие изменения — для тех, кому интересны подробности. Если нет, просто листайте дальше.</string>
+    <string name="apptour64__more_typing">Набор текста</string>
+    <string name="apptour64__more_typing_slips">Подсказки понимают опечатки: букву не на той клавише, две переставленные буквы, ошибку в недописанном слове. Нужное слово появляется гораздо чаще, а каждое нажатие обрабатывается быстрее.</string>
+    <string name="apptour64__more_typing_autocorrect">При выключенном автоисправлении варианты исправления всё равно появляются в строке подсказок. Переключатель решает только одно: заменяет ли пробел слово.</string>
+    <string name="apptour64__more_typing_glide">Непрерывный ввод находит слова, которые начинаются или заканчиваются буквой с диакритикой, — в венгерском, русском, финском, польском, турецком и других языках.</string>
+    <string name="apptour64__more_typing_swipe">Свайп вбок по буквам больше не переключает язык — чаще всего это случалось нечаянно. Клавиша с глобусом по-прежнему переключает, а в разделе «Жесты и непрерывный ввод» свайп можно вернуть.</string>
+    <string name="apptour64__more_typing_punctuation">Знак препинания сразу после автоисправления встаёт на место его пробела, а скольжение по пробелу больше не уводит курсор на другую строку.</string>
+    <string name="apptour64__more_typing_calculator">Калькулятор отвечает ещё до «=», а нажатие на ответ дописывает строку.</string>
+    <string name="apptour64__more_typing_size">Клавиатура запоминает свой размер для каждого языка.</string>
+    <string name="apptour64__more_typing_languages">Африкаанс стал полноценным языком клавиатуры. Для новой раскладки достаточно выбрать язык — остальные поля заполнятся сами.</string>
+    <string name="apptour64__more_dictation">Диктовка</string>
+    <string name="apptour64__more_dictation_stop">Если остановить диктовку, которая ещё ждёт ответа сервера, запись сохранится и её можно будет отправить снова.</string>
+    <string name="apptour64__more_dictation_timeout">Зависшее соединение прерывается после одного тайм-аута вместо четырёх, а запрос, который провайдер отклонил, больше не отправляется повторно.</string>
+    <string name="apptour64__more_dictation_live">Слово, удалённое во время диктовки в реальном времени, остаётся удалённым, а между двумя диктовками подряд ставится пробел.</string>
+    <string name="apptour64__more_dictation_hold">Запись удержанием микрофона: медленное нажатие остаётся нажатием, а удержание короче секунды отбрасывается.</string>
+    <string name="apptour64__more_dictation_talkback">TalkBack находит кнопку микрофона, может её нажать и сообщает, что сейчас делает диктовка.</string>
+    <string name="apptour64__more_clipboard">Буфер обмена и эмодзи</string>
+    <string name="apptour64__more_clipboard_pins">Закреплённые записи теперь внизу, а вкладки позволяют переходить между группами. «Закреплённые сверху» возвращает прежний порядок.</string>
+    <string name="apptour64__more_clipboard_chips">Кнопки со ссылками, адресами почты и номерами рядом со скопированным текстом можно отключить.</string>
+    <string name="apptour64__more_clipboard_emoji">Строка эмодзи прокручивается и реагирует на долгое нажатие, а поиск эмодзи показывает два ряда.</string>
+    <string name="apptour64__more_elsewhere">Плавающая кнопка и часы</string>
+    <string name="apptour64__more_elsewhere_bubble">Плавающая кнопка может дождаться клавиатуры, прежде чем появиться, и пишет в то веб-поле, которого вы коснулись.</string>
+    <string name="apptour64__more_elsewhere_watch">На часах диктовка завершается так, как того требует её поле, — отправкой, поиском или галочкой, при желании с автоматической отправкой, а во время ожидания видны секунды.</string>
+    <string name="apptour64__outro_eyebrow">Это 6.4</string>
+    <string name="apptour64__outro_title">Больше на телефоне, больше под себя</string>
+    <string name="apptour64__outro_body">Перевод и новая офлайн-модель обходятся без подключения, а всё остальное по-прежнему работает так, как вы настроили, — свой ключ, свой сервер или модель на устройстве. Все обзоры снова доступны в Настройки › О приложении.</string>
+    <string name="apptour65__intro_eyebrow">Dictate 6.5</string>
+    <string name="apptour65__intro_title">Меньше ошибок офлайн и план Б для провайдера</string>
+    <string name="apptour65__intro_body">Fluid Speech Pro ошибается реже — прямо на телефоне. Если ваш провайдер недоступен, его подменяет другой. Плавающая кнопка справляется с длинными диктовками, провайдеры получили более новые модели, а ваши пользовательские слова теперь доходят до каждого из них.</string>
+    <string name="apptour65__pro_eyebrow">Новая офлайн-модель</string>
+    <string name="apptour65__pro_title">Fluid Speech Pro: меньше ошибок прямо на телефоне</string>
+    <string name="apptour65__pro_body">Fluid Speech Pro — новая модель на устройстве для 25 европейских языков. Она ошибается примерно на пятую часть реже, чем Parakeet Ultra, — в немецком 4,7 слова из ста вместо 5,7 — и почти не уступает ей в скорости. Скачайте её в списке моделей на устройстве (729 МБ). Ultra остаётся и продолжает работать; когда перейдёте, можете удалить её, чтобы освободить место.</string>
+    <string name="apptour65__fallback_eyebrow">Новое: резерв</string>
+    <string name="apptour65__fallback_title">Если провайдер недоступен, его подменяет другой</string>
+    <string name="apptour65__fallback_body">В разделе Поставщики ИИ › Транскрибирование выберите второго провайдера в пункте Резерв. Если основной недоступен — вы без сети или домашний сервер не работает, — резерв за считаные секунды берёт диктовку на себя, а значок объезда в Smartbar показывает это. Если провайдер отвечает медленно или с ошибкой, диктовка остаётся за ним, так что ничего не оплачивается дважды. А если резервом выбрана модель на устройстве, диктовать можно даже там, где связи нет совсем.</string>
+    <string name="apptour65__floating_eyebrow">Плавающая кнопка</string>
+    <string name="apptour65__floating_title">Длинные диктовки с плавающей кнопки</string>
+    <string name="apptour65__floating_body">Если включена длинная диктовка, рядом с плавающей кнопкой появляется «Далее»: каждая часть расшифровывается, пока вы продолжаете говорить, подпись рядом с кнопкой показывает её, а когда вы остановитесь, весь текст попадёт в поле. С кнопки теперь можно и поставить запись на паузу, а её дополнительные кнопки выбираются в одном списке. Удержание открывает меню, в котором можно ещё и сменить язык транскрибирования.</string>
+    <string name="apptour65__providers_eyebrow">Провайдеры</string>
+    <string name="apptour65__providers_title">Новые модели и пользовательские слова везде</string>
+    <string name="apptour65__providers_body">ElevenLabs теперь расшифровывает моделью Scribe v3 — по словам ElevenLabs, она ошибается на 27 % реже при той же цене; учётные записи, где выбрана v2, остаются на ней. AssemblyAI предлагает модель «dictation»: вычищенный текст меньше чем за секунду, без слов-паразитов и оборванных начал фраз, примерно втрое дороже. А ваши пользовательские слова доходят до каждого провайдера — в том поле, которое у него для них предусмотрено, включая транскрипцию в реальном времени. Deepgram, AssemblyAI и ElevenLabs берут за них небольшую доплату.</string>
+    <string name="apptour65__more_title">Всё остальное в 6.5</string>
+    <string name="apptour65__more_dictation_midsentence">Диктовка в середину предложения начинается со строчной буквы и обходится без точки в конце, а имена сохраняют заглавную.</string>
+    <string name="apptour65__more_dictation_fullstop">Новый переключатель в разделе «Вывод»: «Без точки в конце» — когда диктовка состоит из одного предложения.</string>
+    <string name="apptour65__more_dictation_ondevice">Расшифровка на устройстве загружает модель, пока вы ещё говорите, поэтому после остановки текст появляется быстрее.</string>
+    <string name="apptour65__more_dictation_share">Для записи, отправленной в Dictate через «Поделиться», теперь есть свой выбор языка, и он запоминается на следующий раз.</string>
+    <string name="apptour65__more_dictation_voiceinput">В роли голосового ввода Android Dictate находится на телефонах с любым языком, отвечает каждому приложению, которое к нему обращается, и не заходит под панель навигации с кнопками.</string>
+    <string name="apptour65__more_providers">Провайдеры</string>
+    <string name="apptour65__more_providers_reasoning">«Усилие рассуждения» теперь задаётся в каждом провайдере и предлагает только те значения, которые принимает его модель. Сделанный ранее выбор переходит к ближайшему значению.</string>
+    <string name="apptour65__more_providers_luna">OpenAI по умолчанию переформулирует с GPT-6 Luna, поскольку в январе OpenAI отключает модели GPT-4.</string>
+    <string name="apptour65__more_providers_gemini">Транскрипция Gemini в реальном времени больше не повторяет прежний текст после паузы и выполняет произнесённые инструкции — например, «сделай официальнее».</string>
+    <string name="apptour65__more_providers_thinking">Чат-модели Gemini могут расшифровывать с выбранным вами уровнем размышлений.</string>
+    <string name="apptour65__more_providers_models">AssemblyAI теперь по умолчанию использует Universal-3.5 Pro, а Soniox — stt-async-v6.</string>
+    <string name="apptour65__more_providers_azure">Azure пишет бранные слова так, как они сказаны, а не звёздочками.</string>
+    <string name="apptour65__more_providers_network">Прокси теперь передаёт и транскрипцию в реальном времени, и списки моделей, а учётная запись провайдера может предъявлять сертификат клиента — для серверов за Cloudflare Access.</string>
+    <string name="apptour65__more_providers_ownserver">Промпты и записи, которыми вы поделились, работают с собственным сервером, которому не нужен ключ.</string>
+    <string name="apptour65__more_prompts">Промпты</string>
+    <string name="apptour65__more_prompts_instruction">Автоформатирование следует инструкции переформулирования, которую вы написали.</string>
+    <string name="apptour65__more_prompts_question">Промпт обрабатывает продиктованный вопрос, а не отвечает на него.</string>
+    <string name="apptour65__more_prompts_field">Промпт без выделения работает со всем полем и предупреждает, если приложение не отдаёт его содержимое.</string>
+    <string name="apptour65__more_typing_polish">Подсказки для польского возвращают буквы, которые обычно не набирают: ą, ć, ę, ł, ń, ó, ś, ź, ż.</string>
+    <string name="apptour65__more_typing_addresses">Адреса почты и имена с точками появляются в строке подсказок ровно так, как вы их набираете.</string>
+    <string name="apptour65__more_typing_inside">Подсказка, выбранная, когда курсор стоит внутри слова, заменяет всё слово.</string>
+    <string name="apptour65__more_typing_enter">Долгое нажатие на Enter отправляет настоящую клавишу Enter — для терминалов.</string>
+    <string name="apptour65__more_settings">Резервные копии и настройки</string>
+    <string name="apptour65__more_settings_backup">Резервная копия может включать ваши API-ключи под защитой пароля. Восстановление объединяет данные без дубликатов и стирает только то, что вы отметили.</string>
+    <string name="apptour65__more_settings_prompts">Сохранённые промпты переносятся резервным копированием Android и при переносе данных с телефона на телефон.</string>
+    <string name="apptour65__more_settings_help">Строка «Справка» на главном экране настроек открывает новое руководство пользователя.</string>
+    <string name="apptour65__more_settings_chinese">Dictate теперь доступен на традиционном китайском (Тайвань) — благодаря одному из участников.</string>
+    <string name="apptour65__sayova_eyebrow">От разработчика Dictate</string>
+    <string name="apptour65__sayova_title">SayOVA: ИИ-ассистент на ваших часах</string>
+    <string name="apptour65__sayova_body">Общайтесь с Google Gemini или OpenAI прямо с часов на Wear OS: говорите естественно, перебивайте когда захотите и читайте ответ по ходу. SayOVA переводит между 21 языком, ставит таймеры, сохраняет заметки и готовит сообщения на вашем телефоне. Как и Dictate, приложение работает на вашем собственном ключе API, без учётной записи.</string>
+    <string name="apptour65__outro_eyebrow">Это 6.5</string>
+    <string name="apptour65__outro_title">Надёжнее, где бы вы ни диктовали</string>
+    <string name="apptour65__outro_body">Fluid Speech Pro работает без подключения, резерв вступает в дело, когда ваш сервер недоступен, а всё остальное по-прежнему работает так, как вы настроили, — свой ключ, свой сервер или модель на устройстве. Все обзоры снова доступны в Настройки › О приложении.</string>
     <string name="changelog__v5_0_0">• НОВОЕ: Печать свайпом — проводите по клавишам, чтобы писать слова целиком, со словарями по языкам, загружаемыми по запросу. 👆\n• НОВОЕ: Подсказки слов и автокоррекция — опечатки исправляются автоматически, а набранное слово остаётся в одном касании. ✨\n• НОВОЕ: Транскрипция в реальном времени — смотрите, как слова появляются, пока вы говорите, с OpenAI, Deepgram, Soniox, AssemblyAI и ElevenLabs. ⚡\n• НОВОЕ: Ещё три провайдера транскрипции — ElevenLabs Scribe, Deepgram и AssemblyAI. ☁️\n• НОВОЕ: Классический макет диктовки — голосовой экран без клавиатуры из Dictate 3 вернулся, зафиксированный или в одном свайпе. 🎙️\n• НОВОЕ: Библиотека промптов сообщества — просматривайте и делитесь промптами для переформулировки. 📚\n• НОВОЕ: Статистика диктовки с этапами. 📊\n• НОВОЕ: Офлайн-модель NVIDIA Parakeet, а также фильтр тишины, пропускающий пустые записи. 📴\n• Ещё: более стабильная плавающая кнопка, управление усилием рассуждения, тактильная отдача, новая тема E-Reader и десятки исправлений. 🛠️</string>
     <string name="media__tab__gifs">GIFs</string>
     <string name="prefs__media__gif__title">GIFs</string>
@@ -2231,6 +2405,11 @@
     <string name="prefs__media__gif_setup__step3">Скопируйте ключ и вставьте его в поле ниже.</string>
     <string name="prefs__media__gif_setup__open_klipy">Открыть Партнёрскую панель KLIPY</string>
     <string name="prefs__media__gif_setup__key_label">Ключ API KLIPY</string>
+    <string name="prefs__media__gif_content_filter">Безопасный поиск</string>
+    <string name="prefs__media__gif_content_filter__high">Строгий</string>
+    <string name="prefs__media__gif_content_filter__medium">Умеренный</string>
+    <string name="prefs__media__gif_content_filter__low">Мягкий</string>
+    <string name="prefs__media__gif_content_filter__off">Выкл.</string>
     <string name="prefs__media__gif_setup__privacy_note">Ваши поисковые запросы отправляются в KLIPY только когда открыта панель GIF — никогда во время диктовки.</string>
     <string name="gif__search_placeholder">Поиск в KLIPY</string>
     <string name="gif__powered_by">На базе KLIPY</string>
@@ -2238,6 +2417,10 @@
     <string name="gif__error">Не удалось загрузить GIF. Проверьте подключение и ключ API.</string>
     <string name="gif__setup_needed">Добавьте бесплатный ключ API KLIPY в Настройках, чтобы искать GIF</string>
     <string name="gif__setup_needed_action">Настроить поиск GIF</string>
+    <string name="gif__search_off">Поиск GIF выключен</string>
+    <string name="quick_action__forward_delete__tooltip">Удалить символ после курсора</string>
+    <string name="dictate__error_no_rewording_model">Выберите модель переформулирования для %1$s</string>
+    <string name="dictate__model_placeholder_required">обязательно: выберите или введите модель</string>
     <string name="gif__copied_to_clipboard">GIF скопирован в буфер обмена — нажмите и удерживайте, чтобы вставить</string>
     <string name="gif__insert_failed">Не удалось вставить GIF</string>
     <string name="quick_action__ime_ui_mode_gif">GIF</string>
@@ -2334,6 +2517,25 @@
     <string name="dictate__action_top_up">Пополнить баланс</string>
     <string name="dictate__promo_low_credit_message">Баланс на исходе.</string>
     <string name="dictate__promo_low_credit_action">Пополнить</string>
+    <string name="dictate__promo_sayova_message">Новое приложение: ИИ на часах</string>
+    <string name="dictate__promo_sayova_action">Посмотреть</string>
+    <string name="about__more_apps__title">Другие приложения</string>
+    <string name="about__more_apps__summary">SayOVA и TunerToGo для ваших часов</string>
+    <string name="about__more_apps__tunertogo_tagline">Тюнер для инструментов на Wear OS</string>
+    <string name="about__more_apps__tunertogo_description">Точный тюнер всегда на запястье, готов, как только вы возьмёте инструмент.</string>
+    <string name="about__more_apps__tunertogo_feature_instruments">Гитара, бас, укулеле, скрипка и другие, с автоматическим определением струны</string>
+    <string name="about__more_apps__tunertogo_feature_chromatic">Хроматический режим для любых других инструментов и для голоса</string>
+    <string name="about__more_apps__tunertogo_feature_vibration">Короткая вибрация, когда струна настроена, — взгляд остаётся на колках</string>
+    <string name="about__more_apps__tunertogo_feature_privacy">Без доступа к интернету и без рекламы: звук анализируется на часах и никогда не сохраняется</string>
+    <string name="about__more_apps__tunertogo_requirements">Нужны часы с Wear OS 3 или новее и микрофоном. Работает без приложения на телефоне.</string>
+    <string name="about__more_apps__intro">Также от DevEmperor, разработчика Dictate:</string>
+    <string name="about__more_apps__sayova_tagline">Голосовой ИИ-ассистент для Wear OS</string>
+    <string name="about__more_apps__sayova_description">Говорите с Google Gemini или OpenAI прямо с часов: естественно, перебивайте когда угодно и читайте ответ, пока его слушаете.</string>
+    <string name="about__more_apps__sayova_feature_interpreter">Переводчик между 21 языком, обе стороны в виде текста</string>
+    <string name="about__more_apps__sayova_feature_tasks">Ставит таймеры и будильники, сохраняет заметки и ищет в интернете</string>
+    <string name="about__more_apps__sayova_feature_phone">Готовит сообщения, встречи и маршруты на телефоне, а отправляете вы сами</string>
+    <string name="about__more_apps__sayova_feature_privacy">Ваш собственный ключ API: без аккаунта, без отслеживания, открытый код</string>
+    <string name="about__more_apps__sayova_requirements">Нужны часы с Wear OS 3 или новее и микрофоном, а также ключ API от Google Gemini или OpenAI. Оплату за использование списывает ваш провайдер.</string>
     <string name="prefs__media__sticker__title">Стикеры</string>
     <string name="prefs__media__sticker_folder__title">Папка со стикерами</string>
     <string name="prefs__media__sticker_folder__summary_unset">Выберите папку со своими изображениями</string>
@@ -2401,8 +2603,8 @@
     <string name="sticker__source_hint">Это отправные точки, а не гарантии: если папки нет, выбор откроется как обычно. Приложения, которые держат стикеры при себе — например, клавиатура Samsung, — могут только отправить их в Dictate через «Поделиться».</string>
     <string name="sticker__import_progress">Копирование {done} из {total}</string>
     <string name="sticker__import_cancel">Нажмите, чтобы остановить. Скопированное останется.</string>
-    <string name="sticker__refused_declares_nothing">Это приложение не принимает изображения с клавиатуры — скопировано в буфер обмена, удерживайте для вставки</string>
-    <string name="sticker__refused_accepts_only">Это приложение принимает только {accepted}, а этот стикер — {own}. Скопировано в буфер обмена, удерживайте для вставки</string>
+    <string name="sticker__refused_declares_nothing">Скопировано — удерживайте для вставки. Это приложение не принимает изображения с клавиатуры.</string>
+    <string name="sticker__refused_accepts_only">Скопировано — удерживайте для вставки. Это приложение принимает только {accepted}, а этот стикер — {own}.</string>
     <string name="sticker__move_to_pack">Переместить в набор</string>
     <string name="sticker__pack_none">Без набора</string>
     <string name="sticker__move_failed">Не удалось переместить стикер</string>

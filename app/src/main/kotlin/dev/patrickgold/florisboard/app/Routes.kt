@@ -41,7 +41,6 @@ import dev.patrickgold.florisboard.app.devtools.AndroidSettingsScreen
 import dev.patrickgold.florisboard.app.devtools.DevtoolsScreen
 import dev.patrickgold.florisboard.app.devtools.ExportDebugLogScreen
 import dev.patrickgold.florisboard.app.settings.translation.TranslationScreen
-import dev.patrickgold.florisboard.app.ext.CheckUpdatesScreen
 import dev.patrickgold.florisboard.app.ext.ExtensionEditScreen
 import dev.patrickgold.florisboard.app.ext.ExtensionExportScreen
 import dev.patrickgold.florisboard.app.ext.ExtensionHomeScreen
@@ -54,6 +53,7 @@ import dev.patrickgold.florisboard.app.settings.HomeScreen
 import dev.patrickgold.florisboard.app.settings.search.SettingsSearchScreen
 import dev.patrickgold.florisboard.app.settings.about.AboutScreen
 import dev.patrickgold.florisboard.app.settings.about.DataAttributionsScreen
+import dev.patrickgold.florisboard.app.settings.about.MoreAppsScreen
 import dev.patrickgold.florisboard.app.settings.about.ProjectLicenseScreen
 import dev.patrickgold.florisboard.app.settings.about.ThirdPartyLicensesScreen
 import dev.patrickgold.florisboard.app.settings.advanced.BackupScreen
@@ -85,6 +85,7 @@ import dev.patrickgold.florisboard.app.settings.dictionary.LearnedWordsScreen
 import dev.patrickgold.florisboard.app.settings.dictionary.UserDictionaryScreen
 import dev.patrickgold.florisboard.app.settings.dictionary.UserDictionaryType
 import dev.patrickgold.florisboard.app.settings.gestures.GesturesScreen
+import dev.patrickgold.florisboard.app.settings.keyboard.CustomSymbolsScreen
 import dev.patrickgold.florisboard.app.settings.keyboard.InputFeedbackScreen
 import dev.patrickgold.florisboard.app.settings.keyboard.KeyboardScreen
 import dev.patrickgold.florisboard.app.settings.localization.LanguagePackManagerScreen
@@ -249,6 +250,10 @@ object Routes {
         object InputFeedback
 
         @Serializable
+        @Deeplink("settings/keyboard/custom-symbols")
+        object CustomSymbols
+
+        @Serializable
         @Deeplink("settings/smartbar")
         object Smartbar
 
@@ -316,6 +321,11 @@ object Routes {
         @Deeplink("settings/about/data-attributions")
         object DataAttributions
 
+        // The developer's other apps; the SayOVA Smartbar nudge deep-links here.
+        @Serializable
+        @Deeplink("settings/about/more-apps")
+        object MoreApps
+
         // On-device translation (issue #424); the translate bar deep-links here for its languages.
         @Serializable
         @Deeplink("settings/translation")
@@ -364,10 +374,6 @@ object Routes {
         @Serializable
         @Deeplink("ext/view")
         data class View(val id: String)
-
-        @Serializable
-        @Deeplink("ext/check-updates")
-        object CheckUpdates
     }
 
     @Composable
@@ -442,6 +448,7 @@ object Routes {
 
             composableWithDeepLink(Settings.Keyboard::class) { KeyboardScreen() }
             composableWithDeepLink(Settings.InputFeedback::class) { InputFeedbackScreen() }
+            composableWithDeepLink(Settings.CustomSymbols::class) { CustomSymbolsScreen() }
 
             composableWithDeepLink(Settings.Smartbar::class) { SmartbarScreen() }
             composableWithDeepLink(Settings.SmartbarSecondActions::class) { SmartbarSecondActionsScreen() }
@@ -470,6 +477,7 @@ object Routes {
             composableWithDeepLink(Settings.ProjectLicense::class) { ProjectLicenseScreen() }
             composableWithDeepLink(Settings.ThirdPartyLicenses::class) { ThirdPartyLicensesScreen() }
             composableWithDeepLink(Settings.DataAttributions::class) { DataAttributionsScreen() }
+            composableWithDeepLink(Settings.MoreApps::class) { MoreAppsScreen() }
             composableWithDeepLink(Settings.Translation::class) { TranslationScreen() }
 
             composableWithDeepLink(Devtools.Home::class) { DevtoolsScreen() }
@@ -509,9 +517,6 @@ object Routes {
                 val payload = navBackStack.toRoute<Ext.View>()
                 val extensionId = payload.id
                 ExtensionViewScreen(id = extensionId)
-            }
-            composableWithDeepLink(Ext.CheckUpdates::class) {
-                CheckUpdatesScreen()
             }
         }
     }

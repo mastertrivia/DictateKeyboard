@@ -43,11 +43,44 @@ interface DictationSink {
     /** The currently selected text, or empty when nothing is selected. */
     fun selectedText(): String
 
-    /** The full text of the focused field (used by the "rework the whole field" path). */
+    /**
+     * The full text of the focused field. For the keyboard in an app's field this is only the window
+     * around the cursor that the editor keeps, so it says whether there is text, never what all of it is
+     * (issue #473) — that is [selectWholeField].
+     */
     fun fullText(): String
 
     /** Selects the whole field so a subsequent [commitText] replaces its content. */
     fun selectAll()
+
+    /**
+     * Selects the whole field and returns all of its text: what a prompt with nothing selected rewords,
+     * and what the result then replaces. Null when the field is empty or cannot be read in full — a part
+     * of the field taken for the whole of it would have the rest deleted by the commit (issue #473).
+     *
+     * The default suits sinks whose [fullText] is the whole field: the overlay, which refuses a field it
+     * cannot prove (issue #314), and the keyboard's own fields, held whole in memory.
+     */
+    suspend fun selectWholeField(): String? {
+        val whole = fullText().takeIf { it.isNotBlank() } ?: return null
+        selectAll()
+        return whole
+    }
+
+    /**
+     * Up to [length] characters in front of the cursor (in front of the selection, when there is one),
+     * or null when the field cannot be read. Empty means the cursor sits at the start of the field —
+     * the two are kept apart because only the second is a fact. Used to space a dictation against the
+     * text it lands next to ([TranscriptJoin.separatorBefore]).
+     */
+    fun textBeforeCursor(length: Int): String?
+
+    /**
+     * Up to [length] characters behind the cursor (behind the selection, when there is one), or null when
+     * the field cannot be read; empty at the end of the field. What a dictation into the middle of a
+     * sentence ends against: whether its full stop goes, and whether a space must follow it (#476).
+     */
+    fun textAfterCursor(length: Int): String?
 
     /**
      * Presses Enter / triggers the editor action (auto-enter, roadmap 10.1). Returns whether the field
@@ -100,8 +133,22 @@ interface DictationSink {
      */
     fun commitDictationFinal(finalText: String, prevText: String): Boolean
 
-    /** Remove the [prevText] preview entirely (a realtime recording was cancelled / fell back to batch). */
+    /**
+     * Remove the [prevText] preview entirely (a realtime recording was cancelled / fell back to batch) —
+     * unless the field no longer [holds][holdsPreview] it: text the user has edited is theirs (issue #421).
+     */
     fun clearDictationPreview(prevText: String)
+
+    /**
+     * Whether the field still ends, at the cursor, with [prevText] — the live preview as it was last
+     * written. False once the user has edited it, moved the cursor away or cleared the field (issue #421):
+     * every preview write is a diff against [prevText], and against a field that no longer holds it the
+     * diff deletes the user's own words and types back the ones they removed.
+     *
+     * True when the field cannot be read, which is what every write assumed before. Paths that keep no
+     * preview text of their own in a field answer true.
+     */
+    fun holdsPreview(prevText: String): Boolean = true
 }
 
 /**
@@ -202,6 +249,30 @@ class ImeDictationSink(context: Context) : DictationSink {
             return
         }
         editorInstance.performClipboardSelectAll()
+    }
+
+    /**
+     * An app's field is read back from the app once it has selected everything; see
+     * [dev.patrickgold.florisboard.ime.editor.EditorInstance.selectAllAndRead].
+     */
+    override suspend fun selectWholeField(): String? =
+        if (field() != null) super.selectWholeField() else editorInstance.selectAllAndRead()
+
+    override fun textBeforeCursor(length: Int): String? {
+        field()?.let { field ->
+            val current = keyboardManager.fieldText(field) ?: return null
+            return current.text.substring(0, current.cursor.coerceIn(0, current.text.length)).takeLast(length)
+        }
+        return editorInstance.activeContent.textBeforeSelection.takeLast(length)
+    }
+
+    override fun textAfterCursor(length: Int): String? {
+        field()?.let { field ->
+            val current = keyboardManager.fieldText(field) ?: return null
+            val end = current.selection?.last ?: current.cursor
+            return current.text.substring(end.coerceIn(0, current.text.length)).take(length)
+        }
+        return editorInstance.activeContent.textAfterSelection.take(length)
     }
 
     override fun performEnter(): Boolean {
@@ -326,6 +397,25 @@ class ImeDictationSink(context: Context) : DictationSink {
             editorInstance.replaceTextBeforeCursor(prevText.length, "")
         }
     }
+
+    override fun holdsPreview(prevText: String): Boolean {
+        if (prevText.isEmpty()) return true
+        return when (val surface = activePreview ?: field()?.let { PreviewSurface.Field(it) } ?: PreviewSurface.App) {
+            // A field that has closed under its preview is not an edit: the preview carries on in the app
+            // as if it had just started there (see [previewSurface]).
+            is PreviewSurface.Field -> keyboardManager.fieldText(surface.field)
+                ?.let { it.text.substring(0, it.cursor).endsWith(prevText) } ?: true
+            PreviewSurface.App -> appHolds(prevText)
+            PreviewSurface.AppFresh -> true
+        }
+    }
+
+    /**
+     * The app's field read back from the editor: the whole preview has to be there, character for
+     * character. A field that cannot be read is taken to hold it, as before.
+     */
+    private fun appHolds(prevText: String): Boolean =
+        editorInstance.textBeforeCursorFromEditor(prevText.length)?.endsWith(prevText) ?: true
 
     /**
      * Where the running live preview is being shown. Decided when it starts and kept until it ends, so a

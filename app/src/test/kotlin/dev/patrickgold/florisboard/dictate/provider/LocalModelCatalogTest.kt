@@ -63,7 +63,7 @@ class LocalModelCatalogTest {
         for (spec in LocalModelCatalog.all) {
             val files = names(spec)
             when (spec.kind) {
-                LocalModelKind.WHISPER, LocalModelKind.CANARY -> {
+                LocalModelKind.WHISPER, LocalModelKind.CANARY, LocalModelKind.COHERE_TRANSCRIBE -> {
                     assertTrue(encoder in files && decoder in files, "${spec.id} needs an encoder and a decoder")
                     assertTrue(model !in files, "${spec.id} is not a single-file model")
                 }
@@ -129,9 +129,10 @@ class LocalModelCatalogTest {
                     !spec.isStreaming,
                     "${spec.id} is a live model and only works with real-time transcription switched on",
                 )
-                // Canary is told its language and would default to English (LocalTranscriptionProvider).
+                // Canary and Cohere Transcribe are told their language and would default to English
+                // (LocalTranscriptionProvider).
                 assertTrue(
-                    spec.kind != LocalModelKind.CANARY,
+                    spec.detectsLanguage,
                     "${spec.id} must be told its language, which setup has not asked for yet",
                 )
                 // The shortlist is the one place a retired model could still reach somebody brand new:
@@ -148,13 +149,14 @@ class LocalModelCatalogTest {
     fun `the onboarding shortlist prefers the specialized model where one exists`() {
         assertEquals("sense-voice-small", LocalModelCatalog.onboardingPicks("zh").first().id)
         assertEquals("sense-voice-small", LocalModelCatalog.onboardingPicks("ja").first().id)
-        // v3, not the v2 that is still in the catalog for the people who already installed it (#406).
-        assertEquals("gigaam-v3-ru", LocalModelCatalog.onboardingPicks("ru").first().id)
+        // v4, not the v3 and v2 that are still in the catalog for the people who already installed them
+        // (#406, #503).
+        assertEquals("gigaam-v4-ru-en", LocalModelCatalog.onboardingPicks("ru").first().id)
         // German is offered its own specialized model first and the 670 MB one as the bigger alternative.
         assertEquals("fastconformer-de", LocalModelCatalog.onboardingPicks("de").first().id)
-        // The bigger German offer is the multilingual Parakeet, not the German-only primeline, because
-        // it reads German better at the same size and speaks 24 more languages (#414).
-        assertEquals("parakeet-ultra", LocalModelCatalog.onboardingPicks("de")[1].id)
+        // The bigger German offer is multilingual, not the German-only primeline, because it reads German
+        // better and speaks 24 more languages (#414) — since #481 Fluid Speech Pro, which beats Ultra.
+        assertEquals("fluid-speech-pro", LocalModelCatalog.onboardingPicks("de")[1].id)
         assertEquals("parakeet-tdt-110m-en", LocalModelCatalog.onboardingPicks("en").first().id)
         assertEquals("whisper-base", LocalModelCatalog.onboardingPicks("fr").first().id)
         // A region or script suffix must not fall through to the default.
@@ -301,8 +303,10 @@ class LocalModelCatalogTest {
         assertTrue(LocalModelCatalog.PARAKEET_TDT_110M_EN.punctuates)
         assertTrue(LocalModelCatalog.FASTCONFORMER_DE.punctuates)
         assertTrue(LocalModelCatalog.GIGAAM_V3_RU.punctuates)
+        assertTrue(LocalModelCatalog.GIGAAM_V4_RU_EN.punctuates)
         assertTrue(LocalModelCatalog.KROKO_EN.punctuates)
         assertTrue(LocalModelCatalog.DOLPHIN_BASE.punctuates)
+        assertTrue(LocalModelCatalog.FLUID_SPEECH_PRO.punctuates)
         // Dolphin's export carries an <en> token but Dolphin does not claim English, and on real English
         // speech it answers in Urdu script. Naming it here would send people to a model that cannot.
         assertTrue(
@@ -328,6 +332,7 @@ class LocalModelCatalogTest {
             assertTrue(spec.maxSegmentSeconds <= 28, "${spec.id} would run into Whisper's 30 s window")
         }
         // GigaAM: "applicable for audio only up to 25 seconds". The app used to feed it 29.
+        assertTrue(LocalModelCatalog.GIGAAM_V4_RU_EN.maxSegmentSeconds <= 23)
         assertTrue(LocalModelCatalog.GIGAAM_V3_RU.maxSegmentSeconds <= 23)
         assertTrue(LocalModelCatalog.GIGAAM_V2_RU.maxSegmentSeconds <= 23)
         // Canary: "designed to handle input audio smaller than 40 seconds".
@@ -338,6 +343,8 @@ class LocalModelCatalogTest {
             LocalModelCatalog.PARAKEET_TDT_V3,
             LocalModelCatalog.PARAKEET_TDT_110M_EN,
             LocalModelCatalog.FASTCONFORMER_DE,
+            // FluidVoice documents only 30 s, but it was decoded here at up to 131 s in one pass.
+            LocalModelCatalog.FLUID_SPEECH_PRO,
         )) {
             assertTrue(
                 spec.maxSegmentSeconds >= 60,
@@ -357,9 +364,52 @@ class LocalModelCatalogTest {
     }
 
     @Test
-    fun `only Canary has to be told its language`() {
+    fun `only Canary and Cohere Transcribe have to be told their language`() {
         val told = LocalModelCatalog.all.filter { !it.detectsLanguage }
-        assertEquals(listOf(LocalModelCatalog.CANARY_180M_FLASH.id), told.map { it.id })
+        assertEquals(
+            listOf(LocalModelCatalog.CANARY_180M_FLASH.id, LocalModelCatalog.COHERE_TRANSCRIBE_2_NANO.id),
+            told.map { it.id },
+        )
+    }
+
+    /**
+     * #511: the model speaks fourteen languages, but the vendored sherpa-onnx cuts Greek, Arabic and Polish
+     * off mid-sentence and drops Chinese characters. Listing them would let someone pick it for exactly the
+     * languages it fails, and LocalTranscriptionProvider would then also hand them to it instead of English.
+     */
+    @Test
+    fun `Cohere Transcribe is not offered for the languages this runtime garbles`() {
+        val langs = LocalModelCatalog.COHERE_TRANSCRIBE_2_NANO.languages
+        for (garbled in listOf("zh", "ar", "el", "pl")) {
+            assertTrue(garbled !in langs, "'$garbled' is decoded badly by sherpa-onnx 1.13.3, see the entry")
+        }
+        assertEquals(10, langs.size)
+    }
+
+    /** Only where measured: Cohere invents text on whisper-quiet input, the transducers fall silent on it. */
+    @Test
+    fun `quiet audio is raised for Cohere Transcribe alone`() {
+        assertEquals(
+            listOf(LocalModelCatalog.COHERE_TRANSCRIBE_2_NANO.id),
+            LocalModelCatalog.all.filter { it.raisesQuietAudio }.map { it.id },
+        )
+    }
+
+    /**
+     * Only for the decoder sherpa budgets by input length. A transducer handed a tail of silence would only
+     * spend time on it, and one that lost speech to a missing tail would show it in the provider check.
+     */
+    @Test
+    fun `trailing silence is appended for Cohere Transcribe alone`() {
+        val padded = LocalModelCatalog.all.filter { it.trailingSilence > 0f }
+        assertEquals(listOf(LocalModelCatalog.COHERE_TRANSCRIBE_2_NANO.id), padded.map { it.id })
+        // Enough to lift six tokens per second to nine, not so much that a full piece outgrows the decoder's
+        // 384-position cache: 31 s of speech plus half again is 46,5 s, or 279 tokens.
+        for (spec in padded) {
+            assertTrue(spec.trailingSilence in 0.25f..1f, "${spec.id} pads by ${spec.trailingSilence}")
+            val budget = ((spec.maxSegmentSeconds + 1) * (1 + spec.trailingSilence) * 6).toInt()
+            assertTrue(budget < 384, "${spec.id}: a full piece would ask for $budget tokens")
+        }
     }
 
     /**

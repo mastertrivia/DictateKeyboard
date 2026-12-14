@@ -132,6 +132,10 @@
     <string name="settings__home__title" comment="Title of the Home screen">Üdvözli a {app_name}</string>
     <string name="settings__home__ime_not_enabled" comment="Error message shown in Home fragment when Dictate Keyboard is not enabled in the system">A {app_name} nincs engedélyezve a rendszerben, így nem lesz elérhető beviteli módként a bevitelválasztóban. A probléma megoldásához kattintson ide.</string>
     <string name="settings__home__ime_not_selected" comment="Warning message shown in Home fragment when Dictate Keyboard is not selected as the default keyboard">Nem a {app_name} az alapértelmezett beviteli mód. A probléma megoldásához kattintson ide.</string>
+    <string name="dictate__settings_unreadable_card">A beállításaidat nem sikerült beolvasni, ezért a Dictate az alapértékekkel indult. Koppints ide a visszaállításukhoz.</string>
+    <string name="dictate__settings_unreadable_title">Visszaállítás?</string>
+    <string name="dictate__settings_unreadable_message">Induláskor a Dictate nem tudta beolvasni a beállításfájlját. Érintetlenül megőrizte, és az alapértékekkel indult. A „Helyreállítás” visszahozza a szolgáltatóidat, kulcsaidat, utasításaidat és beállításaidat úgy, ahogy voltak. A „Törlés” eltávolítja a régi fájlt.</string>
+    <string name="dictate__settings_restore_failed">A régi beállításokat továbbra sem lehet beolvasni.</string>
     <string name="settings__search__title" comment="Title of the settings search screen">Keresés a beállításokban</string>
     <string name="settings__search__placeholder" comment="Placeholder in the settings search field">Keresés a beállításokban…</string>
     <string name="settings__search__recent" comment="Header above recently used search terms">Legutóbbi keresések</string>
@@ -141,10 +145,14 @@
     <string name="settings__search__keywords__text_expansion" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the typing-shortcut setting, which lets a short trigger expand into a saved block of text. Translate as the words people in your language would actually type when looking for that feature, separated by spaces. Do not translate word for word; add or drop terms as makes sense.">szövegkiegészítés rövidítés szövegrészlet makró automatikus szöveg sablon snippet text expansion</string>
     <string name="settings__search__keywords__selection_metrics" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting which shows how many words and characters are selected. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">szavak száma karakterszám hossz statisztika</string>
     <string name="settings__search__keywords__trim_on_copy" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting which removes spaces and line breaks at the ends of copied text. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">vágás szóköz eltávolítás tisztítás másolás kivágás</string>
+    <string name="settings__search__keywords__seam_case" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting which writes a dictation's first letter small inside a sentence and as a capital after its end. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">nagybetű kisbetű nagybetűk kisbetűk első betű</string>
+    <string name="settings__search__keywords__final_full_stop" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting which leaves the full stop off a dictation of one sentence. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">pont írásjel központozás mondat vége pont nélkül</string>
     <string name="settings__search__keywords__clear_cache">gyorsítótár tárhely hely ideiglenes fájlok felszabadítás törlés takarítás</string>
+    <string name="settings__search__keywords__keyboard_size">magasság magas alacsony nagyobb kisebb átméretezés méret</string>
     <string name="settings__search__keywords__momentary_layer">nyomva tartás húzás szimbólum réteg írásjel ideiglenes 123 iphone</string>
     <string name="settings__search__keywords__emoji_row">emodzsi emoji sor sáv nemrég használt billentyűzet felett gyors</string>
     <string name="settings__search__keywords__request_timeout">időkorlát időtúllépés lassú várakozás kapcsolat másodperc</string>
+    <string name="settings__search__keywords__floating_side_buttons">visszavonás mégse szünet szüneteltetés folytatás elvetés</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Nyelvek és elrendezések</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Nyelvek neveinek megjelenítése ebben</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Billentyűzetcímkék megjelenítése altípusok nyelvén</string>
@@ -448,6 +456,28 @@
     <string name="pref__keyboard__number_row__summary" comment="Preference summary">Számsor megjelenítése a karakterelrendezés felett</string>
     <string name="pref__keyboard__hinted_number_row_mode__label" comment="Preference title">Tipp számsor</string>
     <string name="pref__keyboard__hinted_symbols_mode__label" comment="Preference title">Javasolt szimbólumok</string>
+    <string name="settings__custom_symbols__title">Saját szimbólumok</string>
+    <string name="pref__keyboard__custom_symbols__label">Saját szimbólumok használata</string>
+    <string name="custom_symbols__edit_key">Billentyű szerkesztése</string>
+    <string name="custom_symbols__key">Szimbólum</string>
+    <string name="custom_symbols__currency">A nyelv pénzneme</string>
+    <string name="custom_symbols__long_press">Hosszú nyomásra</string>
+    <string name="custom_symbols__add_placeholder">Hozzáadás, pl. ✔ ☑ ✅</string>
+    <string name="custom_symbols__insert_as">Beszúrás mint</string>
+    <string name="custom_symbols__target_key">Billentyű</string>
+    <string name="custom_symbols__target_long_press">Hosszú nyomás</string>
+    <string name="custom_symbols__palette_math">Matematika</string>
+    <string name="custom_symbols__palette_arrows">Nyilak</string>
+    <string name="custom_symbols__palette_currencies">Pénznemek</string>
+    <string name="custom_symbols__palette_punctuation">Írásjelek</string>
+    <string name="custom_symbols__palette_shapes">Alakzatok</string>
+    <string name="custom_symbols__palette_greek">Görög</string>
+    <string name="custom_symbols__palette_scripts">Felső és alsó index</string>
+    <string name="custom_symbols__reset_all">Minden billentyű visszaállítása</string>
+    <string name="custom_symbols__reset_all_confirm">Visszaállítod az összes billentyűt alapértelmezettre?</string>
+    <string name="custom_symbols__import_confirm">Lecseréled a szimbólumaidat a fájlban lévőkre?</string>
+    <string name="custom_symbols__import_done">Szimbólumok importálva</string>
+    <string name="custom_symbols__import_invalid">Ez nem szimbólumfájl</string>
     <string name="pref__keyboard__utility_key_enabled__label" comment="Preference title">Kellékgomb megjelenítése</string>
     <string name="pref__keyboard__utility_key_enabled__summary" comment="Preference summary">Egy beállítható kellékgomb megjelenítése a szóköz mellett</string>
     <string name="pref__keyboard__utility_key_action__label" comment="Preference title">Kellékgomb művelet</string>
@@ -456,6 +486,7 @@
     <string name="pref__keyboard__font_size_multiplier__label" comment="Preference title">Betűméret szorzó</string>
     <string name="pref__keyboard__group_layout__label" comment="Preference group title">Elrendezés</string>
     <string name="pref__keyboard__landscape_input_ui_mode__label" comment="Preference value">Teljes képernyős fekvő elrendezés bemenet</string>
+    <string name="pref__keyboard__keyboard_size__label">Billentyűzet mérete</string>
     <string name="pref__keyboard__key_spacing__label" comment="Preference title">Billentyűk közötti térköz</string>
     <string name="pref__keyboard__key_spacing__summary" comment="Preference summary">{v}% függőlegesen, {h}% vízszintesen — a nagyobb térköz a billentyűket teszi kisebbé, nem a billentyűzetet.</string>
     <string name="pref__keyboard__group_keypress__label" comment="Preference group title">Gombnyomás</string>
@@ -588,6 +619,7 @@
     <string name="pref__gestures__delete_key_long_press__label" comment="Preference title">Törlés gomb hosszan nyomása</string>
     <string name="pref__gestures__swipe_velocity_threshold__label" comment="Preference title">Húzási sebesség küszöbe</string>
     <string name="pref__gestures__swipe_distance_threshold__label" comment="Preference title">Húzási távolság küszöbe</string>
+    <string name="settings__help__title">Súgó</string>
     <string name="settings__other__title" comment="Title of Other settings">Egyéb</string>
     <string name="pref__other__settings_theme__label" comment="Label of Settings theme preference in Other">Beállítások témája</string>
     <string name="pref__other__settings_theme__auto_amoled" comment="Possible value of Settings theme preference in Other">Rendszer alapértelmezett (AMOLED)</string>
@@ -638,12 +670,8 @@
     <string name="setup__select_ime__title">{app_name} kiválasztása</string>
     <string name="setup__select_ime__description">A {app_name} most már engedélyezve van a rendszerben. Hogy aktívan használja, váltson erre a bevitelválasztó párbeszédablakban: {app_name}.</string>
     <string name="setup__select_ime__switch_keyboard_btn">Billentyűzet váltása</string>
-    <string name="setup__grant_notification_permission__title">Összeomlási jelentések értesítéseinek engedélyezése</string>
-    <string name="setup__grant_notification_permission__description">Az Android 13+ rendszertől kezdve az alkalmazásoknak engedélyt kell kérniük az
-        értesítések küldéséhez. A Dictateban ez csak arra szolgál, hogy
-        összeomlás esetén megnyíjon az összeomlási jelentés képernyője. Ez az
-        engedély bármikor megváltoztatható a rendszerbeállításokban.
-    </string>
+    <string name="setup__grant_notification_permission__title">Értesítések engedélyezése</string>
+    <string name="setup__grant_notification_permission__description">Az Android 13-tól az alkalmazásoknak engedélyt kell kérniük, mielőtt értesítést jelenítenek meg. A Dictate Keyboard akkor jelenít meg egyet, amikor a lebegő gomb rögzít, amikor egy beszédmodell letöltődik, és amikor az órája a telefonon keresztül diktál, összeomláskor pedig hibajelentést nyit meg. Ezt bármikor módosíthatja a rendszerbeállításokban.</string>
     <string name="setup__grant_notification_permission__btn">Engedély megadása</string>
     <string name="setup__finish_up__title">Befejezés</string>
     <string name="setup__finish_up__description_p1">A {app_name} most már engedélyezve van a rendszerben, és csak arra vár, hogy személyre szabja.</string>
@@ -669,6 +697,17 @@
     <string name="backup_and_restore__back_up__credentials_warning">Ez az archívum tisztán olvasható formában tartalmazza az API-kulcsaidat és jelszavaidat, valamint a Dictate Cloud egyenlegedet — aki megkapja, a te költségedre diktálhat. Ne add tovább, és ha már megtetted, változtasd meg a kulcsot a szolgáltatónál. Minden más, ami alább be van jelölve, vele együtt utazik, beleértve az átírási előzményeket és a vágólapot.</string>
     <string name="backup_and_restore__back_up__credentials_excluded_note">Ez az archívum nem tartalmaz API-kulcsot, jelszót és Dictate Cloud egyenleget, így továbbadható, de a tiédet sem állítja vissza. Minden más, ami alább be van jelölve, továbbra is benne van, az átírási előzmények és a vágólap is.</string>
     <string name="backup_and_restore__back_up__personal_content_note">Ez az archívum nem tartalmaz API-kulcsot és jelszót, de tartalmaz mindent, ami alább be van jelölve: az átírási előzményeket a megtartott felvételekkel, a vágólapot, a promptjaidat és azokat a szavakat, amelyeket a billentyűzet tőled tanult.</string>
+    <string name="backup_and_restore__back_up__encrypted_note">Ez az archívum a jelszavaddal van titkosítva, és mindent, ami alább be van jelölve, csak vele lehet visszaállítani. Ha elfelejted a jelszót, senki sem tudja visszaállítani ezt a biztonsági mentést – még te sem.</string>
+    <string name="backup_and_restore__back_up__password">Jelszavas védelem</string>
+    <string name="backup_and_restore__back_up__password_enabled">Titkosítás jelszóval</string>
+    <string name="backup_and_restore__back_up__password_too_short">Legalább {count} karakter</string>
+    <string name="backup_and_restore__back_up__password_mismatch">A jelszavak nem egyeznek</string>
+    <string name="backup_and_restore__password">Jelszó</string>
+    <string name="backup_and_restore__password_repeat">Jelszó megismétlése</string>
+    <string name="backup_and_restore__restore__encrypted">Ez a biztonsági mentés jelszóval védett. Add meg a jelszót, hogy lásd, mit tartalmaz.</string>
+    <string name="backup_and_restore__restore__unlock">Feloldás</string>
+    <string name="backup_and_restore__restore__wrong_password">Hibás jelszó</string>
+    <string name="backup_and_restore__restore__encrypted_unreadable">Ez az archívum nem nyitható meg. Sérült, vagy a Dictate egy újabb verziójával készült.</string>
     <string name="backup_and_restore__back_up__files_ime_keyboard">Billentyűzetkiterjesztések</string>
     <string name="backup_and_restore__back_up__files_ime_spelling">Helyesírási kiterjesztések / szótárak</string>
     <string name="backup_and_restore__back_up__files_ime_theme">Témakiterjesztések</string>
@@ -732,6 +771,7 @@
     <string name="clip__paste_item">Beillesztés</string>
     <string name="clip__back_to_text_input">Vissza a szöveges bevitelre</string>
     <string name="clip__cant_paste">Ez az alkalmazás nem engedélyezi beilleszteni ezt a tartalmat.</string>
+    <string name="clip__media_copied_to_clipboard">Vágólapra másolva — hosszan nyomd meg a beillesztéshez. Ez az alkalmazás nem fogad képet a billentyűzetről.</string>
     <string name="clipboard__cleared_primary_clip">Elsődleges vágólap törölve</string>
     <string name="clipboard__cleared_history">Előzmények törölve</string>
     <string name="clipboard__cleared_full_history">Az összes előzmény törölve</string>
@@ -892,7 +932,7 @@
     <string name="ext__addon_management_box__managing_placeholder">{extensions} kezelése</string>
     <string name="ext__addon_management_box__addon_manager_info">A kiterjesztések importálásával, exportálásával, létrehozásával, testreszabásával és eltávolításával kapcsolatos összes feladat a központi kiterjesztéskezelőn keresztül kezelhető.</string>
     <string name="ext__addon_management_box__go_to_page">Ugrás erre: {ext_home_title}</string>
-    <string name="ext__home__info">Letöltheti és telepítheti a kiterjesztéseket a Dictate kiegészítőboltból, vagy importálhat bármely, az internetről letöltött kiterjesztés fájlt.</string>
+    <string name="ext__home__info">A kiterjesztések témákat, billentyűzetkiosztásokat és nyelvi csomagokat adnak hozzá. Egy kiterjesztésfájl importálásával vehet fel újat; a meglévők alább láthatók.</string>
     <string name="ext__home__visit_store">Kiegészítőbolt meglátogatása</string>
     <string name="ext__home__manage_extensions">Telepített kiterjesztések kezelése</string>
     <string name="ext__list__view_details">Részletek megtekintése</string>
@@ -1265,9 +1305,6 @@
     <string name="dictate__floating_button_apps_search">Alkalmazások keresése</string>
     <string name="dictate__floating_button_apps_none">Nincs találat erre: „{search_term}”</string>
     <string name="dictate__floating_button_design_title">Gomb stílusa</string>
-    <string name="dictate__floating_button_haptic_summary_off">Nincs rezgés koppintáskor.</string>
-    <string name="dictate__floating_button_haptic_summary_on">Rövid rezgés, amikor megérinti a gombot.</string>
-    <string name="dictate__floating_button_haptic_title">Rezgés koppintáskor</string>
     <string name="dictate__floating_button_no_prompts">Még nincsenek átfogalmazási utasítások — adjon hozzá a Dictate beállításaiban.</string>
     <string name="dictate__floating_button_remember_position_summary_off">Egy közös pozíció minden alkalmazáshoz.</string>
     <string name="dictate__floating_button_remember_position_summary_on">Minden alkalmazás megőrzi a saját gombpozícióját.</string>
@@ -1280,12 +1317,12 @@
     <string name="dictate__floating_button_snap_summary_on">Húzás után a gomb a legközelebbi oldalhoz illeszkedik.</string>
     <string name="dictate__floating_button_snap_title">Illesztés a szélhez</string>
     <string name="dictate__interrupted_recording">Megszakítva ({time})</string>
+    <string name="dictate__transcription_stopped">Leállítva, felvétel megőrizve</string>
+    <string name="dictate__transcription_stopped_in_history">Leállítva, felvétel az Előzményekben</string>
     <string name="dictate__providers_summary_both">Átírás: {transcription} · Átfogalmazás: {rewording}</string>
     <string name="dictate__remember_last_dictation_summary">Megőrzi az utolsó diktálást, hogy a lebegő gomb visszavonhassa, a klasszikus elrendezés pedig újra beszúrhassa.</string>
     <string name="dictate__remember_last_dictation_title">Utolsó diktálás megjegyzése</string>
     <string name="changelog__v4_2_0">• ÚJ: lebegő diktálógomb — diktáljon közvetlenül bármelyik appba, akkor is, ha másik billentyűzet aktív. Válasszon a három stílus közül (Pirula, Gyűrű, Gömb), nézze az élő hullámformát beszéd közben, húzza bárhová a szélhez illesztéssel, állítsa be a színét és méretét, és tartsa lenyomva az átfogalmazáshoz. Kapcsolja be a Beállítások ▸ Dictate ▸ Lebegő gomb alatt.\n• ÚJ: Google Gemini — használd saját AI Studio API-kulcsodat átíráshoz és újrafogalmazáshoz.\n• A parancsok mostantól alapértelmezetten egy állandó sorban jelennek meg a billentyűk fölött.\n• Megbízhatóbb szövegbeszúrás az appokban, beleértve a böngészőket és más billentyűzeteket.</string>
-    <string name="dictate__promo_floating_button_message">Új: diktálj bárhol</string>
-    <string name="dictate__promo_floating_button_action">Kipróbálom</string>
     <string name="setup__floating_button__btn">Lebegő gomb beállítása</string>
     <string name="setup__nav_back">Vissza</string>
     <string name="setup__nav_next">Tovább</string>
@@ -1319,6 +1356,7 @@
     <string name="dictate__error_transcription_failed">Az átírás sikertelen.</string>
     <string name="dictate__error_unknown">Ismeretlen hiba az átírás során.</string>
     <string name="dictate__error_rewording_failed">Az átfogalmazás sikertelen.</string>
+    <string name="dictate__error_prompt_field_unreadable">A teljes szöveg nem olvasható – előbb jelölje ki</string>
     <string name="dictate__error_rewording_default_model">A(z) %1$s a(z) %2$s beépített alapértelmezett modellje, nem az, amit kiválasztottál. Válassz átfogalmazó modellt az MI-szolgáltatóknál.</string>
     <string name="dictate__notice_rewording_failed">Az átfogalmazás sikertelen – nyers szöveg beszúrva</string>
     <string name="dictate__error_overlay_insert_clipboard">Ez az alkalmazás nem fogadta el a szöveget. A vágólapon van — tartsa nyomva a mezőt és illessze be.</string>
@@ -1332,7 +1370,7 @@
     <string name="dictate__error_network">Nincs internetkapcsolat</string>
     <string name="dictate__error_server">A szolgáltató nem érhető el – próbálja újra</string>
     <string name="dictate__error_try_on_device">Nincs kapcsolat – próbálja eszközön</string>
-    <string name="dictate__error_try_on_device_detail">Az eszközön futó átíráshoz egyáltalán nem kell kapcsolat — akkor is segít, ha a szolgáltató blokkolva van, és akkor is, ha nincs térerő. Állítsa be az MI-szolgáltatók alatt, majd kapcsolja be az Offline tartalék funkciót, hogy magától átvegye a munkát.</string>
+    <string name="dictate__error_try_on_device_detail">Az eszközön futó átíráshoz egyáltalán nem kell kapcsolat — akkor is segít, ha a szolgáltató blokkolva van, és akkor is, ha nincs térerő. Állítsa be az MI-szolgáltatók alatt, majd válassza ki a Tartalék beállításnál, hogy magától átvegye a munkát.</string>
     <string name="dictate__action_settings">Beállítások megnyitása</string>
     <string name="dictate__action_error_details">Hiba részleteinek megjelenítése</string>
     <string name="dictate__error_details_title">Hiba részletei</string>
@@ -1366,6 +1404,7 @@
     <string name="dictate__model_default_summary">Szolgáltató alapértelmezett</string>
     <string name="dictate__custom_server_title">Egyéni szerver</string>
     <string name="dictate__base_url_title">Alap-URL</string>
+    <string name="dictate__base_url_cleartext_warning">Titkosítatlan: az API-kulcs és a felvételeid egyszerű szövegként utaznak. A saját hálózatodon ez rendben van, de bármely más Wi-Fi-n valaki más is elolvashatja őket.</string>
     <string name="dictate__base_url_placeholder">https://your-server/v1/</string>
     <string name="dictate__base_url_required">Az egyéni szolgáltatóhoz szükséges</string>
     <string name="dictate__value_not_set">Nincs beállítva</string>
@@ -1393,18 +1432,26 @@
     <string name="dictate__providers_region_eu">Európai Unió</string>
     <string name="dictate__providers_region_jp">Japán</string>
     <string name="dictate__providers_region_in">India</string>
+    <string name="dictate__providers_region_cn">Kína (szárazföldi)</string>
     <string name="dictate__providers_region_global">Világszerte</string>
     <string name="dictate__providers_custom_title">Egyéni szerver</string>
     <string name="dictate__providers_get_key">API-kulcs beszerzése</string>
     <string name="dictate__providers_field_name">Név</string>
     <string name="dictate__providers_field_transcription_model">Átírási modell</string>
+    <string name="dictate__providers_field_transcription_reasoning">Átírási gondolkodási ráfordítás</string>
     <string name="dictate__providers_field_chat_model">Átfogalmazási modell</string>
     <string name="dictate__providers_test">Kapcsolat tesztelése</string>
     <string name="dictate__providers_test_transcribe">Átírás tesztelése</string>
     <string name="dictate__providers_check_no_key">Először add meg az API-kulcsodat.</string>
-    <string name="dictate__providers_check_credentials_ok">Hitelesítő adatok ellenőrizve · {count} modell</string>
+    <plurals name="dictate__providers_check_credentials_ok">
+        <item quantity="one">Hitelesítő adatok ellenőrizve · {count} modell</item>
+        <item quantity="other">Hitelesítő adatok ellenőrizve · {count} modell</item>
+    </plurals>
     <string name="dictate__providers_check_credentials_ok_nocount">Hitelesítő adatok ellenőrizve</string>
-    <string name="dictate__providers_check_endpoint_ok">Kiszolgáló elérve · {count} modell</string>
+    <plurals name="dictate__providers_check_endpoint_ok">
+        <item quantity="one">Kiszolgáló elérve · {count} modell</item>
+        <item quantity="other">Kiszolgáló elérve · {count} modell</item>
+    </plurals>
     <string name="dictate__providers_check_credentials_untested">Az átírás nincs tesztelve.</string>
     <string name="dictate__providers_check_transcription_ok">Átírás ellenőrizve</string>
     <string name="dictate__providers_check_transcription_text">Ez jött vissza: „{text}”</string>
@@ -1412,6 +1459,14 @@
     <string name="dictate__providers_check_failed_connection">A kapcsolat tesztje sikertelen</string>
     <string name="dictate__providers_check_failed_transcription">Az átírás tesztje sikertelen</string>
     <string name="dictate__providers_check_err_auth">A kulcsot elutasították. Ellenőrizd a kulcsot, és hogy a cím ugyanahhoz a fiókhoz tartozik-e.</string>
+    <string name="dictate__providers_check_err_model">A kulcs működik, de ezt a modellt nem használhatja. Válasszon másik modellt, vagy engedélyezze ezt a szolgáltató projektbeállításaiban.</string>
+    <string name="dictate__error_model_unavailable">A modell nem érhető el ehhez a kulcshoz</string>
+    <string name="dictate__model_retiring_short">A(z) {provider} {date} napján leállítja a(z) {model} modellt</string>
+    <string name="dictate__model_retired_short">A(z) {provider} leállította a(z) {model} modellt</string>
+    <string name="dictate__model_retiring_action">Módosítás</string>
+    <string name="dictate__model_retiring_field">A(z) {provider} {date} napján leállítja ezt a modellt.</string>
+    <string name="dictate__model_retired_field">A(z) {provider} {date} napján leállította ezt a modellt.</string>
+    <string name="dictate__model_replacement">Javasolt helyette: {model}</string>
     <string name="dictate__providers_check_err_quota">A kulcs működik, de a fiók kerete elfogyott, vagy túllépted a korlátot. Nézd meg a csomagodat a szolgáltatónál.</string>
     <string name="dictate__providers_check_err_network">A kiszolgáló nem érhető el. Ellenőrizd a címet és az internetkapcsolatot.</string>
     <string name="dictate__providers_check_err_timeout">Nem érkezett válasz időben. A szolgáltató lehet, hogy leterhelt – próbáld újra.</string>
@@ -1442,7 +1497,10 @@
     <string name="dictate__model_picker_title">Válasszon modellt</string>
     <string name="dictate__model_picker_search">Keressen vagy írjon be egy modellazonosítót</string>
     <string name="dictate__model_picker_loading">Modellek betöltése…</string>
-    <string name="dictate__model_picker_count">{count} modell</string>
+    <plurals name="dictate__model_picker_count">
+        <item quantity="one">{count} modell</item>
+        <item quantity="other">{count} modell</item>
+    </plurals>
     <string name="dictate__model_picker_refresh">Frissítés</string>
     <string name="dictate__model_picker_use_custom">„{model}” használata</string>
     <string name="dictate__recording_group">Felvétel</string>
@@ -1478,6 +1536,10 @@
     <string name="dictate__paragraph_split_title">Bekezdésekre bontás</string>
     <string name="dictate__paragraph_split_off">Ki</string>
     <string name="dictate__paragraph_split_value">{n} szó után</string>
+    <string name="dictate__drop_final_full_stop_title">Záró pont elhagyása</string>
+    <string name="dictate__seam_case_title">Az első betű igazítása a mondathoz</string>
+    <string name="dictate__seam_case_summary">Kisbetű a mondat közepén, nagybetű a mondat vége után</string>
+    <string name="dictate__drop_final_full_stop_summary">Csak ha a diktálás egyetlen mondat; több mondat minden írásjelét megtartja</string>
     <string name="dictate__realtime_title">Valós idejű átírás</string>
     <string name="dictate__realtime_summary">Már beszéd közben átírja a szöveget, nem csak a leállítás után, az ezt támogató szolgáltatóknál</string>
     <string name="dictate__realtime_mode_off">Ki</string>
@@ -1501,7 +1563,7 @@
     <string name="dictate__providers_field_realtime_model">Valós idejű modell</string>
     <string name="dictate__providers_custom_realtime">Valós idejű streamelés</string>
     <string name="dictate__providers_custom_realtime_summary">Ez a kiszolgáló az OpenAI realtime protokollt használja a /v1/realtime végponton</string>
-    <string name="dictate__providers_custom_warm_up">Ébresztés újrafogalmazás előtt</string>
+    <string name="dictate__providers_custom_warm_up">Korai ébresztés</string>
     <string name="dictate__providers_custom_warm_up_summary">Korán megszólítja a kiszolgálót, hogy az alvó gépnek legyen ideje elindulni</string>
     <string name="dictate__providers_realtime_model_default">Alapértelmezett</string>
     <string name="dictate__instant_recording_title">Azonnali felvétel</string>
@@ -1611,7 +1673,9 @@
     <string name="dictate__prompt_auto_apply_title">Automatikus alkalmazás</string>
     <string name="dictate__prompt_auto_apply_summary">Az utasítás automatikus futtatása minden átíráson</string>
     <string name="dictate__prompt_reasoning_title">Gondolkodás</string>
-    <string name="dictate__prompt_reasoning_default">Alapértelmezett</string>
+    <string name="dictate__prompt_reasoning_default">Szolgáltatói beállítás</string>
+    <string name="dictate__prompt_reasoning_little">Kevés gondolkodás</string>
+    <string name="dictate__prompt_reasoning_much">Sok gondolkodás</string>
     <string name="dictate__prompt_badge_selection">Kijelölést igényel</string>
     <string name="dictate__prompt_badge_auto">Automatikusan alkalmazódik</string>
     <string name="dictate__example_prompt_fix_grammar_name">Nyelvtan javítása</string>
@@ -1737,8 +1801,10 @@
         <item quantity="one">{count} nyelv</item>
         <item quantity="other">{count} nyelv</item>
     </plurals>
-    <string name="dictate__local_fallback_title">Offline tartalék</string>
-    <string name="dictate__local_fallback_summary">Offline állapotban a letöltött modellel írd át helyben, miután a szolgáltató hibázott</string>
+    <string name="dictate__fallback_title">Tartalék</string>
+    <string name="dictate__fallback_off">Ki</string>
+    <string name="dictate__fallback_hint">Átveszi a diktálást, ha az átírási szolgáltató nem érhető el.</string>
+    <string name="dictate__providers_transcription_with_fallback">{provider} · Tartalék: {fallback}</string>
     <string name="backup_and_restore__back_up__files_dictate_prompts">Mentett átfogalmazási utasítások</string>
     <string name="dictate__floating_button_undo_failed">A visszavonás nem sikerült — a szöveg időközben megváltozhatott.</string>
     <string name="dictate__floating_button_copy_to_clipboard_title">Minden diktálás másolása a vágólapra</string>
@@ -1746,9 +1812,7 @@
     <string name="dictate__floating_button_copy_to_clipboard_summary_off">A diktálások csak beszúrásra kerülnek, a vágólapra nem másolódnak.</string>
     <string name="dictate__floating_button_menu_group">Nyomva tartás menü</string>
     <string name="dictate__floating_button_menu_settings_title">Dictate beállításai</string>
-    <string name="dictate__floating_button_undo_summary_off">Nem jelenik meg visszavonás gomb.</string>
-    <string name="dictate__floating_button_undo_summary_on">Diktálás után a gomb mellett megjelenik egy visszavonás gomb, amellyel egyetlen koppintással eltávolítható a beillesztett szöveg.</string>
-    <string name="dictate__floating_button_undo_title">Visszavonás gomb</string>
+    <string name="dictate__floating_button_side_buttons_title">További gombok</string>
     <string name="dictate__mappings_add">Hozzárendelés hozzáadása</string>
     <string name="dictate__mappings_editor_title">Hozzárendelés</string>
     <string name="dictate__mappings_empty_summary">Adj hozzá szabályt, amely minden átiratban automatikusan lecseréli a szavakat vagy kifejezéseket — pontosan, MI-tokenek nélkül.</string>
@@ -1779,6 +1843,8 @@
     <string name="dictate__mappings_wholeword_summary">Csak önálló szavakat cserél, a hosszabb szavakon belüli egyezéseket nem.</string>
     <string name="dictate__mappings_wholeword_title">Csak egész szó</string>
     <string name="dictate__wear_standalone_summary">Küldd el az API-kulcsod az órának, hogy telefon nélkül is diktálhasson.</string>
+    <string name="dictate__wear_tether_notif_channel_name">Diktálás az óráról</string>
+    <string name="dictate__wear_tether_notif_title">Átírás az órádnak…</string>
     <string name="dictate__wear_standalone_title">Kulcs szinkronizálása az órára</string>
     <string name="emoji__search__hint">Emoji keresése</string>
     <string name="emoji__row__open_panel">Összes emodzsi megnyitása</string>
@@ -1810,9 +1876,9 @@
     <string name="dictate__audio_source_voice_recognition_summary">Beszédre hangolva, kevesebb feldolgozással — próbáld ki, ha az átírás pontatlan</string>
     <string name="dictate__audio_source_unprocessed">Feldolgozatlan (nyers)</string>
     <string name="dictate__audio_source_unprocessed_summary">Egyáltalán nincs feldolgozás; ha a telefonod nem támogatja, visszavált Beszédfelismerésre</string>
-    <string name="dictate__security_group">Biztonság</string>
     <string name="dictate__trust_user_certs_title">Felhasználói tanúsítványok megbízása</string>
     <string name="dictate__trust_user_certs_summary">Megbízik a telepített CA-tanúsítványokban, saját üzemeltetésű végpontokhoz privát CA mögött.</string>
+    <string name="dictate__client_cert_title">Ügyféltanúsítvány</string>
     <string name="dictate__stats_title">Statisztika</string>
     <string name="dictate__stats_menu_summary">Szavak, megspórolt idő, sorozat és több</string>
     <string name="dictate__history_title">Előzmények</string>
@@ -1892,7 +1958,8 @@
     <string name="dictate__promo_milestone_count">%s diktálás a Dictate-tel! 🎉</string>
     <string name="dictate__promo_milestone_action">Statisztika</string>
     <string name="dictate__reasoning_effort_title">Gondolkodási ráfordítás</string>
-    <string name="dictate__reasoning_effort_off">Ki</string>
+    <string name="dictate__reasoning_effort_off">Szolgáltató alapértelmezett</string>
+    <string name="dictate__reasoning_effort_none">Nincs gondolkodás</string>
     <string name="dictate__reasoning_effort_off_summary">Szolgáltatói alapérték — nem gondolkodó modelleknél hagyd kikapcsolva</string>
     <string name="dictate__reasoning_effort_minimal">Minimális</string>
     <string name="dictate__reasoning_effort_minimal_summary">Leggyorsabb, legkevesebb gondolkodás</string>
@@ -1901,6 +1968,9 @@
     <string name="dictate__reasoning_effort_medium">Közepes</string>
     <string name="dictate__reasoning_effort_medium_summary">Kiegyensúlyozott gondolkodás és sebesség</string>
     <string name="dictate__reasoning_effort_high">Magas</string>
+    <string name="dictate__reasoning_effort_xhigh">Nagyon magas</string>
+    <string name="dictate__reasoning_effort_max">Maximális</string>
+    <string name="dictate__reasoning_effort_app_default">{name} (alapértelmezett)</string>
     <string name="dictate__reasoning_effort_high_summary">Legtöbb gondolkodás, lassabb</string>
     <string name="dictate__reasoning_effort_custom">Egyéni</string>
     <string name="dictate__action_save_audio">Hang mentése</string>
@@ -2103,7 +2173,7 @@
     <string name="apptour60__chinese_body">Pinjin jelöltsorral — eddig csak a Zhengma volt, amit alig használ valaki. Ezenkívül egy eszközön futó modell, amit valóban kínaira tanítottak, és egy szolgáltató, ami a szárazföldről is elérhető.</string>
     <string name="apptour60__emoji_eyebrow">Emodzsi</string>
     <string name="apptour60__emoji_title">Emodzsikeresés a saját nyelveden</string>
-    <string name="apptour60__emoji_body">Az emodzsikereső hat nyelvet ismert. Most több mint negyvenet — keress rá arra, hogy „heart", „心" vagy „قلب", és ugyanahhoz az emodzsihoz jutsz. A keresés a billentyűzeted nyelvét követi.</string>
+    <string name="apptour60__emoji_body">Az emodzsikereső hat nyelvet ismert. Most több mint negyvenet — keress rá arra, hogy „heart”, „心” vagy „قلب”, és ugyanahhoz az emodzsihoz jutsz. A keresés a billentyűzeted nyelvét követi.</string>
     <string name="apptour60__languages_eyebrow">Szótárak</string>
     <string name="apptour60__languages_title">Hét nyelv, amelynek nem volt javaslata</string>
     <string name="apptour60__languages_body">Az arab, a bengáli, a finn, a hindi, az indonéz, a tamil és az urdu mostantól szójavaslatokat és automatikus javítást kap. Az izlandi és a grúz egyszerűen rossz nyelvet tartalmazott, ezeket újraépítettük. A 19 kiosztás hosszú nyomásra előjövő karakterei pedig ahhoz igazodnak, amit az adott nyelv valóban ír.</string>
@@ -2208,6 +2278,103 @@
     <string name="apptour63__outro_eyebrow">Ez a 6.3</string>
     <string name="apptour63__outro_title">Kevesebb kerülő, ugyanaz a billentyűzet</string>
     <string name="apptour63__outro_body">Semmi nem változik abban, ahogy diktálsz — saját kulcs, saját kiszolgáló vagy egy modell az eszközön. Minden bemutatót újra megtalálsz a Beállítások › Névjegy alatt.</string>
+    <string name="apptour64__cta_languages">Nyelvek kiválasztása</string>
+    <string name="apptour64__cta_providers">Szolgáltatók megtekintése</string>
+    <string name="apptour64__intro_eyebrow">Dictate 6.4</string>
+    <string name="apptour64__intro_title">Fordítás a telefonon, szimbólumok ízlésed szerint</string>
+    <string name="apptour64__intro_body">Egy nyelven gépelsz, és a mező egy másikon telik meg — a fordítás ezen az eszközön készül. Mindkét szimbólumoldalon azok a billentyűk lehetnek, amelyeket te választasz. Emellett új szolgáltatók és egy sokkal jobb offline modell, egy kimondott szó, amely a diktálásból utasítást csinál, és az egész alkalmazás adatvédelmi és biztonsági átvizsgálása.</string>
+    <string name="apptour64__translate_eyebrow">Új: fordítás</string>
+    <string name="apptour64__translate_title">Fordítás, amely sosem hagyja el a telefont</string>
+    <string name="apptour64__translate_body">Koppints a Smartbar „Fordítás” gombjára, és gépelj a fölötte lévő mezőbe — közben az alkalmazás mezője megtelik a fordítással. A munkát a Mozilla modelljei végzik ezen az eszközön, 49 nyelven, és semmi, amit begépelsz, nem kerül sehová. Az Enter előbb beilleszti a kész fordítást, és csak utána küld, így egyetlen üzenet sem megy ki félig lefordítva. Minden nyelvet csak egyszer kell letölteni, és a lista előre megmutatja a méretét.</string>
+    <string name="apptour64__symbols_eyebrow">Új: saját szimbólumok</string>
+    <string name="apptour64__symbols_title">A szimbólumaid, ott, ahol szeretnéd</string>
+    <string name="apptour64__symbols_body">A Billentyűzet › Saját szimbólumok alatt mindkét szimbólumoldal a tiéd lesz, minden nyelven. Koppints egy billentyűre az oldal képén, válaszd ki, mit ír és mit kínál hosszú nyomásra, és húzással rendezd őket tetszőleges sorrendbe. Egy paletta tartalmazza azokat a szimbólumokat, amelyek a billentyűzetedről még hiányoznak. Amíg egyetlen billentyűt sem módosítasz, az oldalak pontosan úgy néznek ki, mint a beépítettek, a kész elrendezés pedig exportálható és megosztható.</string>
+    <string name="apptour64__providers_eyebrow">Szolgáltatók és offline modellek</string>
+    <string name="apptour64__providers_title">Új szolgáltatók és egy jobb offline modell</string>
+    <string name="apptour64__providers_body">Mostantól az xAI Grok is átír, fájlból és élőben is, ugyanazzal a kulccsal, amellyel már átfogalmaz. A Scaleway és az OVHcloud az EU-n belül tartja a hangot és a szöveget. Offline a Parakeet Ultra lép a Parakeet TDT 0.6B v3 helyébe: ugyanaz a 670 MB és ugyanaz a 25 nyelv, németül 29%-kal kevesebb hibával. Ha a v3-at használod, töltsd le az Ultrát az eszközön futó modellek listájában, és töröld a régit — addig a v3 tovább működik. A szolgáltatók listája pedig mostantól csak azokat mutatja, amelyeket használsz; az összes többi a „Szolgáltató hozzáadása” alatt van, kereséssel.</string>
+    <string name="apptour64__command_eyebrow">Új: parancsszó</string>
+    <string name="apptour64__command_title">Mondd ki a szót, és a diktálásból utasítás lesz</string>
+    <string name="apptour64__command_body">Válassz egy szót az Átfogalmazás alatt — mondjuk „Jarvis”. Az ezzel kezdődő diktálás élő utasításként fut: a kijelölt szövegen, vagy kérdésként, ha nincs semmi kijelölve. Csak az első szó számít, így az a mondat, amely csupán említi, a szokásos módon íródik le. Az automatikus promptok is úgy működnek most, ahogy kell: mindig megkapják a diktálást, amelyhez tartoznak, és az a prompt, amely csak [szögletes zárójelbe tett szöveg], változatlanul a végére kerül, ahelyett hogy a modellhez menne.</string>
+    <string name="apptour64__privacy_eyebrow">Adatvédelem és biztonság</string>
+    <string name="apptour64__privacy_title">Az egész alkalmazás, átvizsgálva</string>
+    <string name="apptour64__privacy_body">A Dictate minden részét átnéztük adatvédelmi és biztonsági szempontból, és amit találtunk, azt kijavítottuk. A jelszó- vagy PIN-mezőbe diktált szöveg kimarad az előzményekből, mostantól a lebegő gombon keresztül is. Az Android felhőalapú biztonsági mentése csak végponttól végpontig titkosítva viszi magával az API-kulcsaidat. A „Felhasználói tanúsítványok megbízása” pedig mostantól szolgáltatói fiókonként állítható, nem mindegyikre egyszerre.</string>
+    <string name="apptour64__more_eyebrow">Ezenkívül</string>
+    <string name="apptour64__more_title">Minden más a 6.4-ben</string>
+    <string name="apptour64__more_body">A kisebb változások, mindenkinek, aki kíváncsi a részletekre. Ha nem, nyugodtan lapozz tovább.</string>
+    <string name="apptour64__more_typing">Gépelés</string>
+    <string name="apptour64__more_typing_slips">A javaslatok felismerik az elütéseket: egy rossz billentyűre került betűt, két felcserélt betűt, egy hibát egy félig begépelt szóban. A szó, amire gondoltál, sokkal gyakrabban jelenik meg, és minden billentyűleütés gyorsabb.</string>
+    <string name="apptour64__more_typing_autocorrect">Kikapcsolt automatikus javítás mellett is megjelennek a javítások a sávban. A kapcsoló már csak arról dönt, hogy a szóköz lecseréli-e a szót.</string>
+    <string name="apptour64__more_typing_glide">A csúsztatott gépelés megtalálja az ékezetes betűvel kezdődő vagy végződő szavakat — magyarul, oroszul, finnül, lengyelül, törökül és más nyelveken is.</string>
+    <string name="apptour64__more_typing_swipe">Ha oldalra húzod az ujjad a betűkön, az már nem vált nyelvet — ez többnyire véletlenül történt. A földgömb billentyű továbbra is vált, a húzás pedig a Gesztusok és csúsztatott gépelés alatt kapcsolható vissza.</string>
+    <string name="apptour64__more_typing_punctuation">Az automatikus javítás után közvetlenül beírt írásjel átveszi annak szóközét, a szóköz billentyűn végzett csúsztatás pedig a saját sorában marad.</string>
+    <string name="apptour64__more_typing_calculator">A számológép már az „=” előtt válaszol, és az eredményre koppintva kiegészül a sor.</string>
+    <string name="apptour64__more_typing_size">A billentyűzet minden nyelvhez megjegyzi a méretét.</string>
+    <string name="apptour64__more_typing_languages">Az afrikaans mostantól teljes értékű billentyűzetnyelv. Új elrendezés hozzáadásakor elég kiválasztani a nyelvet — a többi mező magától kitöltődik.</string>
+    <string name="apptour64__more_dictation">Diktálás</string>
+    <string name="apptour64__more_dictation_stop">Ha leállítasz egy diktálást, amely még a kiszolgálóra vár, a felvétel megmarad, és újra elküldhető.</string>
+    <string name="apptour64__more_dictation_timeout">Az elakadó kapcsolat egyetlen időtúllépés után feladja, nem négy után, és a szolgáltató által elutasított kérés nem megy el újra.</string>
+    <string name="apptour64__more_dictation_live">Az a szó, amelyet élő diktálás közben törölsz, törölve is marad, és két egymást követő diktálás közé szóköz kerül.</string>
+    <string name="apptour64__more_dictation_hold">A mikrofon nyomva tartása beszédhez: a lassú koppintás koppintás marad, az egy másodpercnél rövidebb nyomva tartást pedig elveti az alkalmazás.</string>
+    <string name="apptour64__more_dictation_talkback">A TalkBack megtalálja és meg is tudja nyomni a mikrofont, és bemondja, mit csinál éppen a diktálás.</string>
+    <string name="apptour64__more_clipboard">Vágólap és emoji</string>
+    <string name="apptour64__more_clipboard_pins">A kitűzött elemek most alul vannak, fülekkel a csoportok közötti ugráshoz. A „Kitűzött elemek felül” visszahozza a régi sorrendet.</string>
+    <string name="apptour64__more_clipboard_chips">A másolt szöveg melletti hivatkozás-, e-mail- és szám-chipek kikapcsolhatók.</string>
+    <string name="apptour64__more_clipboard_emoji">Az emojisor görgethető, és reagál a hosszú nyomásra, az emojikeresés pedig két sort mutat.</string>
+    <string name="apptour64__more_elsewhere">Lebegő gomb és óra</string>
+    <string name="apptour64__more_elsewhere_bubble">A lebegő gomb megvárhatja, hogy megnyíljon egy billentyűzet, mielőtt megjelenik, és abba a webes mezőbe ír, amelyre koppintottál.</string>
+    <string name="apptour64__more_elsewhere_watch">Az órán a diktálás úgy zárul, ahogy a mezője kéri — küldéssel, kereséssel vagy pipával —, kérésre automatikus küldéssel, várakozás közben pedig peregnek a másodpercek.</string>
+    <string name="apptour64__outro_eyebrow">Ez a 6.4</string>
+    <string name="apptour64__outro_title">Több a telefonon, még inkább a tiéd</string>
+    <string name="apptour64__outro_body">A fordítás és az új offline modell kapcsolat nélkül is működik, minden más pedig továbbra is úgy fut, ahogy beállítottad — saját kulcs, saját kiszolgáló vagy egy modell az eszközön. Minden bemutatót újra megtalálsz a Beállítások › Névjegy alatt.</string>
+    <string name="apptour65__intro_eyebrow">Dictate 6.5</string>
+    <string name="apptour65__intro_title">Kevesebb hiba offline, és egy B terv a szolgáltatód mellé</string>
+    <string name="apptour65__intro_body">A Fluid Speech Pro kevesebbet hibázik, mégpedig magán a telefonon. Ha a szolgáltatód nem érhető el, egy másik veszi át a helyét. A lebegő gomb elbír a hosszú diktálásokkal, a szolgáltatók újabb modelleket hoznak, az egyéni szavaid pedig mostantól mindegyikükhöz eljutnak.</string>
+    <string name="apptour65__pro_eyebrow">Új offline modell</string>
+    <string name="apptour65__pro_title">Fluid Speech Pro: kevesebb hiba, közvetlenül a telefonon</string>
+    <string name="apptour65__pro_body">A Fluid Speech Pro egy új, eszközön futó modell 25 európai nyelvhez. Nagyjából ötödével kevesebbet hibázik, mint a Parakeet Ultra — németül száz szóból 4,7-et téveszt el 5,7 helyett —, és alig lassabb. Töltsd le az eszközön futó modellek listájában (729 MB). Az Ultra megmarad, és tovább működik; átváltás után töröld, ha vissza szeretnéd kapni a tárhelyet.</string>
+    <string name="apptour65__fallback_eyebrow">Új: tartalék</string>
+    <string name="apptour65__fallback_title">Ha a szolgáltatód nem érhető el, egy másik veszi át</string>
+    <string name="apptour65__fallback_body">Az MI-szolgáltatók › Átírás alatt a Tartalék beállításnál válassz egy második szolgáltatót. Ha a fő szolgáltató nem érhető el — offline vagy, vagy leállt az otthoni kiszolgáló —, a tartalék másodperceken belül átveszi a diktálást, és ezt a Smartbar egy kerülőút-ikonnal jelzi. Az a szolgáltató, amely lassan vagy hibával válaszol, megtartja a diktálást, így semmiért sem fizetsz kétszer. Ha az eszközön futó átírás a tartalék, ott is diktálhatsz, ahol egyáltalán nincs térerő.</string>
+    <string name="apptour65__floating_eyebrow">Lebegő gomb</string>
+    <string name="apptour65__floating_title">Hosszú diktálás a lebegő gombbal</string>
+    <string name="apptour65__floating_body">Bekapcsolt Hosszú diktálásnál a lebegő gomb mellé odakerül a „Következő szegmens” gomb: minden rész átírása elkészül, miközben tovább beszélsz, a gomb melletti felirat mutatja a szöveget, a teljes szöveg pedig leállításkor kerül a mezőbe. A gomb szüneteltetni is tud, a További gombokat pedig egyetlen listában választod ki. Nyomva tartva menü nyílik, amelyben az átírás nyelvét is átválthatod.</string>
+    <string name="apptour65__providers_eyebrow">Szolgáltatók</string>
+    <string name="apptour65__providers_title">Újabb modellek, és az egyéni szavaid mindenhol</string>
+    <string name="apptour65__providers_body">Az ElevenLabs mostantól a Scribe v3 modellel ír át, amely az ElevenLabs szerint 27%-kal kevesebb hibát vét ugyanazon az áron; a v2-t választó fiókoknál az marad. Az AssemblyAI kínálja a „dictation” modellt: megtisztított szöveg kevesebb mint egy másodperc alatt, töltelékszavak és félbehagyott mondatkezdések nélkül, nagyjából háromszoros áron. Az egyéni szavaid pedig minden szolgáltatóhoz eljutnak, abba a mezőbe, amelyet erre tart, a valós idejű átírást is beleértve. A Deepgram, az AssemblyAI és az ElevenLabs kis felárat számol fel értük.</string>
+    <string name="apptour65__more_title">Minden más a 6.5-ben</string>
+    <string name="apptour65__more_dictation_midsentence">A mondat közepére diktált szöveg kisbetűvel kezdődik, és elhagyja a záró pontot, a nevek viszont megtartják a nagybetűjüket.</string>
+    <string name="apptour65__more_dictation_fullstop">Új kapcsoló a Kimenet alatt: „Záró pont elhagyása”, ha a diktálás egyetlen mondat.</string>
+    <string name="apptour65__more_dictation_ondevice">Az eszközön futó átírás már beszéd közben betölti a modelljét, így leállítás után hamarabb megjelenik a szöveg.</string>
+    <string name="apptour65__more_dictation_share">A Dictate-tel megosztott felvétel saját nyelvválasztást kap, amelyet legközelebbre is megjegyez.</string>
+    <string name="apptour65__more_dictation_voiceinput">Az Android hangbeviteleként a Dictate bármilyen nyelvű telefonon megtalálható, minden alkalmazásnak válaszol, amely kéri, és nem csúszik a gombos navigációs sáv alá.</string>
+    <string name="apptour65__more_providers">Szolgáltatók</string>
+    <string name="apptour65__more_providers_reasoning">A Gondolkodási ráfordítás mostantól szolgáltatónként állítható, és csak azokat az értékeket kínálja, amelyeket az adott modell elfogad. A korábbi választásod a legközelebbi értékre kerül át.</string>
+    <string name="apptour65__more_providers_luna">Az OpenAI mostantól alapértelmezetten a GPT-6 Luna modellel fogalmaz át, mert az OpenAI januárban lekapcsolja a GPT-4 modelleket.</string>
+    <string name="apptour65__more_providers_gemini">A Gemini valós idejű átírása szünet után már nem ismétli meg a korábbi szöveget, és végrehajtja a kimondott utasításokat, például: „fogalmazd hivatalosabban”.</string>
+    <string name="apptour65__more_providers_thinking">A Gemini csevegőmodelljei az általad választott gondolkodási szinten is tudnak átírni.</string>
+    <string name="apptour65__more_providers_models">Az AssemblyAI mostantól alapértelmezetten a Universal-3.5 Pro modellt használja, a Soniox pedig az stt-async-v6 modellt.</string>
+    <string name="apptour65__more_providers_azure">Az Azure a káromkodásokat úgy írja le, ahogy elhangzottak, csillagok helyett.</string>
+    <string name="apptour65__more_providers_network">A Proxy mostantól a valós idejű átírást és a modelllistákat is továbbítja, egy szolgáltatói fiók pedig ügyféltanúsítványt is felmutathat — a Cloudflare Access mögötti kiszolgálókhoz.</string>
+    <string name="apptour65__more_providers_ownserver">A promptok és a megosztott felvételek kulcs nélküli saját kiszolgálóval is működnek.</string>
+    <string name="apptour65__more_prompts">Promptok</string>
+    <string name="apptour65__more_prompts_instruction">Az Automatikus formázás az általad megírt átfogalmazási utasítást követi.</string>
+    <string name="apptour65__more_prompts_question">A prompt a diktált kérdésen dolgozik ahelyett, hogy megválaszolná.</string>
+    <string name="apptour65__more_prompts_field">Kijelölés nélkül a prompt az egész mezőn dolgozik, és szól, ha egy alkalmazás nem adja ki a mezőt.</string>
+    <string name="apptour65__more_typing_polish">A lengyel javaslatok visszateszik azokat a betűket, amelyeket sokan elhagynak: ą, ć, ę, ł, ń, ó, ś, ź, ż.</string>
+    <string name="apptour65__more_typing_addresses">Az e-mail-címek és a pontot tartalmazó nevek pontosan úgy jelennek meg a sávban, ahogy begépeled őket.</string>
+    <string name="apptour65__more_typing_inside">A szó belsejében álló kurzorral választott javaslat az egész szót lecseréli.</string>
+    <string name="apptour65__more_typing_enter">Az Enter hosszú lenyomása valódi Enter billentyűt küld, terminálokhoz.</string>
+    <string name="apptour65__more_settings">Biztonsági mentések és beállítások</string>
+    <string name="apptour65__more_settings_backup">A biztonsági mentés jelszóval védve az API-kulcsaidat is tartalmazhatja. A helyreállítás kettőzés nélkül egyesít, és csak azt törli, amit bepipáltál.</string>
+    <string name="apptour65__more_settings_prompts">A mentett promptok az Android saját biztonsági mentésével és a telefonról telefonra történő átvitellel is átkerülnek.</string>
+    <string name="apptour65__more_settings_help">A beállítások kezdőképernyőjén egy Súgó sor nyitja meg az új felhasználói útmutatót.</string>
+    <string name="apptour65__more_settings_chinese">Egy közreműködőnek köszönhetően a Dictate mostantól hagyományos kínai (tajvani) nyelven is elérhető.</string>
+    <string name="apptour65__sayova_eyebrow">A Dictate fejlesztőjétől</string>
+    <string name="apptour65__sayova_title">SayOVA: MI-asszisztens az órádon</string>
+    <string name="apptour65__sayova_body">Beszélgess a Google Gemini vagy az OpenAI modelljeivel közvetlenül a Wear OS rendszerű órádról: beszélj természetesen, szólj közbe bármikor, és olvasd a választ, ahogy érkezik. A SayOVA tolmácsol 21 nyelv között, időzítőt állít, jegyzetet ment, és üzeneteket készít elő a telefonodon. A Dictate-hez hasonlóan a saját API-kulcsoddal működik, fiók nélkül.</string>
+    <string name="apptour65__outro_eyebrow">Ez a 6.5</string>
+    <string name="apptour65__outro_title">Megbízhatóbban, bárhol diktálsz</string>
+    <string name="apptour65__outro_body">A Fluid Speech Pro kapcsolat nélkül is működik, a tartalék közbelép, ha a kiszolgálód nem elérhető, minden más pedig továbbra is úgy fut, ahogy beállítottad — saját kulcs, saját kiszolgáló vagy egy modell az eszközön. Minden bemutatót újra megtalálsz a Beállítások › Névjegy alatt.</string>
     <string name="changelog__v5_0_0">• ÚJ: Húzásos gépelés — húzza az ujját a billentyűkön, hogy egész szavakat írjon, igény szerint letöltődő, nyelvenkénti szótárakkal. 👆\n• ÚJ: Szójavaslatok és automatikus javítás — az elgépelések automatikusan javulnak, és a beírt szó egy koppintásra marad. ✨\n• ÚJ: Valós idejű átírás — nézze, ahogy a szavak megjelennek beszéd közben, OpenAI, Deepgram, Soniox, AssemblyAI és ElevenLabs használatával. ⚡\n• ÚJ: Három további átírási szolgáltató — ElevenLabs Scribe, Deepgram és AssemblyAI. ☁️\n• ÚJ: Klasszikus diktálási elrendezés — a Dictate 3 billentyűzet nélküli hangképernyője visszatért, rögzítve vagy egy húzásnyira. 🎙️\n• ÚJ: Közösségi prompt-könyvtár — böngésszen és osszon meg újrafogalmazási prompteket. 📚\n• ÚJ: Diktálási statisztikák mérföldkövekkel. 📊\n• ÚJ: Offline modell NVIDIA Parakeet, valamint egy csendszűrő, amely kihagyja az üres felvételeket. 📴\n• Továbbá: stabilabb lebegő gomb, gondolkodási erőfeszítés vezérlése, haptikus visszajelzés, új E-Reader téma és több tucat javítás. 🛠️</string>
     <string name="media__tab__gifs">GIF-ek</string>
     <string name="prefs__media__gif__title">GIF-ek</string>
@@ -2222,6 +2389,11 @@
     <string name="prefs__media__gif_setup__step3">Másold ki a kulcsot, és illeszd be az alábbi mezőbe.</string>
     <string name="prefs__media__gif_setup__open_klipy">KLIPY Partner Panel megnyitása</string>
     <string name="prefs__media__gif_setup__key_label">KLIPY API-kulcs</string>
+    <string name="prefs__media__gif_content_filter">Biztonságos keresés</string>
+    <string name="prefs__media__gif_content_filter__high">Szigorú</string>
+    <string name="prefs__media__gif_content_filter__medium">Mérsékelt</string>
+    <string name="prefs__media__gif_content_filter__low">Enyhe</string>
+    <string name="prefs__media__gif_content_filter__off">Ki</string>
     <string name="prefs__media__gif_setup__privacy_note">A keresési kifejezéseidet csak akkor küldjük el a KLIPY-nek, amíg a GIF-panel nyitva van — soha nem diktálás közben.</string>
     <string name="gif__search_placeholder">Keresés a KLIPY-ben</string>
     <string name="gif__powered_by">A KLIPY szolgáltatásával</string>
@@ -2229,6 +2401,10 @@
     <string name="gif__error">Nem sikerült betölteni a GIF-eket. Ellenőrizd a kapcsolatot és az API-kulcsot.</string>
     <string name="gif__setup_needed">Adj hozzá egy ingyenes KLIPY API-kulcsot a Beállításokban a GIF-ek kereséséhez</string>
     <string name="gif__setup_needed_action">GIF-keresés beállítása</string>
+    <string name="gif__search_off">A GIF-keresés ki van kapcsolva</string>
+    <string name="quick_action__forward_delete__tooltip">A kurzor utáni karakter törlése</string>
+    <string name="dictate__error_no_rewording_model">Válasszon átfogalmazási modellt ehhez: %1$s</string>
+    <string name="dictate__model_placeholder_required">kötelező: válasszon vagy írjon be egy modellt</string>
     <string name="gif__copied_to_clipboard">GIF a vágólapra másolva — a beillesztéshez tartsd lenyomva</string>
     <string name="gif__insert_failed">Nem sikerült beszúrni a GIF-et</string>
     <string name="quick_action__ime_ui_mode_gif">GIF</string>
@@ -2325,6 +2501,25 @@
     <string name="dictate__action_top_up">Egyenleg feltöltése</string>
     <string name="dictate__promo_low_credit_message">Az egyenleg fogytán.</string>
     <string name="dictate__promo_low_credit_action">Feltöltés</string>
+    <string name="dictate__promo_sayova_message">Új app: MI az órádon</string>
+    <string name="dictate__promo_sayova_action">Megnézem</string>
+    <string name="about__more_apps__title">További appok</string>
+    <string name="about__more_apps__summary">SayOVA és TunerToGo az órádra</string>
+    <string name="about__more_apps__tunertogo_tagline">Hangszerhangoló Wear OS-re</string>
+    <string name="about__more_apps__tunertogo_description">Pontos hangoló mindig a csuklódon, készen áll, amint kézbe veszed a hangszert.</string>
+    <string name="about__more_apps__tunertogo_feature_instruments">Gitár, basszusgitár, ukulele, hegedű és más, automatikus húrfelismeréssel</string>
+    <string name="about__more_apps__tunertogo_feature_chromatic">Kromatikus mód minden más hangszerhez és a hangodhoz</string>
+    <string name="about__more_apps__tunertogo_feature_vibration">Rövid rezgés, ha a húr be van hangolva, így a szemed a hangolókulcsokon maradhat</string>
+    <string name="about__more_apps__tunertogo_feature_privacy">Nincs internet-hozzáférés, nincs reklám: a hangot az óra elemzi, és sosem menti</string>
+    <string name="about__more_apps__tunertogo_requirements">Wear OS 3 vagy újabb rendszerű, mikrofonos óra szükséges. Telefonos app nélkül is működik.</string>
+    <string name="about__more_apps__intro">Szintén DevEmperortól, a Dictate fejlesztőjétől:</string>
+    <string name="about__more_apps__sayova_tagline">MI-alapú hangasszisztens Wear OS-re</string>
+    <string name="about__more_apps__sayova_description">Beszélj a Google Geminivel vagy az OpenAI-jal közvetlenül az órádról: természetesen, bármikor közbeszólhatsz, és olvashatod a választ, miközben hallod.</string>
+    <string name="about__more_apps__sayova_feature_interpreter">Tolmács 21 nyelv között, mindkét fél szövegként</string>
+    <string name="about__more_apps__sayova_feature_tasks">Időzítőt és ébresztőt állít, jegyzetet ment és keres a weben</string>
+    <string name="about__more_apps__sayova_feature_phone">Üzeneteket, időpontokat és útvonalakat készít elő a telefonodon, küldésre készen</string>
+    <string name="about__more_apps__sayova_feature_privacy">Saját API-kulcs: nincs fiók, nincs követés, nyílt forráskód</string>
+    <string name="about__more_apps__sayova_requirements">Wear OS 3 vagy újabb rendszerű, mikrofonos óra és Google Gemini- vagy OpenAI API-kulcs szükséges. A használatot a szolgáltatód számlázza.</string>
     <string name="prefs__media__sticker__title">Matricák</string>
     <string name="prefs__media__sticker_folder__title">Matricamappa</string>
     <string name="prefs__media__sticker_folder__summary_unset">Válassz egy mappát a saját képeiddel</string>
@@ -2392,8 +2587,8 @@
     <string name="sticker__source_hint">Ezek kiindulópontok, nem garanciák — ha a mappa nincs meg, a választó a szokott helyen nyílik. Azok az alkalmazások, amelyek megtartják maguknak a matricáikat, például a Samsung billentyűzete, csak megosztani tudják őket a Dictate-tel.</string>
     <string name="sticker__import_progress">Másolás: {done} / {total}</string>
     <string name="sticker__import_cancel">Koppints a leállításhoz. Ami átmásolódott, megmarad.</string>
-    <string name="sticker__refused_declares_nothing">Ez az alkalmazás nem fogad képet a billentyűzetről — a vágólapra másolva, hosszan nyomd meg a beillesztéshez</string>
-    <string name="sticker__refused_accepts_only">Ez az alkalmazás csak ezt fogadja: {accepted}, ez a matrica pedig {own} — a vágólapra másolva, hosszan nyomd meg a beillesztéshez</string>
+    <string name="sticker__refused_declares_nothing">Vágólapra másolva — hosszan nyomd meg a beillesztéshez. Ez az alkalmazás nem fogad képet a billentyűzetről.</string>
+    <string name="sticker__refused_accepts_only">Vágólapra másolva — hosszan nyomd meg a beillesztéshez. Ez az alkalmazás csak ezt fogadja: {accepted}, ez a matrica pedig {own}.</string>
     <string name="sticker__move_to_pack">Áthelyezés csomagba</string>
     <string name="sticker__pack_none">Nincs csomag</string>
     <string name="sticker__move_failed">A matricát nem sikerült áthelyezni</string>

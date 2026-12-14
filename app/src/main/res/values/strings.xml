@@ -30,12 +30,18 @@
     <string name="prefs__media__gif_setup__open_klipy" comment="Button opening the KLIPY API-keys page">Open KLIPY Partner Panel</string>
     <string name="prefs__media__gif_setup__key_label" comment="Text field label">KLIPY API key</string>
     <string name="prefs__media__gif_setup__privacy_note" comment="Privacy note in the setup dialog">Your search terms are only sent to KLIPY while the GIF panel is open — never during dictation.</string>
+    <string name="prefs__media__gif_content_filter" comment="Title of the setting choosing how strictly GIF results are filtered for adult or offensive content (safe search)">Safe search</string>
+    <string name="prefs__media__gif_content_filter__high" comment="Safe-search level: the strictest filtering">Strict</string>
+    <string name="prefs__media__gif_content_filter__medium" comment="Safe-search level between strict and light">Moderate</string>
+    <string name="prefs__media__gif_content_filter__low" comment="Safe-search level: only the most explicit results are filtered">Light</string>
+    <string name="prefs__media__gif_content_filter__off" comment="Safe-search level: no filtering at all">Off</string>
     <string name="gif__search_placeholder" comment="Search field placeholder; KLIPY attribution requires the KLIPY name here">Search KLIPY</string>
     <string name="gif__powered_by" comment="Attribution shown in the GIF panel">Powered by KLIPY</string>
     <string name="gif__no_results" comment="Empty state when a search returns nothing">No GIFs found</string>
     <string name="gif__error" comment="Shown when a GIF request fails">Couldn\'t load GIFs. Check your connection and API key.</string>
     <string name="gif__setup_needed" comment="Empty state prompting the user to add a key">Add a free KLIPY API key in Settings to search GIFs</string>
     <string name="gif__setup_needed_action" comment="Button to open settings">Set up GIF search</string>
+    <string name="gif__search_off" comment="Empty state of the GIF panel while the user has switched GIF search off in the settings">GIF search is turned off</string>
     <string name="gif__copied_to_clipboard" comment="Toast when a GIF is copied as a fallback">GIF copied to clipboard — long-press to paste</string>
     <string name="gif__insert_failed" comment="Toast when a GIF could not be inserted or copied">Couldn\'t insert the GIF</string>
     <!-- Scan text (issue #390) -->
@@ -123,8 +129,8 @@
     <string name="sticker__source_hint" comment="Note under the list; explains why some apps are missing from it">These are starting points, not guarantees — if a folder is not there, the picker opens as usual. Apps that keep their stickers to themselves, such as the Samsung keyboard, can only be shared to Dictate.</string>
     <string name="sticker__import_progress" comment="Preference title while copying; {done} of {total} files handled">Copying {done} of {total}</string>
     <string name="sticker__import_cancel" comment="Preference summary while copying; tapping stops it">Tap to stop. What has been copied stays.</string>
-    <string name="sticker__refused_declares_nothing" comment="Toast when the target app accepts no rich content at all">This app takes no images from the keyboard — copied to clipboard, long-press to paste</string>
-    <string name="sticker__refused_accepts_only" comment="Toast naming the formats the app accepts; {accepted} is a list of types, {own} the sticker\'s own">This app only takes {accepted}, this sticker is {own} — copied to clipboard, long-press to paste</string>
+    <string name="sticker__refused_declares_nothing" comment="Toast when the target app accepts no rich content at all. What to do comes first: a toast shows two lines, so whatever does not fit is cut off at the end">Copied — long-press to paste. This app takes no images from the keyboard.</string>
+    <string name="sticker__refused_accepts_only" comment="Toast naming the formats the app accepts; {accepted} is a list of types, {own} the sticker\'s own. What to do comes first: a toast shows two lines, so whatever does not fit is cut off at the end">Copied — long-press to paste. This app only takes {accepted}, this sticker is {own}.</string>
     <string name="sticker__move_to_pack" comment="Long-press action, moves a sticker into another pack">Move to pack</string>
     <string name="sticker__pack_none" comment="Entry that moves a sticker out of every pack, back into the main folder">No pack</string>
     <string name="sticker__move_failed" comment="Toast when a sticker could not be moved">Could not move the sticker</string>
@@ -209,6 +215,7 @@
     <string name="quick_action__clipboard_select_all" comment="Please mind the limited available space for the quick action strings">Select all</string>
     <string name="quick_action__clipboard_select_all__tooltip">Perform clipboard select all</string>
     <string name="quick_action__forward_delete" comment="Please mind the limited available space for the quick action strings">Forward delete</string>
+    <string name="quick_action__forward_delete__tooltip">Delete the character after the cursor</string>
     <string name="quick_action__ime_ui_mode_clipboard" comment="Please mind the limited available space for the quick action strings">Clipboard</string>
     <string name="quick_action__ime_ui_mode_clipboard__tooltip">Open clipboard history</string>
     <string name="quick_action__ime_ui_mode_media" comment="Please mind the limited available space for the quick action strings">Emoji</string>
@@ -293,15 +300,23 @@
     <string name="settings__search__placeholder" comment="Placeholder in the settings search field">Search settings…</string>
     <string name="settings__search__recent" comment="Header above recently used search terms">Recent searches</string>
     <string name="settings__search__clear_recent" comment="Button to clear the recent searches">Clear recent searches</string>
+    <string name="dictate__settings_unreadable_card" comment="Red card on the settings home screen, shown after the app could not read its settings file at start and started with the defaults. Tapping it offers to restore the old file.">Your settings could not be read, so Dictate started with its defaults. Tap here to bring them back.</string>
+    <string name="dictate__settings_unreadable_title" comment="Title of the dialog offering to restore the settings that could not be read. One line of about 18 characters at most; it is cut off beyond that.">Restore settings?</string>
+    <string name="dictate__settings_unreadable_message" comment="Body of that dialog. The buttons are Restore, Delete and Cancel; use the same words as those buttons.">When Dictate started, it could not read its settings file. It kept the file untouched and started with the defaults. Restore brings back your providers, keys, prompts and settings as they were. Delete removes the old file.</string>
+    <string name="dictate__settings_restore_failed" comment="Toast when restoring the settings file failed because it still cannot be read">The old settings still cannot be read.</string>
     <string name="settings__search__popular" comment="Header above a small list of popular settings shortcuts">Popular</string>
     <string name="settings__search__no_results" comment="Shown when a settings search returns nothing">No settings found</string>
     <string name="settings__search__keywords__text_expansion" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the typing-shortcut setting, which lets a short trigger expand into a saved block of text. Translate as the words people in your language would actually type when looking for that feature, separated by spaces. Do not translate word for word; add or drop terms as makes sense.">text expansion expander snippet abbreviation macro autotext boilerplate canned response</string>
     <string name="settings__search__keywords__selection_metrics" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting which shows how many words and characters are selected. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">word count character counter length statistics how many words</string>
     <string name="settings__search__keywords__trim_on_copy" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting which removes spaces and line breaks at the ends of copied text. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">trim whitespace strip spaces clean copy cut trailing leading</string>
+    <string name="settings__search__keywords__final_full_stop" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting which leaves the full stop off a dictation of one sentence. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">period dot punctuation end of sentence no period</string>
+    <string name="settings__search__keywords__seam_case" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting which writes a dictation's first letter small inside a sentence and as a capital after its end. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">capital capitalization uppercase lowercase case first letter</string>
     <string name="settings__search__keywords__momentary_layer" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting which lets you hold the ?123 key, slide onto a symbol and have the letters come back when you let go. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">hold slide symbol layer peek shift momentary temporary 123 punctuation iphone</string>
     <string name="settings__search__keywords__emoji_row" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting which shows a row of recent emojis above the keyboard. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">emoji row recent used strip bar above keyboard smiley quick</string>
     <string name="settings__search__keywords__clear_cache" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting which empties the app\'s temporary files. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">cache storage space temporary files free up delete clean</string>
+    <string name="settings__search__keywords__keyboard_size" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the Keyboard size setting (the keyboard\'s height). Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">height tall short bigger smaller larger resize</string>
     <string name="settings__search__keywords__request_timeout" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting for how long a request may take. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">timeout timed out slow waiting connection seconds gave up</string>
+    <string name="settings__search__keywords__floating_side_buttons" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting choosing which small buttons appear beside the floating button: cancel, pause and undo. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">undo cancel pause resume discard</string>
 
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Languages &amp; Layouts</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Display language names in</string>
@@ -404,7 +419,7 @@
     <string name="settings__theme_editor__property_value_shape_apply_for_all_corners">Apply for all corners</string>
     <string name="settings__theme_editor__property_value_color_dialog_title">Edit color string</string>
     <string name="settings__theme_editor__file_selector_dialog_title">Select file</string>
-    <string name="settings__theme_editor__file_selector_no_files_text">No files have been added to this extension yet. Please use the "{action_title}" action in the previous screen to import files.</string>
+    <string name="settings__theme_editor__file_selector_no_files_text">No files have been added to this extension yet. Please use the “{action_title}” action in the previous screen to import files.</string>
     <string name="settings__theme_editor__component_meta_is_night_theme">Is night theme</string>
     <string name="settings__theme_editor__component_meta_is_borderless">Is borderless</string>
     <string name="settings__theme_editor__component_meta_stylesheet_path">Stylesheet path</string>
@@ -639,6 +654,29 @@
     <string name="pref__keyboard__number_row__summary" comment="Preference summary">Show a number row above the character layout</string>
     <string name="pref__keyboard__hinted_number_row_mode__label" comment="Preference title">Hinted number row</string>
     <string name="pref__keyboard__hinted_symbols_mode__label" comment="Preference title">Hinted symbols</string>
+    <string name="settings__custom_symbols__title" comment="Screen and entry title: the user's own two symbol pages of the keyboard (issue #342)">Custom symbols</string>
+    <string name="pref__keyboard__custom_symbols__label" comment="Switch: the keyboard's symbol pages are the user's own instead of the language's">Use custom symbols</string>
+    <string name="custom_symbols__edit_key" comment="Dialog title when one key of the symbol page is tapped">Edit key</string>
+    <string name="custom_symbols__key" comment="Text field label: the symbol a tap on the key types">Symbol</string>
+    <string name="custom_symbols__currency" comment="Shown under the symbol field of a key that types whatever currency the active language uses">Currency of the language</string>
+    <string name="custom_symbols__long_press" comment="Section title: the symbols offered when the key is held down">On long press</string>
+    <string name="custom_symbols__add_placeholder" comment="Placeholder of the field that adds long-press symbols; keep the three example symbols with spaces between them">Add, e.g. ✔ ☑ ✅</string>
+    <string name="custom_symbols__insert_as" comment="Label before the choice where a symbol picked from the list below goes">Insert as</string>
+    <string name="custom_symbols__target_key" comment="Choice: a picked symbol becomes what the key types">Key</string>
+    <string name="custom_symbols__target_long_press" comment="Choice: a picked symbol is added to the long-press symbols">Long press</string>
+    <string name="custom_symbols__palette_math" comment="Symbol category, short">Math</string>
+    <string name="custom_symbols__palette_arrows" comment="Symbol category, short">Arrows</string>
+    <string name="custom_symbols__palette_currencies" comment="Symbol category, short">Currencies</string>
+    <string name="custom_symbols__palette_punctuation" comment="Symbol category, short">Punctuation</string>
+    <string name="custom_symbols__palette_shapes" comment="Symbol category, short: ticks, stars, geometric shapes">Shapes</string>
+    <string name="custom_symbols__palette_greek" comment="Symbol category, short: Greek letters">Greek</string>
+    <string name="custom_symbols__palette_scripts" comment="Symbol category, short: superscript and subscript digits">Super &amp; subscript</string>
+    <string name="custom_symbols__reset_all" comment="Menu entry and dialog title">Reset all keys</string>
+    <string name="custom_symbols__reset_all_confirm">Put every key back to its default?</string>
+    <string name="custom_symbols__import_confirm">Replace your symbols with the ones in this file?</string>
+    <string name="custom_symbols__import_done">Symbols imported</string>
+    <string name="custom_symbols__import_invalid">This is not a symbols file</string>
+    <string name="custom_symbols__export_filename" translatable="false">dictate-symbols.json</string>
     <string name="pref__keyboard__utility_key_enabled__label" comment="Preference title">Show utility key</string>
     <string name="pref__keyboard__utility_key_enabled__summary" comment="Preference summary">Shows a configurable utility key next to space bar</string>
     <string name="pref__keyboard__utility_key_action__label" comment="Preference title">Utility key action</string>
@@ -647,6 +685,7 @@
     <string name="pref__keyboard__font_size_multiplier__label" comment="Preference title">Font size multiplier</string>
     <string name="pref__keyboard__group_layout__label" comment="Preference group title">Layout</string>
     <string name="pref__keyboard__landscape_input_ui_mode__label" comment="Preference value">Landscape fullscreen input</string>
+    <string name="pref__keyboard__keyboard_size__label" comment="Preference title. Tapping it opens the keyboard with handles for dragging its height">Keyboard size</string>
     <string name="pref__keyboard__key_spacing__label" comment="Preference title">Gap between keys</string>
     <string name="pref__keyboard__key_spacing__summary" comment="Preference summary">{v}% vertical, {h}% horizontal — a wider gap makes the keys smaller, not the keyboard.</string>
     <string name="pref__keyboard__group_keypress__label" comment="Preference group title">Key press</string>
@@ -832,6 +871,7 @@
     <string name="pref__gestures__swipe_velocity_threshold__label" comment="Preference title">Swipe velocity threshold</string>
     <string name="pref__gestures__swipe_distance_threshold__label" comment="Preference title">Swipe distance threshold</string>
 
+    <string name="settings__help__title" comment="Row on the settings home screen that opens the online user guide (a wiki with explanations and screenshots)">Help</string>
     <string name="settings__other__title" comment="Title of Other settings">Other</string>
     <string name="pref__other__settings_theme__label" comment="Label of Settings theme preference in Other">Settings theme</string>
     <string name="pref__other__settings_theme__auto_amoled" comment="Possible value of Settings theme preference in Other">System default (AMOLED)</string>
@@ -1123,6 +1163,103 @@
     <string name="apptour63__outro_eyebrow">That is 6.3</string>
     <string name="apptour63__outro_title">Fewer detours, same keyboard</string>
     <string name="apptour63__outro_body">Nothing about the way you dictate has changed — your own key, your own server, or a model on the device. You can revisit any tour under Settings › About.</string>
+    <string name="apptour64__cta_languages" comment="Button on the what\'s-new translation page that opens the screen where translation languages are downloaded">Choose languages</string>
+    <string name="apptour64__cta_providers" comment="Button on a what\'s-new page that opens the list of transcription and rewording providers">Show providers</string>
+    <string name="apptour64__intro_eyebrow">Dictate 6.4</string>
+    <string name="apptour64__intro_title">Translated on the phone, symbols of your own</string>
+    <string name="apptour64__intro_body">Type in one language and the field fills up in another, translated on this device. Both symbol pages can hold the keys you choose. There are new providers and a much better offline model, a word you say to turn a dictation into an instruction, and a privacy and security review of the whole app.</string>
+    <string name="apptour64__translate_eyebrow">New: translate</string>
+    <string name="apptour64__translate_title">Translation that never leaves the phone</string>
+    <string name="apptour64__translate_body">Tap Translate in the Smartbar and type into the field above it — the app’s field fills with the translation as you go. Mozilla’s models do the work on this device, in 49 languages, and nothing you type is sent anywhere. Enter puts in the finished translation before it sends, so a message never goes out half translated. Each language is a one-time download, and the list shows its size before you get it.</string>
+    <string name="apptour64__symbols_eyebrow">New: your own symbols</string>
+    <string name="apptour64__symbols_title">The symbols you use, where you want them</string>
+    <string name="apptour64__symbols_body">Under Keyboard › Custom symbols, both symbol pages become yours, in every language. Tap a key in the picture of the page, choose what it types and what its long press offers, and drag those into order. A palette has the symbols your keyboard does not have yet. Until you change a key the pages look exactly like the built-in ones, and a finished layout can be exported to share.</string>
+    <string name="apptour64__providers_eyebrow">Providers and offline models</string>
+    <string name="apptour64__providers_title">New providers, and a better offline model</string>
+    <string name="apptour64__providers_body" comment="Parakeet Ultra and Parakeet TDT 0.6B v3 are model names and stay as they are">xAI’s Grok now transcribes as well, as a file and live, with the same key that rewords. Scaleway and OVHcloud keep audio and text inside the EU. Offline, Parakeet Ultra replaces Parakeet TDT 0.6B v3: the same 670 MB and the same 25 languages, with 29 % fewer errors in German. If you use v3, download Ultra in the list of on-device models and delete the old one — v3 keeps working until you do. And the providers list now shows only the ones you use; all the others are under “Add a provider”, with a search.</string>
+    <string name="apptour64__command_eyebrow">New: command word</string>
+    <string name="apptour64__command_title">Say the word, and the dictation becomes an instruction</string>
+    <string name="apptour64__command_body">Choose a word under Rewording — “Jarvis”, say. A dictation that starts with it runs as a live prompt: on the selected text, or as a question when nothing is selected. Only the first word counts, so a sentence that merely mentions it is written as usual. Automatic prompts also work as intended now: they always get the dictation they run on, and one that is only [text in brackets] is added to the end as written instead of going to the model.</string>
+    <string name="apptour64__privacy_eyebrow">Privacy and security</string>
+    <string name="apptour64__privacy_title">The whole app, checked</string>
+    <string name="apptour64__privacy_body">Every part of Dictate was reviewed for privacy and security, and what turned up is fixed. A dictation into a password or PIN field stays out of the history, now also through the floating button. Android’s cloud backup only takes your API keys end-to-end encrypted. And “Trust user certificates” is now set per provider account rather than for all of them at once.</string>
+    <string name="apptour64__more_eyebrow">Also</string>
+    <string name="apptour64__more_title">Everything else in 6.4</string>
+    <string name="apptour64__more_body">The smaller changes, for anyone who wants the details. Skip ahead if you don’t.</string>
+    <string name="apptour64__more_typing" comment="Heading of a group of small changes on the what\'s-new page">Typing</string>
+    <string name="apptour64__more_typing_slips">Suggestions read slips: a letter on the wrong key, two swapped, a slip in a half-typed word. The word you meant shows up far more often, and every key press is quicker.</string>
+    <string name="apptour64__more_typing_autocorrect">With auto-correct off, fixes still appear in the strip. The switch only decides whether Space swaps the word.</string>
+    <string name="apptour64__more_typing_glide">Glide typing finds words that start or end on an accented letter — in Hungarian, Russian, Finnish, Polish, Turkish and more.</string>
+    <string name="apptour64__more_typing_swipe">A sideways swipe over the letters no longer switches the language, which mostly happened by accident. The globe key still does, and Gestures brings the swipe back.</string>
+    <string name="apptour64__more_typing_punctuation">A punctuation mark right after an auto-correction takes its space, and a glide along the space bar stays on its line.</string>
+    <string name="apptour64__more_typing_calculator">The calculator answers before the “=”, and a tap on the answer completes the line.</string>
+    <string name="apptour64__more_typing_size">The keyboard remembers its size for each language.</string>
+    <string name="apptour64__more_typing_languages">Afrikaans is a full keyboard language. A new layout only needs its language picked — the other fields fill themselves in.</string>
+    <string name="apptour64__more_dictation" comment="Heading of a group of small changes on the what\'s-new page">Dictation</string>
+    <string name="apptour64__more_dictation_stop">Stopping a dictation that is still waiting for the server keeps the recording, ready to send again.</string>
+    <string name="apptour64__more_dictation_timeout">A connection that stalls gives up after one timeout instead of four, and a request the provider refused is not sent again.</string>
+    <string name="apptour64__more_dictation_live">A word you delete during a live dictation stays deleted, and two dictations in a row get a space between them.</string>
+    <string name="apptour64__more_dictation_hold">Holding the mic to talk: a slow tap stays a tap, and a hold shorter than a second is discarded.</string>
+    <string name="apptour64__more_dictation_talkback">TalkBack can find and press the mic, and says what the dictation is doing.</string>
+    <string name="apptour64__more_clipboard" comment="Heading of a group of small changes on the what\'s-new page">Clipboard and emoji</string>
+    <string name="apptour64__more_clipboard_pins">Pinned clips now sit at the bottom, with tabs to jump between the groups. “Pinned items on top” brings the old order back.</string>
+    <string name="apptour64__more_clipboard_chips">The link, email and number chips beside a copied text can be switched off.</string>
+    <string name="apptour64__more_clipboard_emoji">The emoji row scrolls and answers a long press, and the emoji search shows two rows.</string>
+    <string name="apptour64__more_elsewhere" comment="Heading of a group of small changes on the what\'s-new page">Floating button and watch</string>
+    <string name="apptour64__more_elsewhere_bubble">The floating button can wait for a keyboard before it appears, and writes into the web field you tapped.</string>
+    <string name="apptour64__more_elsewhere_watch">On the watch, a dictation finishes the way its field asks — send, search or a check mark — with auto-send if you want it, and the wait shows its seconds.</string>
+    <string name="apptour64__outro_eyebrow">That is 6.4</string>
+    <string name="apptour64__outro_title">More on the phone, more your own</string>
+    <string name="apptour64__outro_body">Translation and the new offline model work without a connection, and everything else still runs the way you set it up — your own key, your own server, or a model on the device. You can revisit any tour under Settings › About.</string>
+    <string name="apptour65__intro_eyebrow">Dictate 6.5</string>
+    <string name="apptour65__intro_title">Fewer mistakes offline, and a plan B for your provider</string>
+    <string name="apptour65__intro_body">Fluid Speech Pro makes fewer mistakes on the phone itself. When your provider can’t be reached, another one takes over. The floating button handles long dictations, the providers bring newer models, and your custom words now reach all of them.</string>
+    <string name="apptour65__pro_eyebrow">New offline model</string>
+    <string name="apptour65__pro_title" comment="Fluid Speech Pro is a model name and stays as it is">Fluid Speech Pro: fewer mistakes, right on the phone</string>
+    <string name="apptour65__pro_body" comment="Fluid Speech Pro and Parakeet Ultra are model names and stay as they are">Fluid Speech Pro is a new on-device model for 25 European languages. It makes about a fifth fewer mistakes than Parakeet Ultra — in German 4.7 words in a hundred instead of 5.7 — and is barely slower. Download it in the list of on-device models (729 MB). Ultra stays and keeps working; delete it once you have switched if you want the space back.</string>
+    <string name="apptour65__fallback_eyebrow">New: fallback</string>
+    <string name="apptour65__fallback_title">When your provider can’t be reached, another one takes over</string>
+    <string name="apptour65__fallback_body">Under AI providers › Transcription, choose a second provider as the fallback. If your main one can’t be reached — you are offline, or the server at home is down — the fallback takes the dictation within seconds, and a detour icon in the Smartbar shows it. A provider that answers slowly or with an error keeps the dictation, so nothing is paid for twice. With On-device as the fallback, you can even dictate where there is no signal at all.</string>
+    <string name="apptour65__floating_eyebrow">Floating button</string>
+    <string name="apptour65__floating_title">Long dictations from the floating button</string>
+    <string name="apptour65__floating_body">With long-form dictation on, the floating button gets Next beside it: each part is transcribed while you keep talking, the caption beside the button shows it, and the whole text goes into the field when you stop. The button can pause too, and you pick its extra buttons in one list. Holding it opens a menu that also switches the transcription language.</string>
+    <string name="apptour65__providers_eyebrow">Providers</string>
+    <string name="apptour65__providers_title">Newer models, and your custom words everywhere</string>
+    <string name="apptour65__providers_body" comment="Scribe v3 and dictation are model names and stay as they are">ElevenLabs now transcribes with Scribe v3, which ElevenLabs says makes 27 % fewer errors at the same price; accounts that chose v2 keep it. AssemblyAI offers the model “dictation”: cleaned-up text in under a second, without fillers and false starts, at about three times the price. And your custom words reach every provider in the field it has for them, real-time transcription included. Deepgram, AssemblyAI and ElevenLabs charge a little extra for them.</string>
+    <string name="apptour65__more_title">Everything else in 6.5</string>
+    <string name="apptour65__more_dictation_midsentence">A dictation into the middle of a sentence starts with a small letter and leaves its full stop off, and names keep their capital.</string>
+    <string name="apptour65__more_dictation_fullstop">New switch under Output: leave off the full stop when a dictation is a single sentence.</string>
+    <string name="apptour65__more_dictation_ondevice">On-device transcription loads its model while you are still speaking, so the text comes sooner after you stop.</string>
+    <string name="apptour65__more_dictation_share">A recording shared to Dictate gets its own language choice, remembered for next time.</string>
+    <string name="apptour65__more_dictation_voiceinput">As Android’s voice input, Dictate is found on phones in any language, answers every app that asks, and stays clear of a button navigation bar.</string>
+    <string name="apptour65__more_providers" comment="Heading of a group of small changes on the what\'s-new page">Providers</string>
+    <string name="apptour65__more_providers_reasoning">Reasoning effort is now set in each provider, offering only the values its model accepts. A choice you had made moves to the nearest one.</string>
+    <string name="apptour65__more_providers_luna" comment="GPT-6 Luna and GPT-4 are model names">OpenAI rewords with GPT-6 Luna by default, as OpenAI switches the GPT-4 models off in January.</string>
+    <string name="apptour65__more_providers_gemini">Gemini’s real-time transcription no longer repeats earlier text after a pause, and carries out instructions you speak, such as “make it more formal”.</string>
+    <string name="apptour65__more_providers_thinking">Gemini’s chat models can transcribe at a thinking level you choose.</string>
+    <string name="apptour65__more_providers_models" comment="Universal-3.5 Pro and stt-async-v6 are model names">AssemblyAI now uses Universal-3.5 Pro by default, and Soniox stt-async-v6.</string>
+    <string name="apptour65__more_providers_azure">Azure writes swear words as spoken instead of as asterisks.</string>
+    <string name="apptour65__more_providers_network" comment="Cloudflare Access is a product name">The proxy also carries real-time transcription and the model lists, and a provider account can present a client certificate, for servers behind Cloudflare Access.</string>
+    <string name="apptour65__more_providers_ownserver">Prompts and shared recordings work with a server of your own that needs no key.</string>
+    <string name="apptour65__more_prompts" comment="Heading of a group of small changes on the what\'s-new page">Prompts</string>
+    <string name="apptour65__more_prompts_instruction">Auto-formatting follows the rewording instruction you wrote.</string>
+    <string name="apptour65__more_prompts_question">A prompt works on a dictated question instead of answering it.</string>
+    <string name="apptour65__more_prompts_field">A prompt with nothing selected works on the whole field, and says so when an app won’t hand the field over.</string>
+    <string name="apptour65__more_typing_polish">Polish suggestions put back the letters people leave off: ą, ć, ę, ł, ń, ó, ś, ź, ż.</string>
+    <string name="apptour65__more_typing_addresses">Email addresses and names with dots appear in the strip, just as you type them.</string>
+    <string name="apptour65__more_typing_inside">A suggestion picked with the cursor inside a word replaces the whole word.</string>
+    <string name="apptour65__more_typing_enter">A long press on Enter sends a real Enter key, for terminals.</string>
+    <string name="apptour65__more_settings" comment="Heading of a group of small changes on the what\'s-new page">Backups and settings</string>
+    <string name="apptour65__more_settings_backup">A backup can include your API keys, locked with a password. Restoring merges without doubling anything and erases only what you ticked.</string>
+    <string name="apptour65__more_settings_prompts">Saved prompts move with Android’s own backup and phone-to-phone transfer.</string>
+    <string name="apptour65__more_settings_help">A Help row on the settings home screen opens the new user guide.</string>
+    <string name="apptour65__more_settings_chinese">Dictate is now available in Traditional Chinese (Taiwan), thanks to a contributor.</string>
+    <string name="apptour65__sayova_eyebrow">From the developer of Dictate</string>
+    <string name="apptour65__sayova_title" comment="SayOVA is an app name and stays as it is">SayOVA: an AI assistant on your watch</string>
+    <string name="apptour65__sayova_body" comment="SayOVA is an app name; Wear OS, Google Gemini and OpenAI are product names">Talk to Google Gemini or OpenAI straight from your Wear OS watch: speak naturally, interrupt whenever you like, and read along as it answers. SayOVA interprets between 21 languages, sets timers, saves notes and prepares messages on your phone. Like Dictate, it runs on your own API key, without an account.</string>
+    <string name="apptour65__outro_eyebrow">That is 6.5</string>
+    <string name="apptour65__outro_title">Steadier, wherever you dictate</string>
+    <string name="apptour65__outro_body">Fluid Speech Pro works without a connection, the fallback steps in when your server is away, and everything still runs the way you set it up — your own key, your own server, or a model on the device. You can revisit any tour under Settings › About.</string>
     <string name="about__website__title" comment="Preference title linking to the marketing website">Website</string>
     <string name="about__repository__title" comment="Preference title">Repository (GitHub)</string>
     <string name="about__repository__summary" comment="Preference summary">Source code, discussions, issues and info</string>
@@ -1153,18 +1290,15 @@
     <string name="setup__nav_next" comment="Setup wizard: go to the next, already-reached step">Next</string>
 
     <string name="setup__enable_ime__title">Enable {app_name}</string>
-    <string name="setup__enable_ime__description">Android requires that every custom keyboard is separately enabled before you can use it. Open the System <i>Language &amp; Input</i> Settings, there enable "{app_name}".</string>
+    <string name="setup__enable_ime__description">Android requires that every custom keyboard is separately enabled before you can use it. Open the System <i>Language &amp; Input</i> Settings, there enable “{app_name}”.</string>
     <string name="setup__enable_ime__open_settings_btn">Open System Settings</string>
 
     <string name="setup__select_ime__title">Select {app_name}</string>
     <string name="setup__select_ime__description">{app_name} is now enabled in your system. To actively use it, switch to {app_name} by selecting it in the input selector dialog!</string>
     <string name="setup__select_ime__switch_keyboard_btn">Switch Keyboard</string>
 
-    <string name="setup__grant_notification_permission__title">Permit Crash Report Notifications</string>
-    <string name="setup__grant_notification_permission__description">As of Android 13+, apps must ask for permission to
-        send notifications. In Dictate Keyboard, this is only used to open a crash report screen in the event of a crash.
-        This permission can be changed at any time in the system settings.
-    </string>
+    <string name="setup__grant_notification_permission__title">Allow notifications</string>
+    <string name="setup__grant_notification_permission__description">As of Android 13, apps must ask before they show notifications. Dictate Keyboard shows one while the floating button records, while a speech model downloads and while your watch dictates through the phone, and it opens a crash report if the app crashes. You can change this at any time in the system settings.</string>
     <string name="setup__grant_notification_permission__btn">Grant Permission</string>
 
     <!-- Setup: connect an AI provider (Dictate onboarding for non-technical users) -->
@@ -1241,6 +1375,13 @@
     <string name="backup_and_restore__back_up__credentials_warning">This archive contains your API keys and passwords in plain text, along with your Dictate Cloud credit — anyone you give it to can dictate at your expense. Do not pass it on, and if you already have, change the key at your provider. Whatever else is ticked below travels with it, including your transcription history and your clipboard.</string>
     <string name="backup_and_restore__back_up__credentials_excluded_note">This archive carries no API keys, passwords or Dictate Cloud credit, so it can be passed on — but it will not restore yours either. Whatever else is ticked below is still in it, including your transcription history and your clipboard.</string>
     <string name="backup_and_restore__back_up__personal_content_note">This archive carries no API keys or passwords, but it does carry what is ticked below — your transcription history with any kept recordings, your clipboard, your prompts and the words the keyboard has learned from you.</string>
+    <string name="backup_and_restore__back_up__encrypted_note">This archive is encrypted with your password, and everything ticked below can only be restored with it. If you forget the password, nobody can restore this backup — not even you.</string>
+    <string name="backup_and_restore__back_up__password">Password protection</string>
+    <string name="backup_and_restore__back_up__password_enabled">Encrypt with a password</string>
+    <string name="backup_and_restore__back_up__password_too_short">At least {count} characters</string>
+    <string name="backup_and_restore__back_up__password_mismatch">The passwords do not match</string>
+    <string name="backup_and_restore__password">Password</string>
+    <string name="backup_and_restore__password_repeat">Repeat password</string>
     <string name="backup_and_restore__back_up__files_dictate_prompts">Saved rewording prompts</string>
     <string name="backup_and_restore__back_up__files_personal_dictionary">Personal dictionary and learned words</string>
     <string name="backup_and_restore__back_up__files_ime_keyboard">Keyboard extensions</string>
@@ -1259,6 +1400,10 @@
     <string name="backup_and_restore__restore__metadata_warn_different_version">This backup archive was generated in another version than current, which is generally supported. Be aware though that minor issues can occur or some preferences may not get transferred properly due to feature differences.</string>
     <string name="backup_and_restore__restore__metadata_warn_different_vendor">This backup archive was generated in a third-party app, which is generally not supported. Data losses may occur, restore at your own risk!</string>
     <string name="backup_and_restore__restore__metadata_note_no_credentials">This backup archive contains no API keys or passwords. Everything else is restored. Merging keeps the keys already on this device; erasing removes them — including a Dictate Cloud recovery code, which cannot be typed back in.</string>
+    <string name="backup_and_restore__restore__encrypted">This backup archive is protected with a password. Enter it to see what the archive contains.</string>
+    <string name="backup_and_restore__restore__unlock">Unlock</string>
+    <string name="backup_and_restore__restore__wrong_password">Wrong password</string>
+    <string name="backup_and_restore__restore__encrypted_unreadable">This archive cannot be opened. It is damaged, or it was made by a newer version of Dictate.</string>
     <string name="backup_and_restore__restore__metadata_error_invalid_metadata">This backup archive contains invalid metadata. Either it has been corrupted or poorly modified. Restoring from this archive is not possible, please select another one.</string>
     <string name="backup_and_restore__restore__metadata_error_nothing_to_restore">This backup archive does not contain any files to restore, please select another one.</string>
     <string name="backup_and_restore__restore__mode">Restore mode</string>
@@ -1311,6 +1456,7 @@
     <string name="clip__paste_item">Paste</string>
     <string name="clip__back_to_text_input">Back to text input</string>
     <string name="clip__cant_paste">This app doesn\'t allow pasting this content.</string>
+    <string name="clip__media_copied_to_clipboard" comment="Toast when the app refuses an image or video from the clipboard history and it is copied to the system clipboard instead. What to do comes first: a toast shows two lines, so whatever does not fit is cut off at the end">Copied — long-press to paste. This app takes no images from the keyboard.</string>
     <string name="clipboard__cleared_primary_clip">Cleared primary clip</string>
     <string name="clipboard__cleared_history">Cleared history</string>
     <string name="clipboard__cleared_full_history">Cleared full history</string>
@@ -1419,7 +1565,7 @@
     <string name="ext__meta__title">Title</string>
     <string name="ext__meta__version">Version</string>
     <string name="ext__error__not_found_title">Extension not found</string>
-    <string name="ext__error__not_found_description">No extension with ID "{id}" could be found.</string>
+    <string name="ext__error__not_found_description">No extension with ID “{id}” could be found.</string>
     <string name="ext__editor__title_create_any">Create extension</string>
     <string name="ext__editor__title_create_keyboard">Create keyboard extension</string>
     <string name="ext__editor__title_create_theme">Create theme extension</string>
@@ -1484,7 +1630,7 @@
     <string name="ext__addon_management_box__managing_placeholder">Managing {extensions}</string>
     <string name="ext__addon_management_box__addon_manager_info">All tasks related to importing, exporting, creating, customizing, and removing extensions can be handled through the centralized addon manager.</string>
     <string name="ext__addon_management_box__go_to_page">Go to {ext_home_title}</string>
-    <string name="ext__home__info">You can download and install extensions from the Dictate Keyboard Addons Store or import any extension file you have downloaded from the internet.</string>
+    <string name="ext__home__info">Extensions add themes, keyboard layouts and language packs. Import an extension file to add one; the ones you have are listed below.</string>
     <string name="ext__home__visit_store">Visit Addons Store</string>
     <string name="ext__home__manage_extensions">Manage installed extensions</string>
     <string name="ext__list__view_details">View details</string>
@@ -1845,12 +1991,7 @@
     <string name="dictate__floating_button_remember_position_title" comment="Toggle: remember the floating button position per app">Remember position per app</string>
     <string name="dictate__floating_button_remember_position_summary_on" comment="Summary when per-app position memory is on">Each app keeps its own button position.</string>
     <string name="dictate__floating_button_remember_position_summary_off" comment="Summary when per-app position memory is off">One shared position for all apps.</string>
-    <string name="dictate__floating_button_haptic_title" comment="Toggle: vibrate when the floating button is tapped">Vibrate on tap</string>
-    <string name="dictate__floating_button_haptic_summary_on" comment="Summary when tap vibration is on">A short buzz when you tap the button.</string>
-    <string name="dictate__floating_button_haptic_summary_off" comment="Summary when tap vibration is off">No vibration on tap.</string>
-    <string name="dictate__floating_button_undo_title" comment="Toggle: show an undo button on the floating button to revert the last dictation">Undo button</string>
-    <string name="dictate__floating_button_undo_summary_on" comment="Summary when the floating undo button is enabled">After a dictation, an undo button appears next to the button to remove the inserted text in one tap.</string>
-    <string name="dictate__floating_button_undo_summary_off" comment="Summary when the floating undo button is disabled">No undo button shown.</string>
+    <string name="dictate__floating_button_side_buttons_title" comment="Setting and dialog title: which small buttons appear beside the floating button (cancel, pause, undo), ticked in a dialog">Extra buttons</string>
     <string name="dictate__floating_button_undo_failed" comment="Toast when the undo button could not remove the last text (field changed)">Couldn\'t undo — the text may have changed.</string>
     <string name="dictate__floating_button_copy_to_clipboard_title" comment="Toggle: copy every floating-button dictation to the clipboard">Copy every dictation to clipboard</string>
     <string name="dictate__floating_button_copy_to_clipboard_summary_on" comment="Summary when copy-every-dictation is enabled">Each dictation is also copied to the clipboard, so you can paste it manually if inserting ever fails. May show a clipboard notice on some phones.</string>
@@ -1935,9 +2076,11 @@
     <string name="dictate__voice_input_hint" comment="Subtle hint under the orb in the voice-input UI (issue #67)">Tap to send</string>
     <string name="dictate__voice_ime_label" comment="Name of the Dictate voice input method shown in system keyboard settings (issue #67)">Dictate voice input</string>
     <string name="dictate__error_no_api_key" comment="Error when no API key is configured">No API key set – configure it in the Dictate settings.</string>
+    <string name="dictate__error_no_rewording_model" comment="Error when a rewording is asked for but the rewording provider has no model chosen and no default of its own. %1$s is the provider's name, e.g. Mistral AI or Ollama.">Choose a rewording model for %1$s</string>
     <string name="dictate__error_transcription_failed" comment="Generic transcription failure">Transcription failed.</string>
     <string name="dictate__error_unknown" comment="Unknown transcription error">Unknown error during transcription.</string>
     <string name="dictate__error_rewording_failed" comment="Generic rewording (GPT) failure">Rewording failed.</string>
+    <string name="dictate__error_prompt_field_unreadable" comment="Short error: a prompt was tapped with nothing selected, so it works on the whole text field, but the app did not hand over all of its text. Nothing was sent. Selecting the text by hand and tapping the prompt again works. One line on the keyboard, so keep it short.">Couldn’t read the whole text – select it first</string>
     <string name="dictate__error_rewording_default_model" comment="Rewording error detail: the failing model was the built-in default of the provider preset, because the user never chose one">%1$s is %2$s\'s built-in default model, not one you picked. Choose a rewording model under AI providers.</string>
     <string name="dictate__notice_rewording_failed" comment="Neutral notice (not a failure) shown after the raw transcript was inserted because the rewording step failed. The text is safely in the field – this only says why it was not polished. One line on the keyboard, so keep it short.">Rewording failed – raw text inserted</string>
     <string name="dictate__error_overlay_insert_clipboard" comment="Floating-button error: the app's text field didn't accept the dictation, so it was put on the clipboard to paste manually">This app wouldn\'t take the text. It\'s on your clipboard — long-press the field and paste.</string>
@@ -1953,7 +2096,7 @@
     <string name="dictate__error_network" comment="Short error: no network connection reached the provider">No internet connection</string>
     <string name="dictate__error_server" comment="Short error: the provider returned a 5xx server error">Provider unavailable – try again</string>
     <string name="dictate__error_try_on_device" comment="Short error replacing the timeout/no-connection headline when the recording never reached the provider and on-device transcription is not set up yet. Keep it short – it has one line on the keyboard.">No connection – try on-device</string>
-    <string name="dictate__error_try_on_device_detail" comment="Longer explanation in the error details popup, shown under the raw provider error. Match the wording of the settings screens: 'AI providers' and 'Offline fallback'.">On-device transcription needs no connection at all — useful where a provider is blocked as well as where there is no signal. Set it up under AI providers, then turn on Offline fallback so it takes over by itself.</string>
+    <string name="dictate__error_try_on_device_detail" comment="Longer explanation in the error details popup, shown under the raw provider error. Match the wording of the settings screens: 'AI providers' and 'Fallback'.">On-device transcription needs no connection at all — useful where a provider is blocked as well as where there is no signal. Set it up under AI providers, then pick it as Fallback so it takes over by itself.</string>
     <string name="dictate__action_settings" comment="Button on a fixable error that opens the Dictate provider settings">Open settings</string>
     <string name="dictate__action_error_details" comment="Accessibility label: tapping the error shows the full provider error text">Show error details</string>
     <string name="dictate__error_details_title" comment="Title of the popup that shows the full provider error text">Error details</string>
@@ -1975,7 +2118,9 @@
     <string name="dictate__audio_saved" comment="Toast after saving a failed recording; %s is the file name">Audio saved to Downloads/Dictate: %s</string>
     <string name="dictate__audio_save_failed" comment="Toast when saving a failed recording did not work">Couldn\'t save the audio</string>
     <string name="dictate__action_dismiss" comment="Content description for the button that dismisses the resend error">Dismiss</string>
-    <string name="dictate__interrupted_recording" comment="Smartbar chip shown when the keyboard was closed mid-recording; {time} is the captured length like 0:42. Kept short for the single-line Smartbar.">Interrupted ({time})</string>
+    <string name="dictate__interrupted_recording" comment="Smartbar chip shown when the keyboard was closed mid-recording; {time} is the captured length like 0:42. Kept short: the Smartbar has room for two short lines at most.">Interrupted ({time})</string>
+    <string name="dictate__transcription_stopped" comment="Smartbar chip after the user stopped a transcription that was still waiting for the server (#437). The recording is kept and the chip has buttons to send it again or drop it. Also read out in a toast from the floating button, followed by ' — tap to retry'. Kept short: the Smartbar has room for two short lines at most.">Stopped, recording kept</string>
+    <string name="dictate__transcription_stopped_in_history" comment="Short notice after the user stopped a transcription while the resend button is switched off, when the recording is in the dictation history (#437). 'History' is the name of the history screen. Kept short: the Smartbar has room for two short lines at most.">Stopped, recording in History</string>
     <string name="dictate__action_continue_recording" comment="Content description for the button that resumes recording on top of an interrupted recording">Continue recording</string>
     <string name="dictate__a11y_mic_hold_local" comment="Spoken by a screen reader as the long-press action of the Smartbar mic while a recording or a cloud transcription is running: it transcribes this recording with the on-device model instead">Transcribe on this device</string>
     <string name="smartbar__a11y_show_actions" comment="Spoken by a screen reader for the arrow at the edge of the Smartbar while it shows word suggestions: tapping it shows the action buttons instead">Show actions</string>
@@ -1984,19 +2129,36 @@
     <string name="smartbar__a11y_hide_more_actions" comment="Spoken by a screen reader for the Smartbar toggle while the second row of action buttons is open: tapping it closes that row">Hide more actions</string>
     <string name="dictate__action_yes" comment="Content description for the accept button of the rate/donate nudge">Yes</string>
     <string name="dictate__action_no" comment="Content description for the decline button of the rate/donate nudge">No, thanks</string>
-    <string name="dictate__promo_rate_message" comment="Smartbar nudge asking the user to rate the app after enough usage. Kept short to fit the single-line Smartbar.">Enjoying Dictate?</string>
-    <string name="dictate__promo_donate_message" comment="Smartbar nudge asking the user to donate after enough usage. Kept short to fit the single-line Smartbar.">Support Dictate?</string>
+    <string name="dictate__promo_rate_message" comment="Smartbar nudge asking the user to rate the app after enough usage. Kept short: the Smartbar has room for two short lines at most.">Enjoying Dictate?</string>
+    <string name="dictate__promo_donate_message" comment="Smartbar nudge asking the user to donate after enough usage. Kept short: the Smartbar has room for two short lines at most.">Support Dictate?</string>
     <string name="dictate__promo_rate_action" comment="Label of the accent pill button that opens the Play Store to rate the app">Rate</string>
     <string name="dictate__promo_donate_action" comment="Label of the accent pill button that opens PayPal to donate">Donate</string>
-    <string name="dictate__promo_changelog_message" comment="Smartbar nudge shown after an app update. Kept short to fit the single-line Smartbar.">Dictate was updated</string>
-    <string name="dictate__promo_changelog_action" comment="Short label of the accent pill button that opens the app's What's new changelog dialog. Must stay short to fit the single-line Smartbar.">Details</string>
-    <string name="dictate__promo_floating_button_message" comment="Smartbar spotlight message introducing the floating dictation button. Keep short for one line.">New: dictate in any app</string>
-    <string name="dictate__promo_floating_button_action" comment="Short label of the accent pill button that opens the floating-button settings. Must stay short to fit the single-line Smartbar.">Try it</string>
-    <string name="dictate__promo_milestone_time" comment="Smartbar milestone nudge for saved time; %s is a duration. Keep short (single line).">Saved %s with Dictate! 🎉</string>
-    <string name="dictate__promo_milestone_count" comment="Smartbar milestone nudge for dictation count; %s is a number. Keep short (single line).">%s dictations with Dictate! 🎉</string>
-    <string name="dictate__promo_milestone_action" comment="Short label of the accent pill that opens the statistics screen. Must stay short to fit the single-line Smartbar.">Stats</string>
+    <string name="dictate__promo_changelog_message" comment="Smartbar nudge shown after an app update. Kept short: the Smartbar has room for two short lines at most.">Dictate was updated</string>
+    <string name="dictate__promo_changelog_action" comment="Short label of the accent pill button that opens the app's What's new changelog dialog. Must stay short: it sits on one line beside the message.">Details</string>
+    <string name="dictate__promo_milestone_time" comment="Smartbar milestone nudge for saved time; %s is a duration. Keep short (two short lines at most).">Saved %s with Dictate! 🎉</string>
+    <string name="dictate__promo_milestone_count" comment="Smartbar milestone nudge for dictation count; %s is a number. Keep short (two short lines at most).">%s dictations with Dictate! 🎉</string>
+    <string name="dictate__promo_milestone_action" comment="Short label of the accent pill that opens the statistics screen. Must stay short: it sits on one line beside the message.">Stats</string>
     <string name="dictate__promo_low_credit_message" comment="Smartbar nudge shown once when Dictate Cloud credit is nearly used up">Credit almost gone.</string>
-    <string name="dictate__promo_low_credit_action" comment="Short label of the accent pill that opens Dictate Cloud. Must stay short to fit the single-line Smartbar.">Top up</string>
+    <string name="dictate__promo_low_credit_action" comment="Short label of the accent pill that opens Dictate Cloud. Must stay short: it sits on one line beside the message.">Top up</string>
+    <string name="dictate__promo_sayova_message" comment="Smartbar nudge shown once, a few days after the update, about SayOVA, the developer's AI voice assistant for Wear OS watches. Keep short: the Smartbar has room for two short lines at most.">New app: AI on your watch</string>
+    <string name="dictate__promo_sayova_action" comment="Short label of the accent pill that opens the More apps page. Must stay short: it sits on one line beside the message.">Discover</string>
+    <string name="about__more_apps__title" comment="Preference under About, and the title of the page presenting the developer's other apps">More apps</string>
+    <string name="about__more_apps__summary" comment="Summary of the More apps preference under About; SayOVA and TunerToGo are app names">SayOVA and TunerToGo for your watch</string>
+    <string name="about__more_apps__tunertogo_tagline" comment="One line under the name TunerToGo on the More apps page">Instrument tuner for Wear OS</string>
+    <string name="about__more_apps__tunertogo_description" comment="Paragraph describing TunerToGo on the More apps page">A precise tuner that is always on your wrist, ready the moment you pick up your instrument.</string>
+    <string name="about__more_apps__tunertogo_feature_instruments" comment="TunerToGo feature bullet on the More apps page">Guitar, bass, ukulele, violin and more, with automatic string detection</string>
+    <string name="about__more_apps__tunertogo_feature_chromatic" comment="TunerToGo feature bullet on the More apps page">Chromatic mode for every other instrument and for your voice</string>
+    <string name="about__more_apps__tunertogo_feature_vibration" comment="TunerToGo feature bullet on the More apps page; pegs are the tuning pegs of a string instrument">A short vibration when a string is in tune, so your eyes stay on the pegs</string>
+    <string name="about__more_apps__tunertogo_feature_privacy" comment="TunerToGo feature bullet on the More apps page">No internet access, no ads: the sound is analysed on the watch and never stored</string>
+    <string name="about__more_apps__tunertogo_requirements" comment="Small print under the TunerToGo features on the More apps page">Needs a watch with Wear OS 3 or newer and a microphone. Works without a phone app.</string>
+    <string name="about__more_apps__intro" comment="First line of the More apps page, above the app cards">Also by DevEmperor, the developer of Dictate:</string>
+    <string name="about__more_apps__sayova_tagline" comment="One line under the name SayOVA on the More apps page">AI voice assistant for Wear OS</string>
+    <string name="about__more_apps__sayova_description" comment="Paragraph describing SayOVA on the More apps page">Talk to Google Gemini or OpenAI right from your watch: speak naturally, interrupt whenever you like, and read the answer along while you hear it.</string>
+    <string name="about__more_apps__sayova_feature_interpreter" comment="SayOVA feature bullet on the More apps page">Interpreter between 21 languages, both sides shown as text</string>
+    <string name="about__more_apps__sayova_feature_tasks" comment="SayOVA feature bullet on the More apps page">Sets timers and alarms, saves notes and searches the web</string>
+    <string name="about__more_apps__sayova_feature_phone" comment="SayOVA feature bullet on the More apps page: it prepares these in the phone's apps, the user sends them">Prepares messages, appointments and routes on your phone, ready for you to send</string>
+    <string name="about__more_apps__sayova_feature_privacy" comment="SayOVA feature bullet on the More apps page">Your own API key: no account, no tracking, open source</string>
+    <string name="about__more_apps__sayova_requirements" comment="Small print under the SayOVA features on the More apps page">Needs a watch with Wear OS 3 or newer and a microphone, plus an API key from Google Gemini or OpenAI. Your provider bills the usage.</string>
 
     <!-- Dictate settings screen -->
     <string name="dictate__title" comment="Title of the Dictate settings screen and home tile">Dictate</string>
@@ -2009,6 +2171,7 @@
     <string name="dictate__api_key_not_set" comment="Summary shown when no API key is set">Not set – tap to configure</string>
     <string name="dictate__model_title" comment="Label for the transcription model field">Transcription model</string>
     <string name="dictate__model_placeholder" comment="Placeholder hint for the model field">leave empty for provider default</string>
+    <string name="dictate__model_placeholder_required" comment="Placeholder hint for the rewording model field of a provider that has no default model, so one must be chosen">required: pick or type a model</string>
     <string name="dictate__model_default_summary" comment="Summary shown when no model override is set">Provider default</string>
     <string name="dictate__custom_server_title" comment="Group title for custom server settings">Custom server</string>
     <string name="dictate__base_url_title" comment="Label for the custom server base URL field">Base URL</string>
@@ -2019,6 +2182,7 @@
 
     <!-- Dictate AI providers manager -->
     <string name="dictate__providers_title" comment="Title of the AI providers manager screen and the row linking to it">AI providers</string>
+    <string name="dictate__base_url_cleartext_warning" comment="Warning under the base URL field when the address starts with http:// (not https). The API key and the audio are sent unencrypted.">Not encrypted: the API key and your recordings travel as plain text. Fine on your own network, but on any other Wi-Fi someone else could read them.</string>
     <string name="dictate__providers_summary" comment="Summary showing the active provider. {provider} is a provider name like OpenAI.">Active: {provider}</string>
     <string name="dictate__providers_summary_both" comment="Summary showing the active transcription and rewording providers when they differ. {transcription} and {rewording} are provider names like OpenAI.">Transcription: {transcription} · Rewording: {rewording}</string>
     <string name="dictate__providers_active_group" comment="Group title for the active-provider selectors">Active providers</string>
@@ -2048,11 +2212,13 @@
     <string name="dictate__providers_region_eu" comment="Name of the European Union data-residency region">European Union</string>
     <string name="dictate__providers_region_jp" comment="Name of the Japan data-residency region">Japan</string>
     <string name="dictate__providers_region_in" comment="Name of the India data-residency region">India</string>
+    <string name="dictate__providers_region_cn" comment="Name of the mainland China region (SiliconFlow’s .cn host, as opposed to its international one)">China (mainland)</string>
     <string name="dictate__providers_region_global" comment="Name of the worldwide (non-regional) endpoint">Worldwide</string>
     <string name="dictate__providers_custom_title" comment="Dialog title when editing a custom endpoint">Custom server</string>
     <string name="dictate__providers_get_key" comment="Accessibility label for the key icon beside the provider dialog title; it opens the provider's own page for creating an API key">Get an API key</string>
     <string name="dictate__providers_field_name" comment="Label for the custom endpoint display name field">Name</string>
     <string name="dictate__providers_field_transcription_model" comment="Label for the transcription model field in the provider editor">Transcription model</string>
+    <string name="dictate__providers_field_transcription_reasoning" comment="Label for how much the transcription model thinks before it writes, below the transcription model field (Gemini chat models, #477)">Transcription reasoning effort</string>
     <string name="dictate__providers_field_transcription_rewording_model" comment="Label for the model field when single-call is on, where one model does transcription and rewording">Transcription &amp; rewording model</string>
     <string name="dictate__providers_field_chat_model" comment="Label for the chat/rewording model field in the provider editor">Rewording model</string>
     <string name="dictate__providers_single_call_title" comment="Toggle: send audio directly to a multimodal chat model in one call">Single-call multimodal</string>
@@ -2061,9 +2227,15 @@
     <string name="dictate__providers_test" comment="Button that checks whether the provider accepts the entered API key and endpoint">Test connection</string>
     <string name="dictate__providers_test_transcribe" comment="Button that sends a short bundled speech sample through the selected transcription model">Test transcription</string>
     <string name="dictate__providers_check_no_key" comment="Shown when a test is started before an API key has been entered">Enter your API key first.</string>
-    <string name="dictate__providers_check_credentials_ok" comment="Successful connection test at a provider with a live model catalog. {count} is the number of models it returned.">Credentials verified · {count} models</string>
+    <plurals name="dictate__providers_check_credentials_ok" comment="Successful connection test at a provider with a live model catalog. {count} is the number of models it returned.">
+        <item quantity="one">Credentials verified · {count} model</item>
+        <item quantity="other">Credentials verified · {count} models</item>
+    </plurals>
     <string name="dictate__providers_check_credentials_ok_nocount" comment="Successful connection test at a provider whose model list ships with the app, so no model count was learned from the network">Credentials verified</string>
-    <string name="dictate__providers_check_endpoint_ok" comment="Successful connection test at a server that asks for no key at all, such as a local Ollama. {count} is the number of models it returned.">Server reached · {count} models</string>
+    <plurals name="dictate__providers_check_endpoint_ok" comment="Successful connection test at a server that asks for no key at all, such as a local Ollama. {count} is the number of models it returned.">
+        <item quantity="one">Server reached · {count} model</item>
+        <item quantity="other">Server reached · {count} models</item>
+    </plurals>
     <string name="dictate__providers_check_credentials_untested" comment="Second line after a successful connection test, saying what was not checked">Transcription not tested.</string>
     <string name="dictate__providers_check_transcription_ok" comment="Successful transcription test: the provider returned a transcript for the sample">Transcription verified</string>
     <string name="dictate__providers_check_transcription_text" comment="Second line after a successful transcription test, showing what came back. {text} is the transcript.">Came back as: “{text}”</string>
@@ -2071,6 +2243,14 @@
     <string name="dictate__providers_check_failed_connection" comment="Headline when the connection test failed">Connection test failed</string>
     <string name="dictate__providers_check_failed_transcription" comment="Headline when the transcription test failed">Transcription test failed</string>
     <string name="dictate__providers_check_err_auth" comment="What to do when the provider rejected the key">The key was rejected. Check it, and that the endpoint belongs to the same account.</string>
+    <string name="dictate__providers_check_err_model" comment="What to do when the key is valid but may not use the chosen model, e.g. an OpenAI project with a model allow-list">The key works, but may not use this model. Choose another model, or allow this one in the provider’s project settings.</string>
+    <string name="dictate__error_model_unavailable" comment="Short error: the key is valid but may not use the chosen model, or the model does not exist">Model not available for this key</string>
+    <string name="dictate__model_retiring_short" comment="Smartbar notice, shown once to whoever has this model chosen: the provider will switch the model off on that date. {provider} is a provider name such as OpenAI, {model} a model id such as gpt-5, {date} a short date. Keep short: two short lines at most.">{provider} switches off {model} on {date}</string>
+    <string name="dictate__model_retired_short" comment="Smartbar notice and short error once the date has passed: the provider has switched the chosen model off, so requests with it fail. {provider} is a provider name, {model} a model id. Keep short.">{provider} switched off {model}</string>
+    <string name="dictate__model_retiring_action" comment="Short label of the accent pill beside the switch-off notice; it opens the AI providers settings, where another model is chosen. Must stay short.">Change</string>
+    <string name="dictate__model_retiring_field" comment="Warning under the model field of a provider account when the chosen model will be switched off by the provider on that date. {provider} is a provider name, {date} a date.">{provider} switches this model off on {date}.</string>
+    <string name="dictate__model_retired_field" comment="Warning under the model field of a provider account when the provider has already switched the chosen model off. {provider} is a provider name, {date} a date.">{provider} switched this model off on {date}.</string>
+    <string name="dictate__model_replacement" comment="Second sentence of the switch-off warning: the model the provider itself recommends instead. {model} is a model id such as gpt-6.2-sol.">Recommended instead: {model}</string>
     <string name="dictate__providers_check_err_quota" comment="What to do when the key works but the account has nothing left to spend">The key works, but the account is out of quota or over a rate limit. Check your plan with the provider.</string>
     <string name="dictate__providers_check_err_network" comment="What to do when the server could not be reached at all">The server could not be reached. Check the address and your internet connection.</string>
     <string name="dictate__providers_check_err_timeout" comment="What to do when the provider did not answer in time">No answer in time. The provider may be busy — try again.</string>
@@ -2158,6 +2338,8 @@
     <string name="dictate__wear_auto_rewording_summary" comment="Short summary for the auto-rewording-on-watch toggle">Reword dictations made from the watch, like on the phone.</string>
     <string name="dictate__wear_standalone_title" comment="Title of the toggle that lets a paired Wear OS watch transcribe on its own">Sync key to watch</string>
     <string name="dictate__wear_standalone_summary" comment="Short summary for the Wear OS standalone transcription toggle">Send your API key to the watch so it can dictate without the phone nearby.</string>
+    <string name="dictate__wear_tether_notif_channel_name" comment="Notification channel name for the short notice shown while the phone transcribes a watch dictation">Watch dictation</string>
+    <string name="dictate__wear_tether_notif_title" comment="Silent notification shown for the few seconds the phone transcribes a dictation sent from the watch">Transcribing for your watch…</string>
 
     <!-- Dictate network proxy -->
     <string name="dictate__proxy_title" comment="Title of the proxy settings screen / row">Proxy</string>
@@ -2175,15 +2357,18 @@
     <string name="dictate__proxy_auth_group" comment="Group title for optional proxy authentication (HTTP only)">Authentication (optional)</string>
     <string name="dictate__proxy_username_title" comment="Label for the proxy username field">Username</string>
     <string name="dictate__proxy_password_title" comment="Label for the proxy password field">Password</string>
-    <string name="dictate__security_group" comment="Group title for connection security settings">Security</string>
     <string name="dictate__trust_user_certs_title" comment="Title of the setting to trust user-installed CA certificates">Trust user certificates</string>
     <string name="dictate__trust_user_certs_summary" comment="Summary explaining the user-installed CA trust setting">Trust CA certificates you installed, for self-hosted endpoints behind a private CA.</string>
+    <string name="dictate__client_cert_title" comment="Setting in a provider account: the client certificate (mutual TLS) it presents to a server that asks for one; tapping opens Android's certificate picker">Client certificate</string>
 
     <!-- Dictate model picker -->
     <string name="dictate__model_picker_title" comment="Title of the model picker dialog">Choose a model</string>
     <string name="dictate__model_picker_search" comment="Hint for the model search / free-text field">Search or type a model id</string>
     <string name="dictate__model_picker_loading" comment="Status while fetching the model catalog">Loading models…</string>
-    <string name="dictate__model_picker_count" comment="Status showing how many models match. {count} is a number.">{count} models</string>
+    <plurals name="dictate__model_picker_count" comment="Status showing how many models match. {count} is a number.">
+        <item quantity="one">{count} model</item>
+        <item quantity="other">{count} models</item>
+    </plurals>
     <string name="dictate__model_picker_refresh" comment="Button that fetches the live model catalog from the provider">Refresh</string>
     <string name="dictate__model_picker_use_custom" comment="Option to use the typed text as a model id. {model} is the typed text.">Use “{model}”</string>
 
@@ -2221,6 +2406,10 @@
     <string name="dictate__basic_keyboard_only" comment="Neutral notice when Basic voice typing is started from the floating button or another non-keyboard target">Basic voice typing writes directly into the field — it is available for the keyboard only. Switch the transcription provider to use the floating button.</string>
     <string name="dictate__basic_file_import_unsupported" comment="Error when file import runs while Basic voice typing is the active provider">Basic voice typing transcribes live speech from the microphone only. Choose an AI provider for file import.</string>
     <string name="dictate__local_fallback_summary" comment="Explains the offline fallback toggle">When offline, transcribe on-device with the downloaded model after the provider fails</string>
+    <string name="dictate__fallback_title" comment="Label of the drop-down under the provider list in the Transcription dialog (AI providers): the provider that takes over a dictation when the transcription provider cannot do it — the on-device engine or another set-up provider. Also the screen-reader name of the detour icon shown next to a fallback provider's name while it transcribes. Keep it short.">Fallback</string>
+    <string name="dictate__fallback_off" comment="The Fallback setting's value when no provider takes over">Off</string>
+    <string name="dictate__fallback_hint" comment="One line under the Fallback drop-down, saying when the chosen provider takes over. 'Reached' as in: no connection could be made at all; a provider that is merely slow keeps the dictation.">Takes over a dictation when the transcription provider can’t be reached.</string>
+    <string name="dictate__providers_transcription_with_fallback" comment="Summary of the Transcription row under AI providers when a fallback is set: {provider} is the transcription provider, {fallback} the one that takes over when it cannot be reached (e.g. 'Home server · Fallback: OpenRouter'). The word must match the Fallback label.">{provider} · Fallback: {fallback}</string>
 
     <!-- Dictate recording settings -->
     <string name="dictate__recording_group" comment="Group title for recording-related settings">Recording</string>
@@ -2265,6 +2454,10 @@
     <string name="dictate__paragraph_split_title" comment="Setting: break long plain transcripts into paragraphs at sentence boundaries (issue #225)">Break into paragraphs</string>
     <string name="dictate__paragraph_split_off" comment="Slider value label when paragraph splitting is off (0)">Off</string>
     <string name="dictate__paragraph_split_value" comment="Slider value label: after how many words a paragraph break may start. {n} is the word count">After {n} words</string>
+    <string name="dictate__drop_final_full_stop_title" comment="Setting: leave the full stop off the end of a dictation that is a single sentence (issue #468). Full stop = the sentence-ending period">Leave off the final full stop</string>
+    <string name="dictate__drop_final_full_stop_summary" comment="Summary for the final-full-stop setting: it only applies to a dictation of one sentence; with several sentences every punctuation mark stays">Only when a dictation is a single sentence; several sentences keep every mark</string>
+    <string name="dictate__seam_case_title" comment="Setting (issue #476): the first letter of a dictation is written small or as a capital to fit where it lands in the text — speech services capitalise every dictation as if it began a sentence">Match the first letter to the sentence</string>
+    <string name="dictate__seam_case_summary" comment="Summary for the first-letter setting: small when the dictation goes into the middle of a sentence, a capital after a sentence ends">Lower case in the middle of a sentence, a capital after its end</string>
 
     <string name="dictate__realtime_title" comment="Setting: real-time streaming transcription">Real-time transcription</string>
     <string name="dictate__realtime_summary" comment="Explanation shown inside the real-time transcription dialog">Transcribes while you speak instead of after you stop, for providers that support it</string>
@@ -2274,8 +2467,8 @@
     <string name="dictate__providers_field_realtime_model" comment="Label for the real-time streaming model picker">Real-time model</string>
     <string name="dictate__providers_custom_realtime" comment="Switch label: a self-hosted server that supports realtime streaming (#249)">Real-time streaming</string>
     <string name="dictate__providers_custom_realtime_summary" comment="Explains what the server must support for realtime streaming">This server speaks the OpenAI realtime protocol at /v1/realtime</string>
-    <string name="dictate__providers_custom_warm_up" comment="Switch label: ping a sleeping self-hosted server early so it can wake up (#189)">Wake before rewording</string>
-    <string name="dictate__providers_custom_warm_up_summary" comment="Explains the early wake-up request">Pings this server early so a sleeping machine has time to start</string>
+    <string name="dictate__providers_custom_warm_up" comment="Switch label: ping a sleeping self-hosted server early so it can wake up (#189)">Wake up early</string>
+    <string name="dictate__providers_custom_warm_up_summary" comment="Explains the early wake-up request, sent when a recording starts (transcription) or a rewording is coming">Pings this server early so a sleeping machine has time to start</string>
     <string name="dictate__providers_realtime_model_default" comment="Marks the provider's default real-time model in the picker">Default</string>
     <string name="dictate__longform_title" comment="Setting: long-form segmented dictation">Long-form dictation</string>
     <string name="dictate__longform_summary" comment="Summary for the long-form dictation setting">Transcribe long dictations in the background, part by part while you keep talking — tap Next during recording to send the current part, so there is no long wait at the end.</string>
@@ -2408,7 +2601,8 @@
     <string name="dictate__rewording_group" comment="Group title for the rewording (AI editing) stage on the main Dictate screen">Rewording (AI editing)</string>
     <string name="dictate__rewording_title" comment="Title of the rewording settings screen">Rewording (AI)</string>
     <string name="dictate__reasoning_effort_title" comment="Title of the reasoning-effort setting (only affects reasoning models like o-series/GPT-5/Grok)">Reasoning effort</string>
-    <string name="dictate__reasoning_effort_off" comment="Reasoning-effort option: off / provider default">Off</string>
+    <string name="dictate__reasoning_effort_off" comment="Reasoning-effort option: send nothing, so the default of the provider applies (which may be thinking)">Provider default</string>
+    <string name="dictate__reasoning_effort_none" comment="Reasoning-effort option: ask the model not to think at all (sends reasoning_effort none)">No thinking</string>
     <string name="dictate__reasoning_effort_off_summary" comment="Summary for the off reasoning-effort option">Provider default — leave off for non-reasoning models</string>
     <string name="dictate__reasoning_effort_minimal" comment="Reasoning-effort option: minimal">Minimal</string>
     <string name="dictate__reasoning_effort_minimal_summary" comment="Summary for minimal reasoning effort">Fastest, least thinking</string>
@@ -2417,6 +2611,9 @@
     <string name="dictate__reasoning_effort_medium" comment="Reasoning-effort option: medium">Medium</string>
     <string name="dictate__reasoning_effort_medium_summary" comment="Summary for medium reasoning effort">Balanced thinking and speed</string>
     <string name="dictate__reasoning_effort_high" comment="Reasoning-effort option: high">High</string>
+    <string name="dictate__reasoning_effort_xhigh" comment="Reasoning-effort option above high, the provider word xhigh (OpenAI, xAI, DeepSeek)">Extra high</string>
+    <string name="dictate__reasoning_effort_max" comment="Reasoning-effort option: the provider word max, the most thinking a model offers">Maximum</string>
+    <string name="dictate__reasoning_effort_app_default" comment="Reasoning-effort option: the default, when the app itself sends a value for this model; {name} is that value, e.g. No thinking">{name} (default)</string>
     <string name="dictate__reasoning_effort_high_summary" comment="Summary for high reasoning effort">Most thinking, slower</string>
     <string name="dictate__reasoning_effort_custom" comment="Reasoning-effort option: a user-entered custom value">Custom</string>
     <string name="dictate__stats_title" comment="Title of the dictation statistics screen">Statistics</string>
@@ -2545,7 +2742,9 @@
     <string name="dictate__prompt_auto_apply_title" comment="Switch: run the prompt automatically after each transcription">Apply automatically</string>
     <string name="dictate__prompt_auto_apply_summary" comment="Summary for the auto-apply switch">Run this prompt on every transcription automatically</string>
     <string name="dictate__prompt_reasoning_title" comment="Label for the per-prompt reasoning-effort dropdown in the prompt editor">Reasoning</string>
-    <string name="dictate__prompt_reasoning_default" comment="Reasoning dropdown option: fall back to the global reasoning-effort setting">Default</string>
+    <string name="dictate__prompt_reasoning_default" comment="A prompt's reasoning option: use the reasoning effort set in the rewording provider's settings">Provider setting</string>
+    <string name="dictate__prompt_reasoning_little" comment="A prompt's reasoning option: the model should think a little, whatever the provider calls that">Little thinking</string>
+    <string name="dictate__prompt_reasoning_much" comment="A prompt's reasoning option: the model should think a lot, whatever the provider calls that">Much thinking</string>
     <string name="dictate__prompt_badge_selection" comment="Accessibility label for the prompt list icon: prompt needs a selection">Requires selection</string>
     <string name="dictate__prompt_badge_auto" comment="Accessibility label for the prompt list icon: prompt runs automatically">Applies automatically</string>
     <!-- Default example prompts seeded on a fresh install. A useful starter set covering all three

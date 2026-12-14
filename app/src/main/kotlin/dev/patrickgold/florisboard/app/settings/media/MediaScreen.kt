@@ -48,6 +48,7 @@ import androidx.compose.material.icons.outlined.Gif
 import androidx.compose.material.icons.outlined.Keyboard
 import androidx.compose.material.icons.outlined.OpenInNew
 import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material3.CircularProgressIndicator
@@ -56,7 +57,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -87,6 +87,7 @@ import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.settings.search.settingsSearchAnchor
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.app.enumDisplayEntriesOf
+import dev.patrickgold.florisboard.dictate.gif.GifContentFilter
 import dev.patrickgold.florisboard.dictate.sticker.StickerCategory
 import dev.patrickgold.florisboard.dictate.sticker.StickerHistoryHelper
 import dev.patrickgold.florisboard.dictate.sticker.StickerImports
@@ -102,6 +103,7 @@ import dev.patrickgold.florisboard.ime.media.emoji.EmojiHistoryHelper
 import dev.patrickgold.florisboard.ime.media.emoji.EmojiSkinTone
 import dev.patrickgold.florisboard.ime.media.emoji.EmojiSuggestionType
 import dev.patrickgold.florisboard.lib.compose.FlorisScreen
+import dev.patrickgold.florisboard.lib.compose.SwitchRow
 import org.florisboard.lib.compose.icons.Sticker
 import dev.patrickgold.jetpref.datastore.model.collectAsState
 import dev.patrickgold.jetpref.datastore.ui.DialogSliderPreference
@@ -110,6 +112,7 @@ import dev.patrickgold.jetpref.datastore.ui.ListPreference
 import dev.patrickgold.jetpref.datastore.ui.Preference
 import dev.patrickgold.jetpref.datastore.ui.PreferenceGroup
 import dev.patrickgold.jetpref.datastore.ui.SwitchPreference
+import dev.patrickgold.jetpref.datastore.ui.listPrefEntries
 import dev.patrickgold.jetpref.material.ui.JetPrefAlertDialog
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -287,6 +290,21 @@ fun MediaScreen() = FlorisScreen {
                     else -> stringRes(R.string.prefs__media__gif_setup__summary_set)
                 },
                 onClick = { gifSetupOpen = true },
+            )
+            // The safe-search level existed since the GIFs did, defaulted to strict, and was neither sent
+            // nor shown (#383). A row of its own: it is not part of setting up the key.
+            ListPreference(
+                prefs.gif.contentFilter,
+                icon = Icons.Outlined.Shield,
+                modifier = Modifier.settingsSearchAnchor("prefs__media__gif_content_filter"),
+                title = stringRes(R.string.prefs__media__gif_content_filter),
+                entries = listPrefEntries {
+                    entry(GifContentFilter.HIGH, stringRes(R.string.prefs__media__gif_content_filter__high))
+                    entry(GifContentFilter.MEDIUM, stringRes(R.string.prefs__media__gif_content_filter__medium))
+                    entry(GifContentFilter.LOW, stringRes(R.string.prefs__media__gif_content_filter__low))
+                    entry(GifContentFilter.OFF, stringRes(R.string.prefs__media__gif_content_filter__off))
+                },
+                enabledIf = { prefs.gif.enabled.isTrue() },
             )
         }
 
@@ -596,16 +614,11 @@ private fun GifSetupDialog(
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             // On/off switch lives here (the settings list has a single row).
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = stringRes(R.string.prefs__media__gif_enabled),
-                    modifier = Modifier.weight(1f),
-                )
-                Switch(
-                    checked = enabled,
-                    onCheckedChange = { scope.launch { prefs.gif.enabled.set(it) } },
-                )
-            }
+            SwitchRow(
+                title = stringRes(R.string.prefs__media__gif_enabled),
+                checked = enabled,
+                onCheckedChange = { scope.launch { prefs.gif.enabled.set(it) } },
+            )
             Text(stringRes(R.string.prefs__media__gif_setup__intro))
             GifSetupStep(1, stringRes(R.string.prefs__media__gif_setup__step1))
             GifSetupStep(2, stringRes(R.string.prefs__media__gif_setup__step2))

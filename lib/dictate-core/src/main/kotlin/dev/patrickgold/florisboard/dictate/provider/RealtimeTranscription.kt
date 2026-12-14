@@ -54,20 +54,6 @@ data class RealtimeRequest(
     val language: String? = null,
     /** Sample rate (Hz) of the mono 16-bit little-endian PCM the caller will send. */
     val sampleRate: Int = 16_000,
-    /**
-     * Google-parity **voice-edit** instruction (Gboard's Rambler route). When non-null, the session is
-     * asked to run as a *voice editor* rather than a pure transcriber: the recognition stream comes back
-     * already cleaned up — disfluencies removed, punctuation and capitalization applied, spoken
-     * self-corrections folded in — so the result the caller commits is final text, not raw ASR that needs
-     * a second model call.
-     *
-     * That is how Rambler works (`S3RequestMutator` pins the route
-     * `gboard_gemini_v3_streaming_voice_edit_mul`): its polish happens *inside* the recognition stream, at
-     * zero extra round trips. Providers without such a route ignore this field and transcribe as before;
-     * Gemini Live maps it to `setup.systemInstruction`, and the session then reads the model's own text
-     * output as the transcript.
-     */
-    val editInstruction: String? = null,
 )
 
 /**
@@ -86,26 +72,36 @@ interface RealtimeSession {
     fun cancel()
 
     /**
-     * Google-parity recovery (stage 2): how much of the audio fed to this session a settled
-     * transcription already covers, measured in seconds of the **sent** stream (16 kHz mono for
-     * every current provider). Everything before this boundary was transcribed while the user was
-     * still speaking — exactly how Google's client works — so when the stream is lost, the caller
-     * re-sends only the region after it instead of the whole recording.
-     *
-     * A final arriving mid-stream advances the boundary: audio up to it is covered, audio after it
-     * (the phrase still being spoken) is not. Returns null when the session does not track
-     * coverage or nothing was ever settled, in which case the caller falls back to the full
-     * recording as before — the boundary is a cost cut, never a correctness bet.
+     * Bytes this session has accepted from [sendAudio] and [finish] that have not yet left the phone
+     * (#447): what waits for the handshake, plus the socket's own queue. On an uplink slower than the
+     * stream this is the backlog the provider has not heard yet, so a stop has to wait for it rather
+     * than for a fixed clock. 0 when nothing waits, or when the session cannot tell.
      */
-    fun coveredAudioSeconds(): Double? = null
+    fun pendingUploadBytes(): Long = 0L
+
+    /**
+     * Whether this session closes itself once the provider has answered [finish], and whether that
+     * answer comes only after all the audio sent before it (#447). Then a stop can wait for the answer
+     * instead of guessing the end from a pause in the text. False where the protocol has no such
+     * answer, or where nobody has measured that it has one.
+     */
+    val endsWithAnswer: Boolean get() = false
+
+    /**
+     * Whether that answer comes even when the dictation ends in a pause, with nothing said since the
+     * provider's last transcript (#447). Only then is it worth waiting for on a link that kept up: a
+     * session that answers the end of speech, not the end of the stream, has nothing left to answer.
+     */
+    val answersAfterPause: Boolean get() = endsWithAnswer
 }
 
 /**
  * Callbacks from a [RealtimeSession]. Invoked on background threads (WebSocket/OkHttp dispatcher); the
  * consumer is responsible for thread-hopping to the UI. [onPartial] carries provisional text that may
  * still change; [onFinalSegment] carries a stabilized chunk that should be appended to the running
- * transcript; [onError] means the stream failed (the engine falls back to batch); [onClosed] fires once
- * when the session ends (after the last final segment, or after an error/cancel).
+ * transcript; [onTranscriptReplaced] carries the whole settled transcript instead, for a provider whose
+ * finals are cumulative; [onError] means the stream failed (the engine falls back to batch); [onClosed]
+ * fires once when the session ends (after the last final segment, or after an error/cancel).
  */
 interface RealtimeCallbacks {
     /** Provisional transcript for the current, not-yet-finalized segment. Replaces the previous partial. */
@@ -113,6 +109,13 @@ interface RealtimeCallbacks {
 
     /** A finalized transcript chunk. Append to the accumulated transcript (interim for it is now settled). */
     fun onFinalSegment(text: String)
+
+    /**
+     * Everything the provider has settled so far, replacing whatever earlier finals carried. A later turn
+     * may have rewritten or deleted earlier words, so this cannot be turned into an append. Empty means
+     * the provider deleted it all. Gemini Live in SMART mode answers this way since 2026-11-17 (#488).
+     */
+    fun onTranscriptReplaced(text: String)
 
     /** The stream failed (connection/auth/protocol). The engine should fall back to batch transcription. */
     fun onError(t: Throwable)

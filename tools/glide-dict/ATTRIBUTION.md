@@ -11,8 +11,9 @@ themselves (they are consulted only at build time to decide casing and to filter
 - **Leipzig Corpora Collection** (<https://wortschatz-leipzig.de>), the `*-words.txt` word counts inside the
   downloadable packages, **CC BY** — © Universität Leipzig / Sächsische Akademie der Wissenschaften / InfAI;
   Goldhahn, Eckart & Quasthoff, *Building Large Monolingual Dictionaries at the Leipzig Corpora Collection*
-  (LREC 2012). Merged with OPUS by relative share for `hi`, `ta` and `ur`, where OpenSubtitles alone yields
-  too few words to correct against, and the **sole** source for `ka`, whose OPUS list is not Georgian
+  (LREC 2012). Merged with OPUS by relative share for `af`, `hi`, `ta` and `ur`, where OpenSubtitles alone
+  yields too few words to correct against (Afrikaans: 18,811 entries, punctuation included), and the
+  **sole** source for `ka`, whose OPUS list is not Georgian
   (its most frequent entries are single letters and obsolete characters). (The same collection is also
   the sole source of the context tables below.)
 
@@ -40,7 +41,7 @@ has not reached yet.
   | Licence | Languages |
   |---|---|
   | MIT / BSD-3-Clause / Apache-2.0 | ka, tr, lt, ru, fa, nl |
-  | MPL-2.0 / LGPL-2.1 / LGPL-3.0 | fr, sv, et, lv, id (LO) |
+  | MPL-2.0 / LGPL-2.1 / LGPL-3.0 | fr, sv, et, lv, id (LO), af (LO, LGPL — Nieuwoudt/Viljoen lists, Translate.org.za) |
   | Multi-licensed incl. LGPL/MPL (permissive option taken) | bg, ca, da, el, es, hr, hu, hy, pl, pt, ro, sk, sl, sr, ar (LO, GPL-2.0/LGPL-2.1/MPL-1.1 — ayaspell), ta (LO, MPL) |
   | GPL-2.0 / GPL-3.0 (used under the "word list = factual data" rationale, with attribution) | cs, eo, nb, nn, vi, it, uk, bn (LO), hi (LO) |
 
@@ -48,7 +49,40 @@ has not reached yet.
   carries a licence we cannot use — `he` AGPL-3.0, `is` CC-BY-SA-3.0, `fi` Voikko/GPL — or because none
   exists at all (`ur`). The cost is not only cosmetic: with nothing to filter corpus noise, misspelled
   variants stay in the word list, where the engine can no longer correct them.
+- `af` takes its **casing from the corpus** where Hunspell cannot give it (`--corpus-case`): the Afrikaans
+  dictionary lists `afrikaans`, `engels`, `europa` and `kersfees` in lowercase. A spelling the Leipzig
+  sentences use mid-sentence at least 97 % of the time, on 50 sightings or more, replaces the lowercase
+  one (91 words), and keeps hyphenated names that capitalising the first letter cannot produce
+  (`Suid-Afrika`, 18 words). Common nouns the corpus mostly meets as a name are excluded by hand in
+  `generate_all.py`. The other direction too: a word Hunspell takes only capitalised but the corpus writes
+  in lowercase is stored in lowercase when it is a word of its own (`let`, 3 words) and dropped when it is
+  an accent-less spelling of another one (`more` for môre, `le` for lê, 2 words), so the keyboard can
+  still put the accent back.
+- `pl` settles its **spellings without diacritics** against the Leipzig word counts of
+  `pol_news_2024_1M` (`--accent-twins`, issue #451), because part of the Polish OpenSubtitles text is
+  typed without them. A bare spelling whose accented twin that news text writes 16 times as often, and
+  which the subtitles write at least 13 times less often than the twin, is dropped (`cie`, `wiec`, `tez`,
+  `Zycie`: 87 words); a bare spelling Hunspell accepts and the news text uses is added where only its
+  accented twin was listed (`kompozycje` beside `kompozycję`: 247 words). The keyboard restores an accent
+  only where the bare spelling is not a word of its own, so this list is what decides it.
+- `hr` was **re-cased** after the fact by `recase.py` (2026-11-13, issue #476, published as `hr.v2.json`): the
+  Croatian Hunspell dictionary takes names such as `marko`, `sara` and `uskrs` in lowercase as readily as
+  with a capital, so the mid-sentence casing of the Leipzig news corpus `hrv_news_2020_1M` (CC BY) decided,
+  at the same 97 % / 50-sighting rule: 79 words changed, words and frequencies stayed. Everyday words the
+  news mostly meets as a name (`mario`, `monitor`, `luki`, `zlatan`) keep their casing (`AS_IS` in
+  `recase.py`), and `hr_case_mixed.txt`, bundled in the app, holds the 471 words written with a capital
+  about as often as without (`rijeka`, `luka`, `hrvatska`).
+- `da`, `de`, `eo`, `es`, `fr`, `id`, `it`, `lt`, `nl`, `nn`, `pl`, `pt`, `ro`, `ru`, `sl` have a
+  `<lang>_case_mixed.txt` bundled in the app (2026-11-13, issue #480): the words their list writes small that
+  the Leipzig package the language's n-gram tables come from writes with a capital mid-sentence at least half
+  the time (Portuguese `maria`, `lisboa`; Danish `danmark`; German `zeit`, `essen`). The word lists themselves
+  are unchanged.
 
 ## Bundled languages
 English (`en`, from the upstream FlorisBoard dictionary) and German (`de`) ship inside the app; all other
-languages download on demand.
+languages download on demand. The English list came entirely in lowercase; `recase.py` gave it its capitals
+(2026-11, issue #476) with the SCOWL-based Hunspell en_US dictionary as the oracle and en_GB as a second
+opinion for lowercase words (Arch package `hunspell-en_us` 2026.02.25, LGPL/BSD; wordlist.aspell.net), plus
+the mid-sentence casing of the Leipzig English web corpus `eng-com_web-public_2018_1M` (CC BY) for the names
+the dictionaries also know as words, leaving its words and frequencies as they were. The same count wrote
+`en_case_mixed.txt` beside it.

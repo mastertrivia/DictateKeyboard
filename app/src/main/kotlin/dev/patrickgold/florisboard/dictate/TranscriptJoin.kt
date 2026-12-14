@@ -11,6 +11,9 @@
 package dev.patrickgold.florisboard.dictate
 
 import android.content.Context
+import dev.patrickgold.florisboard.dictate.field.SEAM_FOLLOWING_DEFAULT
+import dev.patrickgold.florisboard.dictate.field.SEAM_PRECEDING_DEFAULT
+import dev.patrickgold.florisboard.dictate.field.seamSeparator
 import dev.patrickgold.florisboard.nlpManager
 
 /**
@@ -65,6 +68,46 @@ object TranscriptJoin {
         return out.append(text)
     }
 
+    /** The phantom space's default marks, see [seamSeparator] (moved to `:lib:dictate-core` for the watch). */
+    const val DEFAULT_SEAM_PRECEDING = SEAM_PRECEDING_DEFAULT
+    const val DEFAULT_SEAM_FOLLOWING = SEAM_FOLLOWING_DEFAULT
+
+    /**
+     * The separator a dictation needs in front of it to sit next to [textBefore], the text already in the
+     * field up to the cursor: a single space, or nothing. The rule is [seamSeparator]'s.
+     */
+    fun separatorBefore(
+        textBefore: String?,
+        piece: String,
+        precedingSymbols: String = DEFAULT_SEAM_PRECEDING,
+        followingSymbols: String = DEFAULT_SEAM_FOLLOWING,
+    ): String = seamSeparator(textBefore, piece, precedingSymbols, followingSymbols)
+
+    /**
+     * Takes the ellipsis off the end of [head] when [nextPiece] carries the same sentence on, that is when
+     * it opens with a lower-case letter. Returns whether it did.
+     *
+     * For long-form segments (#170), whose seams are cuts the app made: when Smart Turn takes a mid-sentence
+     * breath for the end of a thought, Whisper closes the fragment with "..." and the next segment goes on in
+     * lower case — "Hello, this is... a short test" for "Hello, this is a short test". A next piece in upper
+     * case, or in a script without case, leaves the head alone: there the dots may be the speaker's own.
+     */
+    fun dropCutEllipsis(head: StringBuilder, nextPiece: String): Boolean {
+        val next = nextPiece.trimStart()
+        if (next.isEmpty() || !next.first().isLowerCase()) return false
+        var end = head.length
+        while (end > 0 && head[end - 1].isWhitespace()) end--
+        val dots = when {
+            head.startsWith("...", end - 3) -> 3
+            end > 0 && head[end - 1] == '…' -> 1
+            else -> return false
+        }
+        var start = end - dots
+        while (start > 0 && head[start - 1] == '.') start-- // "...." is still one ellipsis
+        head.setLength(start)
+        return true
+    }
+
     /** [appendPiece] for the callers that hold their head as a plain string. */
     fun join(
         head: String,
@@ -116,3 +159,30 @@ internal fun Context.transcriptTighteningSymbols(): String = runCatching {
     val nlp = nlpManager()
     if (nlp.isInitialized()) nlp.value.getActivePunctuationRule().symbolsTighteningSpace else null
 }.getOrNull() ?: TranscriptJoin.DEFAULT_TIGHTENING_SYMBOLS
+
+/**
+ * [TranscriptJoin.separatorBefore] with the active punctuation rule's phantom-space marks, on the same
+ * terms as [transcriptTighteningSymbols]: the keyboard's rule when it is already up, the default otherwise.
+ */
+internal fun Context.transcriptSeparatorBefore(textBefore: String?, piece: String): String {
+    val rule = runCatching {
+        val nlp = nlpManager()
+        if (nlp.isInitialized()) nlp.value.getActivePunctuationRule() else null
+    }.getOrNull()
+    return TranscriptJoin.separatorBefore(
+        textBefore = textBefore,
+        piece = piece,
+        precedingSymbols = rule?.symbolsPrecedingPhantomSpace ?: TranscriptJoin.DEFAULT_SEAM_PRECEDING,
+        followingSymbols = rule?.symbolsFollowingPhantomSpace ?: TranscriptJoin.DEFAULT_SEAM_FOLLOWING,
+    )
+}
+
+/**
+ * Which words the keyboard's dictionaries write small inside a sentence (#476), on the same terms as
+ * [transcriptTighteningSymbols]: only while the keyboard is already up. Without it no word is, and a
+ * dictation keeps the capitals its provider gave it.
+ */
+internal suspend fun Context.writtenSmallMidSentence(): (String) -> Boolean = runCatching {
+    val nlp = nlpManager()
+    if (nlp.isInitialized()) nlp.value.writtenSmallMidSentence() else null
+}.getOrNull() ?: { false }

@@ -123,6 +123,10 @@
     <string name="settings__home__title" comment="Title of the Home screen">Bem-vindo ao {app_name}</string>
     <string name="settings__home__ime_not_enabled" comment="Error message shown in Home fragment when Dictate Keyboard is not enabled in the system">O {app_name} não está ativado no sistema e, portanto, não estará disponível para ser selecionado no alternador de teclado. Clique aqui para resolver este problema.</string>
     <string name="settings__home__ime_not_selected" comment="Warning message shown in Home fragment when Dictate Keyboard is not selected as the default keyboard">O {app_name} não foi selecionado como o teclado padrão. Clique aqui para resolver este problema.</string>
+    <string name="dictate__settings_unreadable_card">Não foi possível ler suas configurações, então o Dictate iniciou com os valores padrão. Toque aqui para recuperá-las.</string>
+    <string name="dictate__settings_unreadable_title">Restaurar?</string>
+    <string name="dictate__settings_unreadable_message">Ao iniciar, o Dictate não conseguiu ler seu arquivo de configurações. Ele manteve o arquivo intacto e iniciou com os valores padrão. “Restaurar” traz de volta seus provedores, chaves, prompts e configurações como estavam. “Deletar” remove o arquivo antigo.</string>
+    <string name="dictate__settings_restore_failed">As configurações antigas ainda não podem ser lidas.</string>
     <string name="settings__search__title" comment="Title of the settings search screen">Pesquisar nas configurações</string>
     <string name="settings__search__placeholder" comment="Placeholder in the settings search field">Pesquisar nas configurações…</string>
     <string name="settings__search__recent" comment="Header above recently used search terms">Pesquisas recentes</string>
@@ -132,10 +136,14 @@
     <string name="settings__search__keywords__text_expansion" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the typing-shortcut setting, which lets a short trigger expand into a saved block of text. Translate as the words people in your language would actually type when looking for that feature, separated by spaces. Do not translate word for word; add or drop terms as makes sense.">expansão de texto abreviação atalho trecho macro autotexto modelo snippet text expansion</string>
     <string name="settings__search__keywords__selection_metrics" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting which shows how many words and characters are selected. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">contar palavras número de palavras caracteres comprimento estatísticas</string>
     <string name="settings__search__keywords__trim_on_copy" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting which removes spaces and line breaks at the ends of copied text. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">cortar espaços remover limpar copiar recortar</string>
+    <string name="settings__search__keywords__seam_case" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting which writes a dictation's first letter small inside a sentence and as a capital after its end. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">maiúscula minúscula maiúsculas minúsculas primeira letra</string>
+    <string name="settings__search__keywords__final_full_stop" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting which leaves the full stop off a dictation of one sentence. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">ponto pontuação fim da frase sem ponto</string>
     <string name="settings__search__keywords__clear_cache">cache armazenamento espaço arquivos temporários liberar excluir limpar</string>
+    <string name="settings__search__keywords__keyboard_size">altura alto baixo maior menor redimensionar aumentar diminuir</string>
     <string name="settings__search__keywords__momentary_layer">segurar deslizar simbolo camada pontuacao temporario momentaneo 123 iphone</string>
     <string name="settings__search__keywords__emoji_row">emoji linha barra recentes usados acima teclado rápido</string>
     <string name="settings__search__keywords__request_timeout">tempo limite timeout lento espera conexão segundos</string>
+    <string name="settings__search__keywords__floating_side_buttons">desfazer cancelar pausar pausa retomar descartar</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Idiomas e Layouts</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Exibir nomes de idiomas em</string>
     <string name="settings__localization__group_subtypes__label" comment="Label of subtypes group">Subtipos</string>
@@ -337,6 +345,28 @@
     <string name="pref__keyboard__number_row__summary" comment="Preference summary">Mostra uma linha numérica acima do layout de caracteres</string>
     <string name="pref__keyboard__hinted_number_row_mode__label" comment="Preference title">Sugerir linha de números</string>
     <string name="pref__keyboard__hinted_symbols_mode__label" comment="Preference title">Sugerir símbolos</string>
+    <string name="settings__custom_symbols__title">Símbolos personalizados</string>
+    <string name="pref__keyboard__custom_symbols__label">Usar símbolos personalizados</string>
+    <string name="custom_symbols__edit_key">Editar tecla</string>
+    <string name="custom_symbols__key">Símbolo</string>
+    <string name="custom_symbols__currency">Moeda do idioma</string>
+    <string name="custom_symbols__long_press">Ao manter pressionado</string>
+    <string name="custom_symbols__add_placeholder">Adicionar, ex. ✔ ☑ ✅</string>
+    <string name="custom_symbols__insert_as">Inserir como</string>
+    <string name="custom_symbols__target_key">Tecla</string>
+    <string name="custom_symbols__target_long_press">Manter pressionado</string>
+    <string name="custom_symbols__palette_math">Matemática</string>
+    <string name="custom_symbols__palette_arrows">Setas</string>
+    <string name="custom_symbols__palette_currencies">Moedas</string>
+    <string name="custom_symbols__palette_punctuation">Pontuação</string>
+    <string name="custom_symbols__palette_shapes">Formas</string>
+    <string name="custom_symbols__palette_greek">Grego</string>
+    <string name="custom_symbols__palette_scripts">Sobrescrito e subscrito</string>
+    <string name="custom_symbols__reset_all">Redefinir todas as teclas</string>
+    <string name="custom_symbols__reset_all_confirm">Redefinir todas as teclas para o padrão?</string>
+    <string name="custom_symbols__import_confirm">Substituir seus símbolos pelos deste arquivo?</string>
+    <string name="custom_symbols__import_done">Símbolos importados</string>
+    <string name="custom_symbols__import_invalid">Isto não é um arquivo de símbolos</string>
     <string name="pref__keyboard__utility_key_enabled__label" comment="Preference title">Mostrar tecla de utilidade</string>
     <string name="pref__keyboard__utility_key_enabled__summary" comment="Preference summary">Mostra uma tecla de utilidade configurável ao lado da barra de espaço</string>
     <string name="pref__keyboard__utility_key_action__label" comment="Preference title">Ação da tecla de utilidade</string>
@@ -345,6 +375,7 @@
     <string name="pref__keyboard__font_size_multiplier__label" comment="Preference title">Multiplicador do tamanho de fonte</string>
     <string name="pref__keyboard__group_layout__label" comment="Preference group title">Layout</string>
     <string name="pref__keyboard__landscape_input_ui_mode__label" comment="Preference value">Entrada do modo paisagem em tela cheia</string>
+    <string name="pref__keyboard__keyboard_size__label">Tamanho do teclado</string>
     <string name="pref__keyboard__key_spacing__label" comment="Preference title">Espaço entre as teclas</string>
     <string name="pref__keyboard__key_spacing__summary" comment="Preference summary">{v}% vertical, {h}% horizontal — um espaço maior deixa as teclas menores, não o teclado.</string>
     <string name="pref__keyboard__group_keypress__label" comment="Preference group title">Pressionar tecla</string>
@@ -478,6 +509,7 @@
     <string name="pref__gestures__delete_key_long_press__label" comment="Preference title">Apertar e segurar tecla de excluir</string>
     <string name="pref__gestures__swipe_velocity_threshold__label" comment="Preference title">Limite de velocidade do deslizamento</string>
     <string name="pref__gestures__swipe_distance_threshold__label" comment="Preference title">Limite de distância do deslizamento</string>
+    <string name="settings__help__title">Ajuda</string>
     <string name="settings__other__title" comment="Title of Other settings">Outro</string>
     <string name="pref__other__settings_theme__label" comment="Label of Settings theme preference in Other">Configurações de tema</string>
     <string name="pref__other__settings_theme__auto_amoled" comment="Possible value of Settings theme preference in Other">Padrão do sistema (AMOLED)</string>
@@ -526,11 +558,8 @@
     <string name="setup__select_ime__title">Selecionar {app_name}</string>
     <string name="setup__select_ime__description">{app_name} agora está ativado em seu sistema. Para usá-lo ativamente, mude para o {app_name} selecionando-o na caixa de diálogo do seletor de entrada!</string>
     <string name="setup__select_ime__switch_keyboard_btn">Mudar Teclado</string>
-    <string name="setup__grant_notification_permission__title">Permitir notificação com relatório de crash</string>
-    <string name="setup__grant_notification_permission__description">A partir do Android 13, aplicativos precisam pedir permissão para
-        enviar notificações. No Dictate, isso só é usado para abrir a tela de relatório de crash caso ocorra um crash.
-        Essa permissão pode ser alterada a qualquer momento nas configurações do sistema.
-    </string>
+    <string name="setup__grant_notification_permission__title">Permitir notificações</string>
+    <string name="setup__grant_notification_permission__description">A partir do Android 13, os aplicativos precisam pedir antes de mostrar notificações. O Dictate Keyboard mostra uma enquanto o botão flutuante grava, enquanto um modelo de voz é baixado e enquanto seu relógio dita pelo celular, e abre um relatório de erros se o app travar. Você pode mudar isso a qualquer momento nas configurações do sistema.</string>
     <string name="setup__grant_notification_permission__btn">Conceder permissão</string>
     <string name="setup__finish_up__title">Finalizar</string>
     <string name="setup__finish_up__description_p1">{app_name} agora está ativado no sistema e pronto para ser personalizado por você.</string>
@@ -550,6 +579,17 @@
     <string name="backup_and_restore__back_up__credentials_warning">Este arquivo contém suas chaves de API e senhas em texto simples, além do seu saldo do Dictate Cloud: quem o receber pode ditar à sua custa. Não o compartilhe e, se já fez isso, troque a chave no seu provedor. Todo o resto que estiver marcado abaixo vai junto, incluindo seu histórico de transcrição e sua área de transferência.</string>
     <string name="backup_and_restore__back_up__credentials_excluded_note">Este arquivo não contém chaves de API, senhas nem saldo do Dictate Cloud, então pode ser compartilhado, mas também não vai restaurar as suas. Todo o resto que estiver marcado abaixo continua incluído, inclusive seu histórico de transcrição e sua área de transferência.</string>
     <string name="backup_and_restore__back_up__personal_content_note">Este arquivo não contém chaves de API nem senhas, mas contém tudo o que estiver marcado abaixo: seu histórico de transcrição com as gravações guardadas, sua área de transferência, seus prompts e as palavras que o teclado aprendeu com você.</string>
+    <string name="backup_and_restore__back_up__encrypted_note">Este arquivo é criptografado com a sua senha, e tudo o que estiver marcado abaixo só pode ser restaurado com ela. Se você esquecer a senha, ninguém poderá restaurar este backup, nem mesmo você.</string>
+    <string name="backup_and_restore__back_up__password">Proteção por senha</string>
+    <string name="backup_and_restore__back_up__password_enabled">Criptografar com uma senha</string>
+    <string name="backup_and_restore__back_up__password_too_short">Pelo menos {count} caracteres</string>
+    <string name="backup_and_restore__back_up__password_mismatch">As senhas não coincidem</string>
+    <string name="backup_and_restore__password">Senha</string>
+    <string name="backup_and_restore__password_repeat">Repita a senha</string>
+    <string name="backup_and_restore__restore__encrypted">Este arquivo de backup está protegido por senha. Digite-a para ver o que ele contém.</string>
+    <string name="backup_and_restore__restore__unlock">Desbloquear</string>
+    <string name="backup_and_restore__restore__wrong_password">Senha incorreta</string>
+    <string name="backup_and_restore__restore__encrypted_unreadable">Não é possível abrir este arquivo. Ele está danificado ou foi criado por uma versão mais recente do Dictate.</string>
     <string name="backup_and_restore__back_up__files_ime_keyboard">Extensões do teclado</string>
     <string name="backup_and_restore__back_up__files_ime_spelling">Extensões de ortografia / dicionários</string>
     <string name="backup_and_restore__back_up__files_ime_theme">Extensões de tema</string>
@@ -613,6 +653,7 @@
     <string name="clip__paste_item">Colar</string>
     <string name="clip__back_to_text_input">Voltar para a entrada de texto</string>
     <string name="clip__cant_paste">Este aplicativo não permite colar esse conteúdo.</string>
+    <string name="clip__media_copied_to_clipboard">Copiado — toque e segure para colar. Este app não aceita imagens do teclado.</string>
     <string name="clipboard__cleared_primary_clip">Clipe primário excluído</string>
     <string name="clipboard__cleared_history">Histórico excluído</string>
     <string name="clipboard__cleared_full_history">Todo o histórico excluído</string>
@@ -742,7 +783,7 @@
     <string name="ext__addon_management_box__managing_placeholder">Gerenciando {extensions}</string>
     <string name="ext__addon_management_box__addon_manager_info">Todas as tarefas relacionadas à importação, exportação, criação, personalização e remoção de extensões podem ser realizadas pela central de gerenciamento de complementos.</string>
     <string name="ext__addon_management_box__go_to_page">Ir para {ext_home_title}</string>
-    <string name="ext__home__info">Você pode baixar e instalar extensões na Dictate Addons Store ou importar qualquer arquivo de extensão que tenha baixado da interne.</string>
+    <string name="ext__home__info">As extensões adicionam temas, layouts de teclado e pacotes de idioma. Importe um arquivo de extensão para adicionar uma; as que você tem aparecem abaixo.</string>
     <string name="ext__home__manage_extensions">Gerenciar extensões instaladas</string>
     <string name="ext__list__view_details">Ver detalhes</string>
     <string name="ext__check_updates__title">Verifique se há atualizações</string>
@@ -1070,9 +1111,6 @@
     <string name="dictate__floating_button_apps_search">Buscar apps</string>
     <string name="dictate__floating_button_apps_none">Nenhum app encontrado para “{search_term}”</string>
     <string name="dictate__floating_button_design_title">Estilo do botão</string>
-    <string name="dictate__floating_button_haptic_summary_off">Sem vibração ao tocar.</string>
-    <string name="dictate__floating_button_haptic_summary_on">Uma breve vibração ao tocar no botão.</string>
-    <string name="dictate__floating_button_haptic_title">Vibrar ao tocar</string>
     <string name="dictate__floating_button_no_prompts">Ainda não há prompts de reformulação — adicione alguns nas configurações do Dictate.</string>
     <string name="dictate__floating_button_remember_position_summary_off">Uma posição compartilhada para todos os apps.</string>
     <string name="dictate__floating_button_remember_position_summary_on">Cada app mantém sua própria posição do botão.</string>
@@ -1085,12 +1123,12 @@
     <string name="dictate__floating_button_snap_summary_on">O botão encaixa no lado mais próximo depois de arrastá-lo.</string>
     <string name="dictate__floating_button_snap_title">Encaixar na borda</string>
     <string name="dictate__interrupted_recording">Interrompido ({time})</string>
+    <string name="dictate__transcription_stopped">Parado, gravação mantida</string>
+    <string name="dictate__transcription_stopped_in_history">Parado, gravação no Histórico</string>
     <string name="dictate__providers_summary_both">Transcrição: {transcription} · Reformulação: {rewording}</string>
     <string name="dictate__remember_last_dictation_summary">Mantém seu último ditado para que o botão flutuante possa desfazê-lo e o layout clássico possa reinseri-lo.</string>
     <string name="dictate__remember_last_dictation_title">Lembrar último ditado</string>
     <string name="changelog__v4_2_0">• NOVO: botão de ditado flutuante — dite diretamente em qualquer app, mesmo com outro teclado ativo. Escolha entre três estilos (Cápsula, Anel, Esfera), veja uma forma de onda ao vivo enquanto fala, arraste-o para qualquer lugar com encaixe nas bordas, defina a cor e o tamanho e mantenha pressionado para reformular. Ative em Configurações ▸ Dictate ▸ Botão flutuante.\n• NOVO: Google Gemini — use sua própria chave de API do AI Studio para transcrição e reformulação.\n• Os prompts agora aparecem por padrão em uma linha fixa acima das teclas.\n• Inserção de texto mais confiável entre apps, incluindo navegadores e outros teclados.</string>
-    <string name="dictate__promo_floating_button_message">Novo: dite em qualquer app</string>
-    <string name="dictate__promo_floating_button_action">Experimentar</string>
     <string name="setup__floating_button__btn">Configurar o botão flutuante</string>
     <string name="setup__nav_back">Voltar</string>
     <string name="setup__nav_next">Avançar</string>
@@ -1124,6 +1162,7 @@
     <string name="dictate__error_transcription_failed">Falha na transcrição.</string>
     <string name="dictate__error_unknown">Erro desconhecido durante a transcrição.</string>
     <string name="dictate__error_rewording_failed">Falha na reformulação.</string>
+    <string name="dictate__error_prompt_field_unreadable">Não foi possível ler todo o texto – selecione-o primeiro</string>
     <string name="dictate__error_rewording_default_model">%1$s é o modelo padrão interno de %2$s, não um que você escolheu. Escolha um modelo de reescrita em Provedores de IA.</string>
     <string name="dictate__notice_rewording_failed">Falha na reformulação – texto bruto inserido</string>
     <string name="dictate__error_overlay_insert_clipboard">Este app não aceitou o texto. Ele está na área de transferência — mantenha o campo pressionado e cole.</string>
@@ -1137,7 +1176,7 @@
     <string name="dictate__error_network">Sem conexão com a internet</string>
     <string name="dictate__error_server">Provedor indisponível – tente novamente</string>
     <string name="dictate__error_try_on_device">Sem conexão – tente no dispositivo</string>
-    <string name="dictate__error_try_on_device_detail">A transcrição no dispositivo não precisa de conexão nenhuma — ajuda tanto quando um provedor está bloqueado quanto quando não há rede. Configure em Provedores de IA e ative a Alternativa offline para que assuma sozinha.</string>
+    <string name="dictate__error_try_on_device_detail">A transcrição no dispositivo não precisa de conexão nenhuma — ajuda tanto quando um provedor está bloqueado quanto quando não há rede. Configure em Provedores de IA e escolha-a em Alternativa para que assuma sozinha.</string>
     <string name="dictate__action_settings">Abrir configurações</string>
     <string name="dictate__action_error_details">Mostrar detalhes do erro</string>
     <string name="dictate__error_details_title">Detalhes do erro</string>
@@ -1171,6 +1210,7 @@
     <string name="dictate__model_default_summary">Padrão do provedor</string>
     <string name="dictate__custom_server_title">Servidor personalizado</string>
     <string name="dictate__base_url_title">URL base</string>
+    <string name="dictate__base_url_cleartext_warning">Sem criptografia: a chave de API e suas gravações trafegam como texto simples. Tudo bem na sua própria rede, mas em qualquer outro Wi-Fi outra pessoa poderia lê-las.</string>
     <string name="dictate__base_url_placeholder">https://seu-servidor/v1/</string>
     <string name="dictate__base_url_required">Obrigatório para o provedor personalizado</string>
     <string name="dictate__value_not_set">Não configurado</string>
@@ -1198,18 +1238,26 @@
     <string name="dictate__providers_region_eu">União Europeia</string>
     <string name="dictate__providers_region_jp">Japão</string>
     <string name="dictate__providers_region_in">Índia</string>
+    <string name="dictate__providers_region_cn">China (continental)</string>
     <string name="dictate__providers_region_global">Mundo inteiro</string>
     <string name="dictate__providers_custom_title">Servidor personalizado</string>
     <string name="dictate__providers_get_key">Obter uma chave de API</string>
     <string name="dictate__providers_field_name">Nome</string>
     <string name="dictate__providers_field_transcription_model">Modelo de transcrição</string>
+    <string name="dictate__providers_field_transcription_reasoning">Esforço de raciocínio da transcrição</string>
     <string name="dictate__providers_field_chat_model">Modelo de reformulação</string>
     <string name="dictate__providers_test">Testar conexão</string>
     <string name="dictate__providers_test_transcribe">Testar a transcrição</string>
     <string name="dictate__providers_check_no_key">Digite primeiro sua chave de API.</string>
-    <string name="dictate__providers_check_credentials_ok">Credenciais verificadas · {count} modelos</string>
+    <plurals name="dictate__providers_check_credentials_ok">
+        <item quantity="one">Credenciais verificadas · {count} modelo</item>
+        <item quantity="other">Credenciais verificadas · {count} modelos</item>
+    </plurals>
     <string name="dictate__providers_check_credentials_ok_nocount">Credenciais verificadas</string>
-    <string name="dictate__providers_check_endpoint_ok">Servidor alcançado · {count} modelos</string>
+    <plurals name="dictate__providers_check_endpoint_ok">
+        <item quantity="one">Servidor alcançado · {count} modelo</item>
+        <item quantity="other">Servidor alcançado · {count} modelos</item>
+    </plurals>
     <string name="dictate__providers_check_credentials_untested">Transcrição não testada.</string>
     <string name="dictate__providers_check_transcription_ok">Transcrição verificada</string>
     <string name="dictate__providers_check_transcription_text">Voltou como: “{text}”</string>
@@ -1217,6 +1265,14 @@
     <string name="dictate__providers_check_failed_connection">Falha no teste de conexão</string>
     <string name="dictate__providers_check_failed_transcription">Falha no teste de transcrição</string>
     <string name="dictate__providers_check_err_auth">A chave foi recusada. Confira a chave e se o endereço pertence à mesma conta.</string>
+    <string name="dictate__providers_check_err_model">A chave funciona, mas não pode usar este modelo. Escolha outro modelo ou libere este nas configurações do projeto no provedor.</string>
+    <string name="dictate__error_model_unavailable">Modelo indisponível para esta chave</string>
+    <string name="dictate__model_retiring_short">{provider} vai descontinuar {model} em {date}</string>
+    <string name="dictate__model_retired_short">{provider} descontinuou {model}</string>
+    <string name="dictate__model_retiring_action">Alterar</string>
+    <string name="dictate__model_retiring_field">{provider} vai descontinuar este modelo em {date}.</string>
+    <string name="dictate__model_retired_field">{provider} descontinuou este modelo em {date}.</string>
+    <string name="dictate__model_replacement">Alternativa recomendada: {model}</string>
     <string name="dictate__providers_check_err_quota">A chave funciona, mas a conta ficou sem cota ou passou de um limite. Verifique seu plano com o provedor.</string>
     <string name="dictate__providers_check_err_network">Não foi possível alcançar o servidor. Confira o endereço e sua conexão com a internet.</string>
     <string name="dictate__providers_check_err_timeout">Sem resposta a tempo. O provedor pode estar ocupado — tente de novo.</string>
@@ -1247,7 +1303,10 @@
     <string name="dictate__model_picker_title">Escolher um modelo</string>
     <string name="dictate__model_picker_search">Pesquise ou digite um id de modelo</string>
     <string name="dictate__model_picker_loading">Carregando modelos…</string>
-    <string name="dictate__model_picker_count">{count} modelos</string>
+    <plurals name="dictate__model_picker_count">
+        <item quantity="one">{count} modelo</item>
+        <item quantity="other">{count} modelos</item>
+    </plurals>
     <string name="dictate__model_picker_refresh">Atualizar</string>
     <string name="dictate__model_picker_use_custom">Usar «{model}»</string>
     <string name="dictate__recording_group">Gravação</string>
@@ -1283,6 +1342,10 @@
     <string name="dictate__paragraph_split_title">Dividir em parágrafos</string>
     <string name="dictate__paragraph_split_off">Desligado</string>
     <string name="dictate__paragraph_split_value">Após {n} palavras</string>
+    <string name="dictate__drop_final_full_stop_title">Omitir o ponto final</string>
+    <string name="dictate__seam_case_title">Ajustar a primeira letra à frase</string>
+    <string name="dictate__seam_case_summary">Minúscula no meio de uma frase, maiúscula depois do fim</string>
+    <string name="dictate__drop_final_full_stop_summary">Só quando um ditado é uma única frase; várias frases mantêm toda a pontuação</string>
     <string name="dictate__realtime_title">Transcrição em tempo real</string>
     <string name="dictate__realtime_summary">Transcreve enquanto você fala, em vez de só depois de parar, para provedores compatíveis</string>
     <string name="dictate__realtime_mode_off">Desativado</string>
@@ -1306,7 +1369,7 @@
     <string name="dictate__providers_field_realtime_model">Modelo em tempo real</string>
     <string name="dictate__providers_custom_realtime">Transmissão em tempo real</string>
     <string name="dictate__providers_custom_realtime_summary">Este servidor usa o protocolo realtime da OpenAI em /v1/realtime</string>
-    <string name="dictate__providers_custom_warm_up">Acordar antes de reformular</string>
+    <string name="dictate__providers_custom_warm_up">Acordar com antecedência</string>
     <string name="dictate__providers_custom_warm_up_summary">Aciona o servidor cedo para que uma máquina dormindo tenha tempo de ligar</string>
     <string name="dictate__providers_realtime_model_default">Padrão</string>
     <string name="dictate__instant_recording_title">Gravação instantânea</string>
@@ -1416,7 +1479,9 @@
     <string name="dictate__prompt_auto_apply_title">Aplicar automaticamente</string>
     <string name="dictate__prompt_auto_apply_summary">Executar este prompt automaticamente em cada transcrição</string>
     <string name="dictate__prompt_reasoning_title">Raciocínio</string>
-    <string name="dictate__prompt_reasoning_default">Padrão</string>
+    <string name="dictate__prompt_reasoning_default">Configuração do provedor</string>
+    <string name="dictate__prompt_reasoning_little">Pouco raciocínio</string>
+    <string name="dictate__prompt_reasoning_much">Muito raciocínio</string>
     <string name="dictate__prompt_badge_selection">Requer seleção</string>
     <string name="dictate__prompt_badge_auto">Aplica-se automaticamente</string>
     <string name="dictate__example_prompt_fix_grammar_name">Corrigir gramática</string>
@@ -1542,8 +1607,10 @@
         <item quantity="one">{count} idioma</item>
         <item quantity="other">{count} idiomas</item>
     </plurals>
-    <string name="dictate__local_fallback_title">Alternativa offline</string>
-    <string name="dictate__local_fallback_summary">Sem internet, transcreva no dispositivo com o modelo baixado após falha do provedor</string>
+    <string name="dictate__fallback_title">Alternativa</string>
+    <string name="dictate__fallback_off">Desativado</string>
+    <string name="dictate__fallback_hint">Assume o ditado quando o provedor de transcrição não está acessível.</string>
+    <string name="dictate__providers_transcription_with_fallback">{provider} · Alternativa: {fallback}</string>
     <string name="backup_and_restore__back_up__files_dictate_prompts">Prompts de reformulação salvos</string>
     <string name="dictate__floating_button_undo_failed">Não foi possível desfazer — o texto pode ter mudado.</string>
     <string name="dictate__floating_button_copy_to_clipboard_title">Copiar cada ditado para a área de transferência</string>
@@ -1551,9 +1618,7 @@
     <string name="dictate__floating_button_copy_to_clipboard_summary_off">Os ditados são apenas inseridos, não copiados para a área de transferência.</string>
     <string name="dictate__floating_button_menu_group">Menu ao manter pressionado</string>
     <string name="dictate__floating_button_menu_settings_title">Configurações do Dictate</string>
-    <string name="dictate__floating_button_undo_summary_off">Nenhum botão de desfazer é exibido.</string>
-    <string name="dictate__floating_button_undo_summary_on">Após um ditado, um botão de desfazer aparece ao lado do botão para remover o texto inserido com um toque.</string>
-    <string name="dictate__floating_button_undo_title">Botão de desfazer</string>
+    <string name="dictate__floating_button_side_buttons_title">Botões extras</string>
     <string name="dictate__mappings_add">Adicionar mapeamento</string>
     <string name="dictate__mappings_editor_title">Mapeamento</string>
     <string name="dictate__mappings_empty_summary">Adicione uma regra para substituir palavras ou frases em cada transcrição — exato, sem tokens de IA.</string>
@@ -1584,6 +1649,8 @@
     <string name="dictate__mappings_wholeword_summary">Só substitui palavras isoladas, não correspondências dentro de palavras maiores.</string>
     <string name="dictate__mappings_wholeword_title">Somente palavra inteira</string>
     <string name="dictate__wear_standalone_summary">Envie sua chave de API para o relógio para ditar sem o celular por perto.</string>
+    <string name="dictate__wear_tether_notif_channel_name">Ditado do relógio</string>
+    <string name="dictate__wear_tether_notif_title">Transcrevendo para o seu relógio…</string>
     <string name="dictate__wear_standalone_title">Sincronizar chave com o relógio</string>
     <string name="emoji__search__hint">Pesquisar emoji</string>
     <string name="emoji__row__open_panel">Abrir todos os emojis</string>
@@ -1615,9 +1682,9 @@
     <string name="dictate__audio_source_voice_recognition_summary">Ajustado para fala com menos processamento — experimente se a transcrição estiver imprecisa</string>
     <string name="dictate__audio_source_unprocessed">Sem processamento (bruto)</string>
     <string name="dictate__audio_source_unprocessed_summary">Sem nenhum processamento; volta para Reconhecimento de voz se o celular não suportar</string>
-    <string name="dictate__security_group">Segurança</string>
     <string name="dictate__trust_user_certs_title">Confiar em certificados do usuário</string>
     <string name="dictate__trust_user_certs_summary">Confia em certificados de AC que você instalou, para endpoints auto-hospedados atrás de uma AC privada.</string>
+    <string name="dictate__client_cert_title">Certificado de cliente</string>
     <string name="dictate__stats_title">Estatísticas</string>
     <string name="dictate__stats_menu_summary">Palavras, tempo economizado, sequência e mais</string>
     <string name="dictate__history_title">Histórico</string>
@@ -1697,7 +1764,8 @@
     <string name="dictate__promo_milestone_count">%s ditados com o Dictate! 🎉</string>
     <string name="dictate__promo_milestone_action">Estatísticas</string>
     <string name="dictate__reasoning_effort_title">Esforço de raciocínio</string>
-    <string name="dictate__reasoning_effort_off">Desligado</string>
+    <string name="dictate__reasoning_effort_off">Padrão do provedor</string>
+    <string name="dictate__reasoning_effort_none">Sem raciocínio</string>
     <string name="dictate__reasoning_effort_off_summary">Padrão do provedor — deixe desligado para modelos sem raciocínio</string>
     <string name="dictate__reasoning_effort_minimal">Mínimo</string>
     <string name="dictate__reasoning_effort_minimal_summary">Mais rápido, menos raciocínio</string>
@@ -1706,6 +1774,9 @@
     <string name="dictate__reasoning_effort_medium">Médio</string>
     <string name="dictate__reasoning_effort_medium_summary">Equilíbrio entre raciocínio e velocidade</string>
     <string name="dictate__reasoning_effort_high">Alto</string>
+    <string name="dictate__reasoning_effort_xhigh">Muito alto</string>
+    <string name="dictate__reasoning_effort_max">Máximo</string>
+    <string name="dictate__reasoning_effort_app_default">{name} (padrão)</string>
     <string name="dictate__reasoning_effort_high_summary">Máximo raciocínio, mais lento</string>
     <string name="dictate__reasoning_effort_custom">Personalizado</string>
     <string name="dictate__action_save_audio">Salvar áudio</string>
@@ -2013,6 +2084,103 @@
     <string name="apptour63__outro_eyebrow">Essa é a 6.3</string>
     <string name="apptour63__outro_title">Menos desvios, o mesmo teclado</string>
     <string name="apptour63__outro_body">Nada muda no jeito como você dita — sua chave, seu servidor ou um modelo no aparelho. Você encontra todos os tours em Configurações › Sobre.</string>
+    <string name="apptour64__cta_languages">Escolher idiomas</string>
+    <string name="apptour64__cta_providers">Ver provedores</string>
+    <string name="apptour64__intro_eyebrow">Dictate 6.4</string>
+    <string name="apptour64__intro_title">Tradução no celular, símbolos do seu jeito</string>
+    <string name="apptour64__intro_body">Você digita num idioma e o campo se enche em outro, com a tradução feita neste aparelho. As duas páginas de símbolos podem ter as teclas que você escolher. E ainda: novos provedores e um modelo offline muito melhor, uma palavra que você diz para transformar um ditado numa instrução, e uma revisão de privacidade e segurança do app inteiro.</string>
+    <string name="apptour64__translate_eyebrow">Novo: traduzir</string>
+    <string name="apptour64__translate_title">Uma tradução que nunca sai do celular</string>
+    <string name="apptour64__translate_body">Toque em Traduzir na Smartbar e digite no campo acima dela — o campo do app vai se enchendo com a tradução enquanto você escreve. Os modelos da Mozilla fazem o trabalho neste aparelho, em 49 idiomas, e nada do que você digita é enviado para lugar nenhum. O Enter insere a tradução pronta antes de enviar, então nenhuma mensagem sai traduzida pela metade. Cada idioma é baixado uma única vez, e a lista mostra o tamanho dele antes do download.</string>
+    <string name="apptour64__symbols_eyebrow">Novo: seus próprios símbolos</string>
+    <string name="apptour64__symbols_title">Os símbolos que você usa, onde você quer</string>
+    <string name="apptour64__symbols_body">Em Teclado › Símbolos personalizados, as duas páginas de símbolos passam a ser suas, em todos os idiomas. Toque numa tecla na imagem da página, escolha o que ela digita e o que o toque longo oferece, e arraste tudo para a ordem que quiser. Uma paleta traz os símbolos que seu teclado ainda não tem. Enquanto você não mudar nenhuma tecla, as páginas ficam idênticas às originais, e um layout pronto pode ser exportado para compartilhar.</string>
+    <string name="apptour64__providers_eyebrow">Provedores e modelos offline</string>
+    <string name="apptour64__providers_title">Novos provedores e um modelo offline melhor</string>
+    <string name="apptour64__providers_body">O Grok, da xAI, agora também transcreve, em arquivo e ao vivo, com a mesma chave que já reformula. A Scaleway e a OVHcloud mantêm áudio e texto dentro da UE. No offline, o Parakeet Ultra substitui o Parakeet TDT 0.6B v3: os mesmos 670 MB e os mesmos 25 idiomas, com 29% menos erros em alemão. Se você usa o v3, baixe o Ultra na lista de modelos no aparelho e apague o antigo — até lá, o v3 continua funcionando. E a lista de provedores agora mostra só os que você usa; todos os outros ficam em “Adicionar provedor”, com uma busca.</string>
+    <string name="apptour64__command_eyebrow">Novo: palavra de comando</string>
+    <string name="apptour64__command_title">Diga a palavra, e o ditado vira uma instrução</string>
+    <string name="apptour64__command_body">Escolha uma palavra em Reformulação — “Jarvis”, por exemplo. Um ditado que começa com ela é executado como instrução ao vivo: sobre o texto selecionado ou, se nada estiver selecionado, como uma pergunta. Só a primeira palavra conta, então uma frase que apenas a menciona é escrita normalmente. E os prompts automáticos agora funcionam como deveriam: sempre recebem o ditado sobre o qual rodam, e um prompt que é só [texto entre colchetes] é adicionado ao final do jeito que está, em vez de ir para o modelo.</string>
+    <string name="apptour64__privacy_eyebrow">Privacidade e segurança</string>
+    <string name="apptour64__privacy_title">O app inteiro, revisado</string>
+    <string name="apptour64__privacy_body">Cada parte do Dictate passou por uma revisão de privacidade e segurança, e o que apareceu foi corrigido. Um ditado num campo de senha ou PIN fica fora do histórico, agora também pelo botão flutuante. O backup do Android na nuvem só leva suas chaves de API com criptografia de ponta a ponta. E “Confiar em certificados do usuário” agora é definido por conta de provedor, e não para todas de uma vez.</string>
+    <string name="apptour64__more_eyebrow">Além disso</string>
+    <string name="apptour64__more_title">Tudo o mais na 6.4</string>
+    <string name="apptour64__more_body">As mudanças menores, para quem quer os detalhes. Se não for o seu caso, pode pular.</string>
+    <string name="apptour64__more_typing">Digitação</string>
+    <string name="apptour64__more_typing_slips">As sugestões entendem os deslizes: uma letra na tecla errada, duas trocadas, um erro numa palavra digitada pela metade. A palavra que você queria aparece com muito mais frequência, e cada toque de tecla ficou mais rápido.</string>
+    <string name="apptour64__more_typing_autocorrect">Com a correção automática desligada, as correções continuam aparecendo na barra. A opção só decide se a barra de espaço troca a palavra.</string>
+    <string name="apptour64__more_typing_glide">A digitação deslizante encontra palavras que começam ou terminam com letra acentuada — em húngaro, russo, finlandês, polonês, turco e outros idiomas.</string>
+    <string name="apptour64__more_typing_swipe">Deslizar para o lado sobre as letras não troca mais o idioma, o que quase sempre acontecia sem querer. A tecla de globo continua trocando, e em Digitação por Gestos dá para trazer o gesto de volta.</string>
+    <string name="apptour64__more_typing_punctuation">Um sinal de pontuação logo depois de uma correção automática ocupa o espaço que ela deixou, e deslizar pela barra de espaço não pula mais de linha.</string>
+    <string name="apptour64__more_typing_calculator">A calculadora responde antes do “=”, e um toque no resultado completa a linha.</string>
+    <string name="apptour64__more_typing_size">O teclado lembra o tamanho para cada idioma.</string>
+    <string name="apptour64__more_typing_languages">O africâner agora é um idioma de teclado completo. Ao adicionar um layout novo, basta escolher o idioma — os outros campos se preenchem sozinhos.</string>
+    <string name="apptour64__more_dictation">Ditado</string>
+    <string name="apptour64__more_dictation_stop">Parar um ditado que ainda está esperando o servidor mantém a gravação, pronta para ser enviada de novo.</string>
+    <string name="apptour64__more_dictation_timeout">Uma conexão travada desiste depois de um tempo limite, e não de quatro, e uma requisição que o provedor recusou não é enviada de novo.</string>
+    <string name="apptour64__more_dictation_live">Uma palavra que você apaga durante um ditado ao vivo continua apagada, e dois ditados seguidos ganham um espaço entre eles.</string>
+    <string name="apptour64__more_dictation_hold">Ao segurar o microfone para falar: um toque lento continua sendo um toque, e segurar por menos de um segundo é descartado.</string>
+    <string name="apptour64__more_dictation_talkback">O TalkBack consegue encontrar e pressionar o microfone, e diz o que o ditado está fazendo.</string>
+    <string name="apptour64__more_clipboard">Área de transferência e emojis</string>
+    <string name="apptour64__more_clipboard_pins">Os itens fixados agora ficam embaixo, com abas para pular entre os grupos. “Itens fixados no topo” traz de volta a ordem antiga.</string>
+    <string name="apptour64__more_clipboard_chips">Os chips de links, e-mails e números ao lado de um texto copiado podem ser desativados.</string>
+    <string name="apptour64__more_clipboard_emoji">A linha de emojis rola e responde ao toque longo, e a busca de emojis mostra duas linhas.</string>
+    <string name="apptour64__more_elsewhere">Botão flutuante e relógio</string>
+    <string name="apptour64__more_elsewhere_bubble">O botão flutuante pode esperar um teclado abrir antes de aparecer, e escreve no campo da web que você tocou.</string>
+    <string name="apptour64__more_elsewhere_watch">No relógio, um ditado termina do jeito que o campo pede — enviar, pesquisar ou um sinal de confirmação —, com envio automático se você quiser, e a espera mostra os segundos.</string>
+    <string name="apptour64__outro_eyebrow">Essa é a 6.4</string>
+    <string name="apptour64__outro_title">Mais no celular, mais do seu jeito</string>
+    <string name="apptour64__outro_body">A tradução e o novo modelo offline funcionam sem conexão, e todo o resto continua rodando do jeito que você configurou — sua chave, seu servidor ou um modelo no aparelho. Você encontra todos os tours de novo em Configurações › Sobre.</string>
+    <string name="apptour65__intro_eyebrow">Dictate 6.5</string>
+    <string name="apptour65__intro_title">Menos erros offline e um plano B para o seu provedor</string>
+    <string name="apptour65__intro_body">O Fluid Speech Pro erra menos, direto no celular. Quando seu provedor não está acessível, outro assume. O botão flutuante dá conta de ditados longos, os provedores trazem modelos mais novos, e suas palavras personalizadas agora chegam a todos eles.</string>
+    <string name="apptour65__pro_eyebrow">Novo modelo offline</string>
+    <string name="apptour65__pro_title">Fluid Speech Pro: menos erros, direto no celular</string>
+    <string name="apptour65__pro_body">O Fluid Speech Pro é um novo modelo no aparelho para 25 idiomas europeus. Ele erra cerca de um quinto a menos que o Parakeet Ultra — em alemão, 4,7 palavras a cada cem em vez de 5,7 — e é só um pouco mais lento. Baixe-o na lista de modelos no aparelho (729 MB). O Ultra continua lá e funcionando; depois de trocar, apague-o se quiser o espaço de volta.</string>
+    <string name="apptour65__fallback_eyebrow">Novo: alternativa</string>
+    <string name="apptour65__fallback_title">Quando seu provedor não está acessível, outro assume</string>
+    <string name="apptour65__fallback_body">Em Provedores de IA › Transcrição, escolha um segundo provedor como Alternativa. Se o principal não estiver acessível — você está sem internet, ou o servidor de casa caiu —, a alternativa assume o ditado em segundos, e um ícone de desvio na Smartbar mostra isso. Um provedor que responde devagar ou com erro fica com o ditado, então nada é pago duas vezes. Com a transcrição no aparelho como alternativa, dá até para ditar onde não há sinal nenhum.</string>
+    <string name="apptour65__floating_eyebrow">Botão flutuante</string>
+    <string name="apptour65__floating_title">Ditados longos pelo botão flutuante</string>
+    <string name="apptour65__floating_body">Com o Ditado longo ativado, o botão flutuante ganha ao lado o botão “Próximo segmento”: cada parte é transcrita enquanto você continua falando, a legenda ao lado do botão vai mostrando o texto, e o texto inteiro vai para o campo quando você para. O botão também pode pausar, e você escolhe os Botões extras dele numa única lista. Segurar o botão abre um menu que também troca o idioma da transcrição.</string>
+    <string name="apptour65__providers_eyebrow">Provedores</string>
+    <string name="apptour65__providers_title">Modelos mais novos, e suas palavras personalizadas em todo lugar</string>
+    <string name="apptour65__providers_body">A ElevenLabs agora transcreve com o Scribe v3, que, segundo a ElevenLabs, comete 27% menos erros pelo mesmo preço; contas que escolheram o v2 continuam com ele. A AssemblyAI oferece o modelo “dictation”: texto limpo em menos de um segundo, sem hesitações nem frases recomeçadas, por cerca de três vezes o preço. E suas palavras personalizadas chegam a todos os provedores, no campo que cada um tem para elas, inclusive na transcrição em tempo real. Deepgram, AssemblyAI e ElevenLabs cobram um pouco a mais por elas.</string>
+    <string name="apptour65__more_title">Tudo o mais na 6.5</string>
+    <string name="apptour65__more_dictation_midsentence">Um ditado no meio de uma frase começa com letra minúscula e dispensa o ponto final, e os nomes continuam com maiúscula.</string>
+    <string name="apptour65__more_dictation_fullstop">Nova opção em Saída: “Omitir o ponto final” quando o ditado é uma frase só.</string>
+    <string name="apptour65__more_dictation_ondevice">A transcrição no aparelho carrega o modelo enquanto você ainda está falando, então o texto chega mais rápido depois que você para.</string>
+    <string name="apptour65__more_dictation_share">Uma gravação compartilhada com o Dictate ganha uma escolha de idioma própria, lembrada para a próxima vez.</string>
+    <string name="apptour65__more_dictation_voiceinput">Como entrada de voz do Android, o Dictate aparece em celulares em qualquer idioma, atende todo app que pede, e não fica mais embaixo de uma barra de navegação com botões.</string>
+    <string name="apptour65__more_providers">Provedores</string>
+    <string name="apptour65__more_providers_reasoning">O Esforço de raciocínio agora é definido em cada provedor e oferece só os valores que o modelo dele aceita. Uma escolha que você tinha feito passa para a mais próxima.</string>
+    <string name="apptour65__more_providers_luna">A OpenAI agora reformula com o GPT-6 Luna por padrão, já que a OpenAI desliga os modelos GPT-4 em janeiro.</string>
+    <string name="apptour65__more_providers_gemini">A transcrição em tempo real do Gemini não repete mais o texto anterior depois de uma pausa, e cumpre as instruções que você fala, como “deixe mais formal”.</string>
+    <string name="apptour65__more_providers_thinking">Os modelos de chat do Gemini podem transcrever no nível de raciocínio que você escolher.</string>
+    <string name="apptour65__more_providers_models">A AssemblyAI agora usa o Universal-3.5 Pro por padrão, e a Soniox, o stt-async-v6.</string>
+    <string name="apptour65__more_providers_azure">O Azure escreve palavrões como foram falados, em vez de asteriscos.</string>
+    <string name="apptour65__more_providers_network">O Proxy agora também leva a transcrição em tempo real e as listas de modelos, e uma conta de provedor pode apresentar um certificado de cliente, para servidores atrás do Cloudflare Access.</string>
+    <string name="apptour65__more_providers_ownserver">Prompts e gravações compartilhadas funcionam com um servidor próprio que não precisa de chave.</string>
+    <string name="apptour65__more_prompts">Prompts</string>
+    <string name="apptour65__more_prompts_instruction">A Formatação automática segue a instrução de reformulação que você escreveu.</string>
+    <string name="apptour65__more_prompts_question">Um prompt atua sobre uma pergunta ditada em vez de respondê-la.</string>
+    <string name="apptour65__more_prompts_field">Um prompt sem nada selecionado atua sobre o campo inteiro, e avisa quando um app não libera o campo.</string>
+    <string name="apptour65__more_typing_polish">As sugestões em polonês recolocam as letras que as pessoas deixam de fora: ą, ć, ę, ł, ń, ó, ś, ź, ż.</string>
+    <string name="apptour65__more_typing_addresses">Endereços de e-mail e nomes com pontos aparecem na barra do jeito que você digita.</string>
+    <string name="apptour65__more_typing_inside">Uma sugestão escolhida com o cursor dentro de uma palavra substitui a palavra inteira.</string>
+    <string name="apptour65__more_typing_enter">Um toque longo no Enter envia uma tecla Enter de verdade, para terminais.</string>
+    <string name="apptour65__more_settings">Backups e configurações</string>
+    <string name="apptour65__more_settings_backup">Um backup pode incluir suas chaves de API, protegidas por senha. A restauração mescla tudo sem duplicar nada e só apaga o que você marcou.</string>
+    <string name="apptour65__more_settings_prompts">Os prompts salvos acompanham o backup do próprio Android e a transferência de celular para celular.</string>
+    <string name="apptour65__more_settings_help">Uma linha Ajuda na tela inicial das configurações abre o novo guia do usuário.</string>
+    <string name="apptour65__more_settings_chinese">O Dictate agora está disponível em chinês tradicional (Taiwan), graças a um colaborador.</string>
+    <string name="apptour65__sayova_eyebrow">Do desenvolvedor do Dictate</string>
+    <string name="apptour65__sayova_title">SayOVA: um assistente de IA no seu relógio</string>
+    <string name="apptour65__sayova_body">Converse com o Google Gemini ou a OpenAI direto do seu relógio Wear OS: fale com naturalidade, interrompa quando quiser e leia a resposta enquanto ela chega. O SayOVA faz interpretação entre 21 idiomas, define timers, salva notas e prepara mensagens no seu celular. Assim como o Dictate, funciona com sua própria chave de API, sem conta.</string>
+    <string name="apptour65__outro_eyebrow">Essa é a 6.5</string>
+    <string name="apptour65__outro_title">Mais estável, onde quer que você dite</string>
+    <string name="apptour65__outro_body">O Fluid Speech Pro funciona sem conexão, a alternativa entra em ação quando seu servidor está fora do ar, e todo o resto continua rodando do jeito que você configurou — sua chave, seu servidor ou um modelo no aparelho. Você encontra todos os tours de novo em Configurações › Sobre.</string>
     <string name="changelog__v5_0_0">• NOVO: Digitação por deslize — deslize pelas teclas para escrever palavras inteiras, com dicionários por idioma baixados sob demanda. 👆\n• NOVO: Sugestões de palavras e autocorreção — os erros são corrigidos automaticamente e a palavra que você digitou fica a um toque. ✨\n• NOVO: Transcrição em tempo real — veja suas palavras aparecerem enquanto você fala, com OpenAI, Deepgram, Soniox, AssemblyAI e ElevenLabs. ⚡\n• NOVO: Mais três provedores de transcrição — ElevenLabs Scribe, Deepgram e AssemblyAI. ☁️\n• NOVO: Layout de ditado clássico — a tela de voz sem teclado do Dictate 3 está de volta, fixa ou a um simples deslize. 🎙️\n• NOVO: Biblioteca de prompts da comunidade — explore e compartilhe prompts de reformulação. 📚\n• NOVO: Estatísticas de ditado com marcos. 📊\n• NOVO: Modelo offline NVIDIA Parakeet, além de um filtro de silêncio que ignora as gravações vazias. 📴\n• Mais: um botão flutuante mais estável, controle do esforço de raciocínio, feedback tátil, um novo tema E-Reader e dezenas de correções. 🛠️</string>
     <string name="media__tab__gifs">GIFs</string>
     <string name="prefs__media__gif__title">GIFs</string>
@@ -2027,6 +2195,11 @@
     <string name="prefs__media__gif_setup__step3">Copie sua chave e cole no campo abaixo.</string>
     <string name="prefs__media__gif_setup__open_klipy">Abrir Painel de Parceiros KLIPY</string>
     <string name="prefs__media__gif_setup__key_label">Chave de API da KLIPY</string>
+    <string name="prefs__media__gif_content_filter">Pesquisa segura</string>
+    <string name="prefs__media__gif_content_filter__high">Rigorosa</string>
+    <string name="prefs__media__gif_content_filter__medium">Moderada</string>
+    <string name="prefs__media__gif_content_filter__low">Leve</string>
+    <string name="prefs__media__gif_content_filter__off">Desativada</string>
     <string name="prefs__media__gif_setup__privacy_note">Seus termos de busca só são enviados à KLIPY enquanto o painel de GIFs está aberto — nunca durante o ditado.</string>
     <string name="gif__search_placeholder">Buscar na KLIPY</string>
     <string name="gif__powered_by">Com tecnologia da KLIPY</string>
@@ -2034,6 +2207,10 @@
     <string name="gif__error">Não foi possível carregar os GIFs. Verifique sua conexão e chave de API.</string>
     <string name="gif__setup_needed">Adicione uma chave de API gratuita da KLIPY nas Configurações para buscar GIFs</string>
     <string name="gif__setup_needed_action">Configurar busca de GIFs</string>
+    <string name="gif__search_off">A busca de GIFs está desativada</string>
+    <string name="quick_action__forward_delete__tooltip">Apagar o caractere após o cursor</string>
+    <string name="dictate__error_no_rewording_model">Escolha um modelo de reformulação para %1$s</string>
+    <string name="dictate__model_placeholder_required">obrigatório: escolha ou digite um modelo</string>
     <string name="gif__copied_to_clipboard">GIF copiado para a área de transferência — mantenha pressionado para colar</string>
     <string name="gif__insert_failed">Não foi possível inserir o GIF</string>
     <string name="quick_action__ime_ui_mode_gif">GIF</string>
@@ -2130,6 +2307,25 @@
     <string name="dictate__action_top_up">Recarregar crédito</string>
     <string name="dictate__promo_low_credit_message">Crédito quase no fim.</string>
     <string name="dictate__promo_low_credit_action">Recarregar</string>
+    <string name="dictate__promo_sayova_message">Novo app: IA no seu relógio</string>
+    <string name="dictate__promo_sayova_action">Conhecer</string>
+    <string name="about__more_apps__title">Mais apps</string>
+    <string name="about__more_apps__summary">SayOVA e TunerToGo para seu relógio</string>
+    <string name="about__more_apps__tunertogo_tagline">Afinador de instrumentos para Wear OS</string>
+    <string name="about__more_apps__tunertogo_description">Um afinador preciso sempre no seu pulso, pronto assim que você pega o instrumento.</string>
+    <string name="about__more_apps__tunertogo_feature_instruments">Violão, guitarra, baixo, ukulele, violino e mais, com detecção automática de cordas</string>
+    <string name="about__more_apps__tunertogo_feature_chromatic">Modo cromático para qualquer outro instrumento e para a sua voz</string>
+    <string name="about__more_apps__tunertogo_feature_vibration">Uma vibração curta quando a corda está afinada, para os olhos ficarem nas tarraxas</string>
+    <string name="about__more_apps__tunertogo_feature_privacy">Sem acesso à internet, sem anúncios: o som é analisado no relógio e nunca é salvo</string>
+    <string name="about__more_apps__tunertogo_requirements">Requer um relógio com Wear OS 3 ou mais recente, com microfone. Funciona sem app no celular.</string>
+    <string name="about__more_apps__intro">Também de DevEmperor, o desenvolvedor do Dictate:</string>
+    <string name="about__more_apps__sayova_tagline">Assistente de voz com IA para Wear OS</string>
+    <string name="about__more_apps__sayova_description">Fale com o Google Gemini ou a OpenAI direto do relógio: com naturalidade, interrompa quando quiser e leia a resposta enquanto a ouve.</string>
+    <string name="about__more_apps__sayova_feature_interpreter">Intérprete entre 21 idiomas, com os dois lados em texto</string>
+    <string name="about__more_apps__sayova_feature_tasks">Define timers e alarmes, salva notas e pesquisa na web</string>
+    <string name="about__more_apps__sayova_feature_phone">Prepara mensagens, compromissos e rotas no seu celular, prontos para você enviar</string>
+    <string name="about__more_apps__sayova_feature_privacy">Sua própria chave de API: sem conta, sem rastreamento, código aberto</string>
+    <string name="about__more_apps__sayova_requirements">Requer um relógio com Wear OS 3 ou mais recente, com microfone, e uma chave de API do Google Gemini ou da OpenAI. O uso é cobrado pelo seu provedor.</string>
     <string name="prefs__media__sticker__title">Figurinhas</string>
     <string name="prefs__media__sticker_folder__title">Pasta de figurinhas</string>
     <string name="prefs__media__sticker_folder__summary_unset">Escolha uma pasta com imagens suas</string>
@@ -2197,8 +2393,8 @@
     <string name="sticker__source_hint">São pontos de partida, não garantias — se a pasta não existir, o seletor abre como sempre. Apps que guardam as figurinhas para si, como o teclado da Samsung, só conseguem compartilhá-las com o Dictate.</string>
     <string name="sticker__import_progress">Copiando {done} de {total}</string>
     <string name="sticker__import_cancel">Toque para parar. O que já foi copiado fica.</string>
-    <string name="sticker__refused_declares_nothing">Este app não aceita imagens do teclado — copiado para a área de transferência, toque e segure para colar</string>
-    <string name="sticker__refused_accepts_only">Este app só aceita {accepted}, esta figurinha é {own} — copiado para a área de transferência, toque e segure para colar</string>
+    <string name="sticker__refused_declares_nothing">Copiado — toque e segure para colar. Este app não aceita imagens do teclado.</string>
+    <string name="sticker__refused_accepts_only">Copiado — toque e segure para colar. Este app só aceita {accepted}, esta figurinha é {own}.</string>
     <string name="sticker__move_to_pack">Mover para um pacote</string>
     <string name="sticker__pack_none">Sem pacote</string>
     <string name="sticker__move_failed">Não foi possível mover a figurinha</string>

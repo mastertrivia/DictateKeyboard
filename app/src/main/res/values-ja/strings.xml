@@ -125,6 +125,10 @@
     <string name="settings__home__title" comment="Title of the Home screen">{app_name}へようこそ</string>
     <string name="settings__home__ime_not_enabled" comment="Error message shown in Home fragment when Dictate Keyboard is not enabled in the system">{app_name}がシステムで有効になっていないため、入力方法として使用できません。この問題を解決するには、ここをタップしてください。</string>
     <string name="settings__home__ime_not_selected" comment="Warning message shown in Home fragment when Dictate Keyboard is not selected as the default keyboard">{app_name}は、デフォルトの入力方法として選択されていません。この問題を解決するには、ここをタップしてください。</string>
+    <string name="dictate__settings_unreadable_card">設定を読み込めなかったため、Dictate は初期設定で起動しました。ここをタップすると元に戻せます。</string>
+    <string name="dictate__settings_unreadable_title">設定を復元しますか？</string>
+    <string name="dictate__settings_unreadable_message">起動時に Dictate は設定ファイルを読み込めませんでした。ファイルはそのまま保管し、初期設定で起動しています。「復元」でプロバイダー、キー、プロンプト、設定を元どおりに戻せます。「削除」で古いファイルを削除します。</string>
+    <string name="dictate__settings_restore_failed">古い設定はまだ読み込めません。</string>
     <string name="settings__search__title" comment="Title of the settings search screen">設定を検索</string>
     <string name="settings__search__placeholder" comment="Placeholder in the settings search field">設定を検索…</string>
     <string name="settings__search__recent" comment="Header above recently used search terms">最近の検索</string>
@@ -134,10 +138,14 @@
     <string name="settings__search__keywords__text_expansion" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the typing-shortcut setting, which lets a short trigger expand into a saved block of text. Translate as the words people in your language would actually type when looking for that feature, separated by spaces. Do not translate word for word; add or drop terms as makes sense.">定型文 テキスト展開 短縮 スニペット マクロ 単語登録 snippet text expansion</string>
     <string name="settings__search__keywords__selection_metrics" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting which shows how many words and characters are selected. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">文字数 単語数 カウント 統計</string>
     <string name="settings__search__keywords__trim_on_copy" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting which removes spaces and line breaks at the ends of copied text. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">トリミング 空白 削除 コピー 切り取り</string>
+    <string name="settings__search__keywords__seam_case" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting which writes a dictation's first letter small inside a sentence and as a capital after its end. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">大文字 小文字 頭文字 先頭の文字</string>
+    <string name="settings__search__keywords__final_full_stop" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting which leaves the full stop off a dictation of one sentence. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">句点 句読点 ピリオド まる 文末 句点なし</string>
     <string name="settings__search__keywords__clear_cache">キャッシュ ストレージ 空き容量 一時ファイル 削除 クリア 掃除</string>
+    <string name="settings__search__keywords__keyboard_size">高さ 大きく 小さく サイズ変更 リサイズ</string>
     <string name="settings__search__keywords__momentary_layer">長押し スライド 記号 レイヤー 一時 句読点 123 iphone</string>
     <string name="settings__search__keywords__emoji_row">絵文字 行 バー 最近 使った キーボード 上 クイック</string>
     <string name="settings__search__keywords__request_timeout">タイムアウト 時間切れ 遅い 待機 接続 秒</string>
+    <string name="settings__search__keywords__floating_side_buttons">元に戻す キャンセル 一時停止 再開 取り消し</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">言語と入力</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">言語名の表示形式</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">サブタイプの言語でキーボードラベルを表示</string>
@@ -421,6 +429,28 @@
     <string name="pref__keyboard__number_row__summary" comment="Preference summary">文字レイアウトの上に数字行を表示します</string>
     <string name="pref__keyboard__hinted_number_row_mode__label" comment="Preference title">ヒント付き数字行モード</string>
     <string name="pref__keyboard__hinted_symbols_mode__label" comment="Preference title">ヒント付き記号モード</string>
+    <string name="settings__custom_symbols__title">カスタム記号</string>
+    <string name="pref__keyboard__custom_symbols__label">カスタム記号を使用</string>
+    <string name="custom_symbols__edit_key">キーを編集</string>
+    <string name="custom_symbols__key">記号</string>
+    <string name="custom_symbols__currency">言語の通貨</string>
+    <string name="custom_symbols__long_press">長押し時</string>
+    <string name="custom_symbols__add_placeholder">追加（例: ✔ ☑ ✅）</string>
+    <string name="custom_symbols__insert_as">挿入先</string>
+    <string name="custom_symbols__target_key">キー</string>
+    <string name="custom_symbols__target_long_press">長押し</string>
+    <string name="custom_symbols__palette_math">数学</string>
+    <string name="custom_symbols__palette_arrows">矢印</string>
+    <string name="custom_symbols__palette_currencies">通貨</string>
+    <string name="custom_symbols__palette_punctuation">句読点</string>
+    <string name="custom_symbols__palette_shapes">図形</string>
+    <string name="custom_symbols__palette_greek">ギリシャ文字</string>
+    <string name="custom_symbols__palette_scripts">上付き・下付き</string>
+    <string name="custom_symbols__reset_all">すべてのキーをリセット</string>
+    <string name="custom_symbols__reset_all_confirm">すべてのキーをデフォルトに戻しますか？</string>
+    <string name="custom_symbols__import_confirm">記号をこのファイルの内容で置き換えますか？</string>
+    <string name="custom_symbols__import_done">記号をインポートしました</string>
+    <string name="custom_symbols__import_invalid">記号ファイルではありません</string>
     <string name="pref__keyboard__utility_key_enabled__label" comment="Preference title">ユーティリティキーを表示</string>
     <string name="pref__keyboard__utility_key_enabled__summary" comment="Preference summary">スペースバーの横に設定可能なユーティリティキーを表示</string>
     <string name="pref__keyboard__utility_key_action__label" comment="Preference title">ユーティリティキーのアクション</string>
@@ -429,6 +459,7 @@
     <string name="pref__keyboard__font_size_multiplier__label" comment="Preference title">フォントサイズ倍率</string>
     <string name="pref__keyboard__group_layout__label" comment="Preference group title">レイアウト</string>
     <string name="pref__keyboard__landscape_input_ui_mode__label" comment="Preference value">横向き時のフルスクリーン入力</string>
+    <string name="pref__keyboard__keyboard_size__label">キーボードのサイズ</string>
     <string name="pref__keyboard__key_spacing__label" comment="Preference title">キーの間隔</string>
     <string name="pref__keyboard__key_spacing__summary" comment="Preference summary">縦 {v}%、横 {h}% — 間隔を広げるとキーボードではなくキーが小さくなります。</string>
     <string name="pref__keyboard__group_keypress__label" comment="Preference group title">キー入力</string>
@@ -561,6 +592,7 @@
     <string name="pref__gestures__delete_key_long_press__label" comment="Preference title">削除キーを長押し</string>
     <string name="pref__gestures__swipe_velocity_threshold__label" comment="Preference title">スワイプ速度の閾値</string>
     <string name="pref__gestures__swipe_distance_threshold__label" comment="Preference title">スワイプ距離の閾値</string>
+    <string name="settings__help__title">ヘルプ</string>
     <string name="settings__other__title" comment="Title of Other settings">その他</string>
     <string name="pref__other__settings_theme__label" comment="Label of Settings theme preference in Other">設定テーマ</string>
     <string name="pref__other__settings_theme__auto_amoled" comment="Possible value of Settings theme preference in Other">システムデフォルト (AMOLED)</string>
@@ -610,8 +642,8 @@
     <string name="setup__select_ime__title">{app_name}を選択</string>
     <string name="setup__select_ime__description">{app_name}はシステムで有効になりました。アクティブに使用するには、入力セレクターダイアログで{app_name}を選択して切り替えてください！</string>
     <string name="setup__select_ime__switch_keyboard_btn">キーボードを切り替える</string>
-    <string name="setup__grant_notification_permission__title">クラッシュレポート通知を許可</string>
-    <string name="setup__grant_notification_permission__description">Android 13以降、アプリは通知を送信するために許可を求める必要があります。\n Dictateでは、これはクラッシュ発生時にクラッシュレポート画面を開くためにのみ使用されます。\n この許可はシステム設定でいつでも変更できます。\n </string>
+    <string name="setup__grant_notification_permission__title">通知を許可</string>
+    <string name="setup__grant_notification_permission__description">Android 13 以降、アプリは通知を表示する前に許可を求める必要があります。Dictate Keyboard は、フローティングボタンの録音中、音声モデルのダウンロード中、ウォッチがスマートフォン経由で音声入力しているときに通知を表示し、アプリがクラッシュした場合はクラッシュレポートを開きます。この設定はシステム設定でいつでも変更できます。</string>
     <string name="setup__grant_notification_permission__btn">許可を与える</string>
     <string name="setup__finish_up__title">完了</string>
     <string name="setup__finish_up__description_p1">{app_name}はシステムで有効になり、カスタマイズの準備ができました。</string>
@@ -632,6 +664,17 @@
     <string name="backup_and_restore__back_up__credentials_warning">このアーカイブには API キーとパスワードが平文で入っており、Dictate Cloud の残高も含まれます。受け取った人は誰でもあなたの負担で音声入力できます。他人に渡さないでください。すでに渡してしまった場合は、プロバイダー側でキーを変更してください。下でチェックされているものはすべて一緒に入ります。文字起こしの履歴やクリップボードも含まれます。</string>
     <string name="backup_and_restore__back_up__credentials_excluded_note">このアーカイブには API キー、パスワード、Dictate Cloud の残高は含まれていないので、他人に渡せます。ただし、あなたのキーも復元されません。下でチェックされているものはそのまま入っており、文字起こしの履歴やクリップボードも含まれます。</string>
     <string name="backup_and_restore__back_up__personal_content_note">このアーカイブに API キーとパスワードは含まれていませんが、下でチェックされているものはすべて入ります。保存された録音を含む文字起こしの履歴、クリップボード、プロンプト、キーボードがあなたから学習した単語です。</string>
+    <string name="backup_and_restore__back_up__encrypted_note">このアーカイブはパスワードで暗号化され、下でチェックされているものはすべてそのパスワードでしか復元できません。パスワードを忘れると、誰もこのバックアップを復元できません。あなた自身も同じです。</string>
+    <string name="backup_and_restore__back_up__password">パスワード保護</string>
+    <string name="backup_and_restore__back_up__password_enabled">パスワードで暗号化</string>
+    <string name="backup_and_restore__back_up__password_too_short">{count} 文字以上</string>
+    <string name="backup_and_restore__back_up__password_mismatch">パスワードが一致しません</string>
+    <string name="backup_and_restore__password">パスワード</string>
+    <string name="backup_and_restore__password_repeat">パスワード（確認）</string>
+    <string name="backup_and_restore__restore__encrypted">このバックアップアーカイブはパスワードで保護されています。内容を表示するにはパスワードを入力してください。</string>
+    <string name="backup_and_restore__restore__unlock">ロック解除</string>
+    <string name="backup_and_restore__restore__wrong_password">パスワードが違います</string>
+    <string name="backup_and_restore__restore__encrypted_unreadable">このアーカイブを開けません。破損しているか、新しいバージョンの Dictate で作成されています。</string>
     <string name="backup_and_restore__back_up__files_ime_keyboard">キーボード拡張機能</string>
     <string name="backup_and_restore__back_up__files_ime_spelling">スペル拡張機能 / 辞書</string>
     <string name="backup_and_restore__back_up__files_ime_theme">テーマ拡張機能</string>
@@ -695,6 +738,7 @@
     <string name="clip__paste_item">貼り付け</string>
     <string name="clip__back_to_text_input">テキスト入力に戻る</string>
     <string name="clip__cant_paste">このアプリはこのコンテンツの貼り付けを許可していません。</string>
+    <string name="clip__media_copied_to_clipboard">コピーしました — 長押しで貼り付けられます。このアプリはキーボードからの画像を受け付けません。</string>
     <string name="clipboard__cleared_primary_clip">メインクリップを消去しました</string>
     <string name="clipboard__cleared_history">履歴を消去しました</string>
     <string name="clipboard__cleared_full_history">全履歴を消去しました</string>
@@ -846,7 +890,7 @@
     <string name="ext__addon_management_box__managing_placeholder">{extensions}を管理中</string>
     <string name="ext__addon_management_box__addon_manager_info">拡張機能のインポート、エクスポート、作成、カスタマイズ、削除に関連するすべてのタスクは、集中管理されたアドオンマネージャーを通じて処理できます。</string>
     <string name="ext__addon_management_box__go_to_page">{ext_home_title} に移動</string>
-    <string name="ext__home__info">Dictateアドオンストアから拡張機能をダウンロードしてインストールしたり、インターネットからダウンロードした拡張機能ファイルをインポートしたりできます。</string>
+    <string name="ext__home__info">拡張機能でテーマ、キーボードレイアウト、言語パックを追加できます。拡張機能ファイルをインポートすると追加され、インストール済みのものは下に表示されます。</string>
     <string name="ext__home__visit_store">アドオンストアにアクセス</string>
     <string name="ext__home__manage_extensions">インストール済み拡張機能を管理</string>
     <string name="ext__list__view_details">詳細を表示</string>
@@ -1198,9 +1242,6 @@
     <string name="dictate__floating_button_apps_search">アプリを検索</string>
     <string name="dictate__floating_button_apps_none">「{search_term}」に一致するアプリはありません</string>
     <string name="dictate__floating_button_design_title">ボタンのスタイル</string>
-    <string name="dictate__floating_button_haptic_summary_off">タップ時に振動しません。</string>
-    <string name="dictate__floating_button_haptic_summary_on">ボタンをタップすると短く振動します。</string>
-    <string name="dictate__floating_button_haptic_title">タップ時に振動</string>
     <string name="dictate__floating_button_no_prompts">言い換えプロンプトがまだありません。Dictate の設定で追加してください。</string>
     <string name="dictate__floating_button_remember_position_summary_off">すべてのアプリで共通の位置。</string>
     <string name="dictate__floating_button_remember_position_summary_on">アプリごとにボタンの位置を保持します。</string>
@@ -1213,12 +1254,12 @@
     <string name="dictate__floating_button_snap_summary_on">ドラッグ後、ボタンは最も近い端に吸着します。</string>
     <string name="dictate__floating_button_snap_title">端に吸着</string>
     <string name="dictate__interrupted_recording">中断されました ({time})</string>
+    <string name="dictate__transcription_stopped">停止しました。録音は保持済み</string>
+    <string name="dictate__transcription_stopped_in_history">停止しました。録音は履歴にあります</string>
     <string name="dictate__providers_summary_both">文字起こし: {transcription} · 言い換え: {rewording}</string>
     <string name="dictate__remember_last_dictation_summary">直前の音声入力を保持し、フローティングボタンで取り消したり、クラシックレイアウトで再挿入したりできるようにします。</string>
     <string name="dictate__remember_last_dictation_title">最後の音声入力を記憶</string>
     <string name="changelog__v4_2_0">• 新機能: フローティング音声入力ボタン — 別のキーボードが有効でも、どのアプリにも直接音声入力できます。3つのスタイル（ピル、リング、オーブ）から選び、話すとライブ波形が表示され、端に吸着させながらどこへでもドラッグでき、色とサイズを設定し、長押しで言い換えられます。設定 ▸ Dictate ▸ フローティングボタンでオンにできます。\n• 新機能：Google Gemini — 文字起こしと書き換えに自分の AI Studio API キーを使えます。\n• プロンプトがデフォルトでキーの上の常時表示の行に表示されるようになりました。\n• ブラウザーや他のキーボードを含む、アプリ全体でのより確実なテキスト挿入。</string>
-    <string name="dictate__promo_floating_button_message">新機能：どのアプリでも音声入力</string>
-    <string name="dictate__promo_floating_button_action">試す</string>
     <string name="setup__floating_button__btn">フローティングボタンを設定</string>
     <string name="setup__nav_back">戻る</string>
     <string name="setup__nav_next">次へ</string>
@@ -1252,6 +1293,7 @@
     <string name="dictate__error_transcription_failed">文字起こしに失敗しました。</string>
     <string name="dictate__error_unknown">文字起こし中に不明なエラーが発生しました。</string>
     <string name="dictate__error_rewording_failed">言い換えに失敗しました。</string>
+    <string name="dictate__error_prompt_field_unreadable">テキスト全体を読み取れません – 先に選択してください</string>
     <string name="dictate__error_rewording_default_model">%1$s は %2$s の組み込みの既定モデルで、あなたが選んだものではありません。「AIプロバイダ」で書き換え用モデルを選んでください。</string>
     <string name="dictate__notice_rewording_failed">言い換えに失敗しました – 元のテキストを挿入しました</string>
     <string name="dictate__error_overlay_insert_clipboard">このアプリはテキストを受け付けませんでした。クリップボードにあります — 入力欄を長押しして貼り付けてください。</string>
@@ -1265,7 +1307,7 @@
     <string name="dictate__error_network">インターネット接続がありません</string>
     <string name="dictate__error_server">プロバイダーが利用できません – もう一度お試しください</string>
     <string name="dictate__error_try_on_device">接続なし – 端末内で試す</string>
-    <string name="dictate__error_try_on_device_detail">端末内の文字起こしは接続をまったく必要としません。プロバイダーがブロックされている場合にも、電波がない場合にも役立ちます。「AIプロバイダー」で設定し、「オフライン時のフォールバック」をオンにすると、自動的に引き継ぎます。</string>
+    <string name="dictate__error_try_on_device_detail">端末内の文字起こしは接続をまったく必要としません。プロバイダーがブロックされている場合にも、電波がない場合にも役立ちます。「AIプロバイダー」で設定し、「フォールバック」で選ぶと、自動的に引き継ぎます。</string>
     <string name="dictate__action_settings">設定を開く</string>
     <string name="dictate__action_error_details">エラーの詳細を表示</string>
     <string name="dictate__error_details_title">エラーの詳細</string>
@@ -1299,6 +1341,7 @@
     <string name="dictate__model_default_summary">プロバイダーの既定</string>
     <string name="dictate__custom_server_title">カスタムサーバー</string>
     <string name="dictate__base_url_title">ベースURL</string>
+    <string name="dictate__base_url_cleartext_warning">暗号化されていません: API キーと録音は平文で送信されます。自分のネットワーク内なら問題ありませんが、他の Wi-Fi では第三者に読まれるおそれがあります。</string>
     <string name="dictate__base_url_placeholder">https://your-server/v1/</string>
     <string name="dictate__base_url_required">カスタムプロバイダーには必須です</string>
     <string name="dictate__value_not_set">未設定</string>
@@ -1326,18 +1369,24 @@
     <string name="dictate__providers_region_eu">欧州連合</string>
     <string name="dictate__providers_region_jp">日本</string>
     <string name="dictate__providers_region_in">インド</string>
+    <string name="dictate__providers_region_cn">中国（本土）</string>
     <string name="dictate__providers_region_global">全世界</string>
     <string name="dictate__providers_custom_title">カスタムサーバー</string>
     <string name="dictate__providers_get_key">APIキーを取得</string>
     <string name="dictate__providers_field_name">名前</string>
     <string name="dictate__providers_field_transcription_model">文字起こしモデル</string>
+    <string name="dictate__providers_field_transcription_reasoning">文字起こしの推論の労力</string>
     <string name="dictate__providers_field_chat_model">言い換えモデル</string>
     <string name="dictate__providers_test">接続をテスト</string>
     <string name="dictate__providers_test_transcribe">文字起こしをテスト</string>
     <string name="dictate__providers_check_no_key">先にAPIキーを入力してください。</string>
-    <string name="dictate__providers_check_credentials_ok">認証情報を確認 · {count} 個のモデル</string>
+    <plurals name="dictate__providers_check_credentials_ok">
+        <item quantity="other">認証情報を確認 · {count} 個のモデル</item>
+    </plurals>
     <string name="dictate__providers_check_credentials_ok_nocount">認証情報を確認</string>
-    <string name="dictate__providers_check_endpoint_ok">サーバーに到達 · {count} 個のモデル</string>
+    <plurals name="dictate__providers_check_endpoint_ok">
+        <item quantity="other">サーバーに到達 · {count} 個のモデル</item>
+    </plurals>
     <string name="dictate__providers_check_credentials_untested">文字起こしは未テストです。</string>
     <string name="dictate__providers_check_transcription_ok">文字起こしを確認</string>
     <string name="dictate__providers_check_transcription_text">返ってきた内容：「{text}」</string>
@@ -1345,6 +1394,14 @@
     <string name="dictate__providers_check_failed_connection">接続テストに失敗しました</string>
     <string name="dictate__providers_check_failed_transcription">文字起こしテストに失敗しました</string>
     <string name="dictate__providers_check_err_auth">キーが拒否されました。キーと、アドレスが同じアカウントのものかを確認してください。</string>
+    <string name="dictate__providers_check_err_model">キーは有効ですが、このモデルは使用できません。別のモデルを選ぶか、プロバイダーのプロジェクト設定でこのモデルを許可してください。</string>
+    <string name="dictate__error_model_unavailable">このキーではモデルを利用できません</string>
+    <string name="dictate__model_retiring_short">{provider}は{date}に{model}の提供を終了します</string>
+    <string name="dictate__model_retired_short">{provider}は{model}の提供を終了しました</string>
+    <string name="dictate__model_retiring_action">変更</string>
+    <string name="dictate__model_retiring_field">{provider}は{date}にこのモデルの提供を終了します。</string>
+    <string name="dictate__model_retired_field">{provider}は{date}にこのモデルの提供を終了しました。</string>
+    <string name="dictate__model_replacement">推奨される代替モデル：{model}</string>
     <string name="dictate__providers_check_err_quota">キーは有効ですが、アカウントの残量がないか上限を超えています。プロバイダーでプランを確認してください。</string>
     <string name="dictate__providers_check_err_network">サーバーに接続できませんでした。アドレスとインターネット接続を確認してください。</string>
     <string name="dictate__providers_check_err_timeout">時間内に応答がありませんでした。プロバイダーが混雑している可能性があります。もう一度お試しください。</string>
@@ -1375,7 +1432,9 @@
     <string name="dictate__model_picker_title">モデルを選択</string>
     <string name="dictate__model_picker_search">モデルIDを検索または入力</string>
     <string name="dictate__model_picker_loading">モデルを読み込み中…</string>
-    <string name="dictate__model_picker_count">{count}モデル</string>
+    <plurals name="dictate__model_picker_count">
+        <item quantity="other">{count}モデル</item>
+    </plurals>
     <string name="dictate__model_picker_refresh">更新</string>
     <string name="dictate__model_picker_use_custom">「{model}」を使用</string>
     <string name="dictate__recording_group">録音</string>
@@ -1411,6 +1470,10 @@
     <string name="dictate__paragraph_split_title">段落に分割</string>
     <string name="dictate__paragraph_split_off">オフ</string>
     <string name="dictate__paragraph_split_value">{n}語以降</string>
+    <string name="dictate__drop_final_full_stop_title">文末の句点を省く</string>
+    <string name="dictate__seam_case_title">最初の文字を文に合わせる</string>
+    <string name="dictate__seam_case_summary">文の途中では小文字、文の終わりの後は大文字</string>
+    <string name="dictate__drop_final_full_stop_summary">音声入力が1文だけのときに限ります。複数の文では句読点をすべて残します</string>
     <string name="dictate__realtime_title">リアルタイム文字起こし</string>
     <string name="dictate__realtime_summary">対応するプロバイダーで、停止後ではなく話しながら文字起こしします。</string>
     <string name="dictate__realtime_mode_off">オフ</string>
@@ -1434,7 +1497,7 @@
     <string name="dictate__providers_field_realtime_model">リアルタイムモデル</string>
     <string name="dictate__providers_custom_realtime">リアルタイム ストリーミング</string>
     <string name="dictate__providers_custom_realtime_summary">このサーバーは /v1/realtime で OpenAI のリアルタイム プロトコルに対応しています</string>
-    <string name="dictate__providers_custom_warm_up">推敲の前に起こす</string>
+    <string name="dictate__providers_custom_warm_up">早めに起こす</string>
     <string name="dictate__providers_custom_warm_up_summary">早めにサーバーへ接続し、休止中のマシンが起動する時間を稼ぎます</string>
     <string name="dictate__providers_realtime_model_default">デフォルト</string>
     <string name="dictate__instant_recording_title">即時録音</string>
@@ -1544,7 +1607,9 @@
     <string name="dictate__prompt_auto_apply_title">自動的に適用</string>
     <string name="dictate__prompt_auto_apply_summary">このプロンプトをすべての文字起こしに自動的に実行します</string>
     <string name="dictate__prompt_reasoning_title">推論</string>
-    <string name="dictate__prompt_reasoning_default">デフォルト</string>
+    <string name="dictate__prompt_reasoning_default">プロバイダーの設定</string>
+    <string name="dictate__prompt_reasoning_little">推論少なめ</string>
+    <string name="dictate__prompt_reasoning_much">推論多め</string>
     <string name="dictate__prompt_badge_selection">選択が必要</string>
     <string name="dictate__prompt_badge_auto">自動的に適用</string>
     <string name="dictate__example_prompt_fix_grammar_name">文法を修正</string>
@@ -1669,8 +1734,10 @@
     <plurals name="dictate__local_model_languages">
         <item quantity="other">{count}言語</item>
     </plurals>
-    <string name="dictate__local_fallback_title">オフライン時のフォールバック</string>
-    <string name="dictate__local_fallback_summary">オフライン時、プロバイダーが失敗したらダウンロード済みモデルで端末上で文字起こしします</string>
+    <string name="dictate__fallback_title">フォールバック</string>
+    <string name="dictate__fallback_off">オフ</string>
+    <string name="dictate__fallback_hint">文字起こしプロバイダーに接続できないときに、音声入力を引き継ぎます。</string>
+    <string name="dictate__providers_transcription_with_fallback">{provider} · フォールバック：{fallback}</string>
     <string name="backup_and_restore__back_up__files_dictate_prompts">保存された言い換えプロンプト</string>
     <string name="dictate__floating_button_undo_failed">元に戻せませんでした。テキストが変更された可能性があります。</string>
     <string name="dictate__floating_button_copy_to_clipboard_title">口述をすべてクリップボードにコピー</string>
@@ -1678,9 +1745,7 @@
     <string name="dictate__floating_button_copy_to_clipboard_summary_off">口述は挿入されるだけで、クリップボードにはコピーされません。</string>
     <string name="dictate__floating_button_menu_group">長押しメニュー</string>
     <string name="dictate__floating_button_menu_settings_title">Dictate の設定</string>
-    <string name="dictate__floating_button_undo_summary_off">元に戻すボタンを表示しません。</string>
-    <string name="dictate__floating_button_undo_summary_on">音声入力後、ボタンの横に元に戻すボタンが表示され、ワンタップで挿入したテキストを削除できます。</string>
-    <string name="dictate__floating_button_undo_title">元に戻すボタン</string>
+    <string name="dictate__floating_button_side_buttons_title">追加のボタン</string>
     <string name="dictate__mappings_add">マッピングを追加</string>
     <string name="dictate__mappings_editor_title">マッピング</string>
     <string name="dictate__mappings_empty_summary">ルールを追加すると、すべての文字起こしで単語や語句を自動置換します — 正確で、AI トークン不要。</string>
@@ -1711,6 +1776,8 @@
     <string name="dictate__mappings_wholeword_summary">独立した単語のみを置き換え、長い単語の一部に一致するものは置き換えません。</string>
     <string name="dictate__mappings_wholeword_title">単語全体のみ</string>
     <string name="dictate__wear_standalone_summary">API キーを時計に送れば、近くにスマートフォンがなくても音声入力できます。</string>
+    <string name="dictate__wear_tether_notif_channel_name">ウォッチからの音声入力</string>
+    <string name="dictate__wear_tether_notif_title">ウォッチの音声を文字起こし中…</string>
     <string name="dictate__wear_standalone_title">キーを時計に同期</string>
     <string name="emoji__search__hint">絵文字を検索</string>
     <string name="emoji__row__open_panel">すべての絵文字を開く</string>
@@ -1742,9 +1809,9 @@
     <string name="dictate__audio_source_voice_recognition_summary">音声向けに最適化され処理が少なめ — 文字起こしが不正確なら試してください</string>
     <string name="dictate__audio_source_unprocessed">未処理（生）</string>
     <string name="dictate__audio_source_unprocessed_summary">処理は一切なし。スマートフォンが非対応の場合は音声認識に戻ります</string>
-    <string name="dictate__security_group">セキュリティ</string>
     <string name="dictate__trust_user_certs_title">ユーザー証明書を信頼</string>
     <string name="dictate__trust_user_certs_summary">自分でインストールした CA 証明書を信頼します（プライベート CA 配下の自己ホスト型エンドポイント用）。</string>
+    <string name="dictate__client_cert_title">クライアント証明書</string>
     <string name="dictate__stats_title">統計</string>
     <string name="dictate__stats_menu_summary">単語数・節約時間・連続日数など</string>
     <string name="dictate__history_title">履歴</string>
@@ -1824,7 +1891,8 @@
     <string name="dictate__promo_milestone_count">Dictate で %s 回! 🎉</string>
     <string name="dictate__promo_milestone_action">統計</string>
     <string name="dictate__reasoning_effort_title">推論の労力</string>
-    <string name="dictate__reasoning_effort_off">オフ</string>
+    <string name="dictate__reasoning_effort_off">プロバイダーの既定</string>
+    <string name="dictate__reasoning_effort_none">推論なし</string>
     <string name="dictate__reasoning_effort_off_summary">プロバイダー既定 — 非推論モデルではオフのまま</string>
     <string name="dictate__reasoning_effort_minimal">最小</string>
     <string name="dictate__reasoning_effort_minimal_summary">最速、思考は最小</string>
@@ -1833,6 +1901,9 @@
     <string name="dictate__reasoning_effort_medium">中</string>
     <string name="dictate__reasoning_effort_medium_summary">思考と速度のバランス</string>
     <string name="dictate__reasoning_effort_high">高</string>
+    <string name="dictate__reasoning_effort_xhigh">極高</string>
+    <string name="dictate__reasoning_effort_max">最大</string>
+    <string name="dictate__reasoning_effort_app_default">{name}（既定）</string>
     <string name="dictate__reasoning_effort_high_summary">最も思考、低速</string>
     <string name="dictate__reasoning_effort_custom">カスタム</string>
     <string name="dictate__action_save_audio">音声を保存</string>
@@ -2140,6 +2211,103 @@
     <string name="apptour63__outro_eyebrow">これが 6.3 です</string>
     <string name="apptour63__outro_title">遠回りは減り、キーボードはそのまま</string>
     <string name="apptour63__outro_body">口述のやり方は何も変わりません。自分の鍵でも、自分のサーバーでも、端末上のモデルでも同じです。すべてのツアーは 設定 › このアプリについて から読み直せます。</string>
+    <string name="apptour64__cta_languages">言語を選ぶ</string>
+    <string name="apptour64__cta_providers">プロバイダーを見る</string>
+    <string name="apptour64__intro_eyebrow">Dictate 6.4</string>
+    <string name="apptour64__intro_title">翻訳はスマートフォンの中で、記号は自分好みに</string>
+    <string name="apptour64__intro_body">ある言語で入力すると、入力欄には別の言語で入ります。翻訳はこの端末の中で行われます。二つの記号ページには、自分で選んだキーを置けるようになりました。さらに、新しいプロバイダーと格段に良くなったオフラインモデル、音声入力を指示に変える一語、そしてアプリ全体のプライバシーとセキュリティの点検も加わりました。</string>
+    <string name="apptour64__translate_eyebrow">新機能: 翻訳</string>
+    <string name="apptour64__translate_title">スマートフォンから一歩も出ない翻訳</string>
+    <string name="apptour64__translate_body">スマートバーの「翻訳」をタップし、その上の欄に入力します。入力するそばから、アプリの入力欄が翻訳で埋まっていきます。処理するのはこの端末上の Mozilla のモデルで、49 言語に対応し、入力した内容がどこかへ送られることはありません。Enter キーは完成した翻訳を入れてから送信するので、訳しかけのメッセージが送られることもありません。言語はそれぞれ一度ダウンロードするだけで、一覧にはダウンロード前にサイズが表示されます。</string>
+    <string name="apptour64__symbols_eyebrow">新機能: 自分だけの記号</string>
+    <string name="apptour64__symbols_title">よく使う記号を、置きたい場所に</string>
+    <string name="apptour64__symbols_body">キーボード › カスタム記号 で、二つの記号ページがどの言語でも自分のものになります。ページの図でキーをタップし、そのキーで入力する記号と長押しで出す記号を選んで、ドラッグで好きな順に並べます。キーボードにまだない記号はパレットから選べます。キーを変えないうちは、ページは標準のものとまったく同じです。仕上がったレイアウトは書き出して共有できます。</string>
+    <string name="apptour64__providers_eyebrow">プロバイダーとオフラインモデル</string>
+    <string name="apptour64__providers_title">新しいプロバイダーと、より良いオフラインモデル</string>
+    <string name="apptour64__providers_body">xAI の Grok でも文字起こしができるようになりました。ファイルでもリアルタイムでも、言い換えに使っているのと同じ API キーで使えます。Scaleway と OVHcloud は、音声もテキストも EU 域内にとどめます。オフラインでは Parakeet Ultra が Parakeet TDT 0.6B v3 に代わります。容量は同じ 670 MB、対応言語も同じ 25 言語のまま、ドイツ語の誤りは 29% 減りました。v3 を使っている場合は、端末内モデルの一覧で Ultra をダウンロードし、古いほうを削除してください。それまでは v3 もそのまま使えます。また、プロバイダー一覧には使っているものだけが表示されるようになりました。ほかはすべて「プロバイダーを追加」にまとまっていて、検索もできます。</string>
+    <string name="apptour64__command_eyebrow">新機能: コマンドワード</string>
+    <string name="apptour64__command_title">その一語で、音声入力が指示に変わる</string>
+    <string name="apptour64__command_body">「言い換え」で一語を選びます。たとえば「ジャービス」。その語で始まる音声入力は、音声指示として実行されます。テキストが選択されていればそのテキストに対して、何も選択されていなければ質問として。有効なのは最初の一語だけなので、その語に触れただけの文はいつもどおり書き取られます。自動プロンプトも本来の動きになりました。対象の音声入力を必ず受け取り、[角かっこ内のテキスト] だけのプロンプトはモデルに送られず、書かれたとおり末尾に追加されます。</string>
+    <string name="apptour64__privacy_eyebrow">プライバシーとセキュリティ</string>
+    <string name="apptour64__privacy_title">アプリ全体を点検しました</string>
+    <string name="apptour64__privacy_body">Dictate のあらゆる部分をプライバシーとセキュリティの観点から見直し、見つかった問題は修正しました。パスワードや PIN の入力欄への音声入力は履歴に残りません。フローティングボタン経由でも同様になりました。Android のクラウドバックアップに API キーが含まれるのは、エンドツーエンドで暗号化される場合だけです。また「ユーザー証明書を信頼」は、すべてまとめてではなく、プロバイダーのアカウントごとに設定するようになりました。</string>
+    <string name="apptour64__more_eyebrow">さらに</string>
+    <string name="apptour64__more_title">6.4 のその他の変更</string>
+    <string name="apptour64__more_body">細かな変更点を、詳しく知りたい方のために。興味がなければ読み飛ばしてください。</string>
+    <string name="apptour64__more_typing">入力</string>
+    <string name="apptour64__more_typing_slips">候補が打ち間違いを読み取るようになりました。隣のキーを押した文字、入れ替わった二文字、打ちかけの単語の中のミスも。意図した単語が出る頻度がずっと高くなり、キーを押すたびの反応も速くなりました。</string>
+    <string name="apptour64__more_typing_autocorrect">「自動修正」がオフでも、修正候補は候補バーに表示されます。このスイッチが決めるのは、スペースで単語を置き換えるかどうかだけです。</string>
+    <string name="apptour64__more_typing_glide">グライド入力で、アクセント記号付きの文字で始まる単語や終わる単語も見つかるようになりました。ハンガリー語・ロシア語・フィンランド語・ポーランド語・トルコ語などが対象です。</string>
+    <string name="apptour64__more_typing_swipe">文字の上を横にスワイプしても、言語は切り替わらなくなりました。ほとんどが誤操作だったためです。地球儀キーではこれまでどおり切り替えられ、「ジェスチャーとグライド入力」でスワイプを元に戻せます。</string>
+    <string name="apptour64__more_typing_punctuation">自動修正の直後に打った句読点は、そこに入ったスペースと置き換わります。スペースバーをなぞる操作は、同じ行から外れなくなりました。</string>
+    <string name="apptour64__more_typing_calculator">電卓は「=」を押す前に答えを出し、答えをタップするとその行が完成します。</string>
+    <string name="apptour64__more_typing_size">キーボードは言語ごとにサイズを記憶します。</string>
+    <string name="apptour64__more_typing_languages">アフリカーンス語が、キーボード言語として完全に使えるようになりました。新しいレイアウトは言語を選ぶだけで、ほかの項目は自動で入ります。</string>
+    <string name="apptour64__more_dictation">音声入力</string>
+    <string name="apptour64__more_dictation_stop">サーバーの応答を待っている音声入力を停止しても、録音は残り、もう一度送信できます。</string>
+    <string name="apptour64__more_dictation_timeout">接続が止まったときは、4 回ではなく 1 回のタイムアウトで打ち切ります。プロバイダーに拒否されたリクエストは再送しません。</string>
+    <string name="apptour64__more_dictation_live">リアルタイム音声入力の途中で消した単語は消えたままになり、続けて行った二つの音声入力の間にはスペースが入ります。</string>
+    <string name="apptour64__more_dictation_hold">マイクを押したまま話すとき、ゆっくりしたタップはタップのまま扱われ、1 秒未満の長押しは破棄されます。</string>
+    <string name="apptour64__more_dictation_talkback">TalkBack でマイクを見つけて押せるようになり、音声入力がいま何をしているかも読み上げられます。</string>
+    <string name="apptour64__more_clipboard">クリップボードと絵文字</string>
+    <string name="apptour64__more_clipboard_pins">ピン留めしたクリップは下に並ぶようになり、タブでグループ間を移動できます。「ピン留めした項目を上に表示」で以前の並び順に戻せます。</string>
+    <string name="apptour64__more_clipboard_chips">コピーしたテキストの横に出るリンク・メール・電話番号のチップは、オフにできます。</string>
+    <string name="apptour64__more_clipboard_emoji">絵文字の行はスクロールでき、長押しにも反応します。絵文字検索は 2 行で表示されます。</string>
+    <string name="apptour64__more_elsewhere">フローティングボタンとウォッチ</string>
+    <string name="apptour64__more_elsewhere_bubble">フローティングボタンは、キーボードが開くまで表示を待てるようになり、タップしたウェブの入力欄に書き込みます。</string>
+    <string name="apptour64__more_elsewhere_watch">ウォッチでは、音声入力が入力欄の求めるかたちで終わります。送信、検索、またはチェックマーク。希望すれば自動送信もでき、待っている間は秒数が表示されます。</string>
+    <string name="apptour64__outro_eyebrow">これが 6.4 です</string>
+    <string name="apptour64__outro_title">もっとスマートフォンの中で、もっと自分好みに</string>
+    <string name="apptour64__outro_body">翻訳と新しいオフラインモデルは接続なしで動き、それ以外もすべて、設定したとおりに動き続けます。自分の鍵でも、自分のサーバーでも、端末上のモデルでも。すべてのツアーは 設定 › このアプリについて から読み直せます。</string>
+    <string name="apptour65__intro_eyebrow">Dictate 6.5</string>
+    <string name="apptour65__intro_title">オフラインの誤りは少なく、プロバイダーには代役を</string>
+    <string name="apptour65__intro_body">Fluid Speech Pro は、スマートフォンの中だけで、より少ない誤りで文字起こしします。プロバイダーに接続できないときは、別のプロバイダーが引き継ぎます。フローティングボタンは長い音声入力もこなし、各プロバイダーには新しいモデルが加わり、カスタム単語はそのすべてに届くようになりました。</string>
+    <string name="apptour65__pro_eyebrow">新しいオフラインモデル</string>
+    <string name="apptour65__pro_title">Fluid Speech Pro: 端末の中で、誤りをさらに少なく</string>
+    <string name="apptour65__pro_body">Fluid Speech Pro は、ヨーロッパの 25 言語に対応した新しい端末内モデルです。Parakeet Ultra より誤りがおよそ 5 分の 1 少なく（ドイツ語では 100 語あたり 5.7 語だった誤りが 4.7 語に）、速度の低下はわずかです。端末内モデルの一覧からダウンロードできます（729 MB）。Ultra はそのまま残り、引き続き使えます。容量を空けたい場合は、切り替えたあとで削除してください。</string>
+    <string name="apptour65__fallback_eyebrow">新機能: フォールバック</string>
+    <string name="apptour65__fallback_title">プロバイダーに接続できないときは、別のプロバイダーが引き継ぎます</string>
+    <string name="apptour65__fallback_body">AIプロバイダー › 文字起こし で、2 つ目のプロバイダーをフォールバックに選びます。メインのプロバイダーに接続できないとき（オフラインのときや、自宅のサーバーが止まっているとき）は、数秒のうちにフォールバックが音声入力を引き継ぎ、スマートバーの迂回アイコンでそれがわかります。応答が遅いだけのプロバイダーやエラーを返したプロバイダーはそのまま音声入力を担当するので、二重に料金がかかることはありません。端末内モデルをフォールバックにしておけば、電波がまったく届かない場所でも音声入力できます。</string>
+    <string name="apptour65__floating_eyebrow">フローティングボタン</string>
+    <string name="apptour65__floating_title">フローティングボタンで長い音声入力</string>
+    <string name="apptour65__floating_body">長文ディクテーションをオンにすると、フローティングボタンの横に「次へ」が付きます。話し続けている間にも各部分が文字起こしされてボタンの横のキャプションに表示され、停止すると全文が入力欄に入ります。ボタンで一時停止もできるようになり、追加のボタンは一つの一覧で選べます。長押しで開くメニューからは、文字起こしの言語も切り替えられます。</string>
+    <string name="apptour65__providers_eyebrow">プロバイダー</string>
+    <string name="apptour65__providers_title">新しいモデルと、どこでも届くカスタム単語</string>
+    <string name="apptour65__providers_body">ElevenLabs は Scribe v3 で文字起こしするようになりました。ElevenLabs によれば、同じ料金で誤りが 27% 少なくなります。v2 を選んでいたアカウントは v2 のままです。AssemblyAI ではモデル「dictation」が使えます。フィラーや言い直しを除いた整った文章が 1 秒足らずで届き、料金はおよそ 3 倍です。そしてカスタム単語は、リアルタイム文字起こしも含め、各プロバイダーが用意している専用の項目を通じてすべてのプロバイダーに届くようになりました。Deepgram、AssemblyAI、ElevenLabs では、そのぶん少し追加料金がかかります。</string>
+    <string name="apptour65__more_title">6.5 のその他の変更</string>
+    <string name="apptour65__more_dictation_midsentence">文の途中に入れた音声入力は小文字で始まり、末尾の句点を付けません。名前の大文字はそのまま残ります。</string>
+    <string name="apptour65__more_dictation_fullstop">「出力」に新しいスイッチ「文末の句点を省く」が加わりました。音声入力が 1 文だけのときに句点を付けません。</string>
+    <string name="apptour65__more_dictation_ondevice">端末内の文字起こしは話している間にモデルを読み込むので、停止してから文字が出るまでが早くなりました。</string>
+    <string name="apptour65__more_dictation_share">Dictate に共有した録音には専用の言語選択が付き、次回のために記憶されます。</string>
+    <string name="apptour65__more_dictation_voiceinput">Android の音声入力として、Dictate はどの言語のスマートフォンでも見つかり、呼び出すすべてのアプリに応え、ボタンナビゲーションバーにも重なりません。</string>
+    <string name="apptour65__more_providers">プロバイダー</string>
+    <string name="apptour65__more_providers_reasoning">「推論の労力」はプロバイダーごとに設定するようになり、そのモデルが受け付ける値だけが表示されます。これまでの設定は、いちばん近い値に移ります。</string>
+    <string name="apptour65__more_providers_luna">OpenAI が 1 月に GPT-4 系のモデルを終了するため、OpenAI の言い換えは GPT-6 Luna が標準になりました。</string>
+    <string name="apptour65__more_providers_gemini">Gemini のリアルタイム文字起こしは、間を置いたあとに前のテキストを繰り返さなくなり、「もっとフォーマルにして」のように話した指示も実行します。</string>
+    <string name="apptour65__more_providers_thinking">Gemini のチャットモデルは、選んだ思考レベルで文字起こしできます。</string>
+    <string name="apptour65__more_providers_models">AssemblyAI は Universal-3.5 Pro を、Soniox は stt-async-v6 を標準で使うようになりました。</string>
+    <string name="apptour65__more_providers_azure">Azure は、汚い言葉をアスタリスクではなく、話したとおりに書き出します。</string>
+    <string name="apptour65__more_providers_network">プロキシはリアルタイム文字起こしとモデル一覧も中継するようになりました。また、Cloudflare Access の背後にあるサーバー向けに、プロバイダーのアカウントでクライアント証明書を提示できます。</string>
+    <string name="apptour65__more_providers_ownserver">キーの要らない自前のサーバーでも、プロンプトと共有した録音が使えます。</string>
+    <string name="apptour65__more_prompts">プロンプト</string>
+    <string name="apptour65__more_prompts_instruction">「自動書式設定」は、自分で書いた言い換えの指示に従います。</string>
+    <string name="apptour65__more_prompts_question">プロンプトは、音声入力した質問に答えるのではなく、その質問自体を処理します。</string>
+    <string name="apptour65__more_prompts_field">何も選択していないときのプロンプトは入力欄全体に作用し、アプリが入力欄の内容を渡さないときはそう知らせます。</string>
+    <string name="apptour65__more_typing_polish">ポーランド語の候補が、省かれがちな文字 ą, ć, ę, ł, ń, ó, ś, ź, ż を補うようになりました。</string>
+    <string name="apptour65__more_typing_addresses">メールアドレスやドットを含む名前が、入力したとおりに候補バーに表示されます。</string>
+    <string name="apptour65__more_typing_inside">カーソルが単語の中にあるときに候補を選ぶと、単語全体が置き換わります。</string>
+    <string name="apptour65__more_typing_enter">Enter キーを長押しすると、ターミナル向けに本物の Enter キーが送られます。</string>
+    <string name="apptour65__more_settings">バックアップと設定</string>
+    <string name="apptour65__more_settings_backup">バックアップに API キーも含められるようになり、パスワードで保護されます。復元は何も重複させずに統合し、消去するのはチェックした項目だけです。</string>
+    <string name="apptour65__more_settings_prompts">保存したプロンプトは、Android 自体のバックアップや機種変更時のデータ移行でも引き継がれます。</string>
+    <string name="apptour65__more_settings_help">設定のホーム画面にある「ヘルプ」の行から、新しいユーザーガイドが開きます。</string>
+    <string name="apptour65__more_settings_chinese">協力者のおかげで、Dictate が繁体字中国語（台湾）でも使えるようになりました。</string>
+    <string name="apptour65__sayova_eyebrow">Dictate の開発者から</string>
+    <string name="apptour65__sayova_title">SayOVA: ウォッチの AI アシスタント</string>
+    <string name="apptour65__sayova_body">Wear OS のウォッチから、Google Gemini や OpenAI に直接話しかけられます。自然に話し、いつでも割り込めて、答えは表示を読みながら追えます。SayOVA は 21 言語の間で通訳し、タイマーをセットし、メモを保存し、スマートフォンでメッセージを準備します。Dictate と同じく、アカウントなしで自分の API キーで動きます。</string>
+    <string name="apptour65__outro_eyebrow">これが 6.5 です</string>
+    <string name="apptour65__outro_title">どこで音声入力しても、より安定して</string>
+    <string name="apptour65__outro_body">Fluid Speech Pro は接続なしで動き、サーバーが応答しないときはフォールバックが代わりを務めます。それ以外もすべて、設定したとおりに動き続けます。自分のキーでも、自分のサーバーでも、端末上のモデルでも。すべてのツアーは 設定 › このアプリについて から読み直せます。</string>
     <string name="changelog__v5_0_0">• 新機能: グライド入力 — キーの上をスワイプして単語をまるごと入力。必要に応じてダウンロードされる言語別辞書付き。 👆\n• 新機能: 単語候補と自動修正 — 入力ミスは自動的に直り、入力した単語はワンタップで戻せます。 ✨\n• 新機能: リアルタイム文字起こし — 話しながら単語が現れる様子を確認。OpenAI、Deepgram、Soniox、AssemblyAI、ElevenLabsに対応。 ⚡\n• 新機能: さらに3つの文字起こしプロバイダー — ElevenLabs Scribe、Deepgram、AssemblyAI。 ☁️\n• 新機能: クラシック音声入力レイアウト — Dictate 3のキーボードなし音声画面が復活。固定またはスワイプ一つで。 🎙️\n• 新機能: コミュニティのプロンプトライブラリ — 言い換えプロンプトを閲覧・共有。 📚\n• 新機能: マイルストーン付きの音声入力統計。 📊\n• 新機能: オフラインモデルNVIDIA Parakeet、加えて空の録音をスキップする無音フィルター。 📴\n• その他: より安定したフローティングボタン、推論の強度の調整、触覚フィードバック、新しいE-Readerテーマ、そして数十件の修正。 🛠️</string>
     <string name="media__tab__gifs">GIF</string>
     <string name="prefs__media__gif__title">GIF</string>
@@ -2154,6 +2322,11 @@
     <string name="prefs__media__gif_setup__step3">キーをコピーして下のフィールドに貼り付けます。</string>
     <string name="prefs__media__gif_setup__open_klipy">KLIPY Partner Panel を開く</string>
     <string name="prefs__media__gif_setup__key_label">KLIPY API キー</string>
+    <string name="prefs__media__gif_content_filter">セーフサーチ</string>
+    <string name="prefs__media__gif_content_filter__high">厳しい</string>
+    <string name="prefs__media__gif_content_filter__medium">中程度</string>
+    <string name="prefs__media__gif_content_filter__low">弱い</string>
+    <string name="prefs__media__gif_content_filter__off">オフ</string>
     <string name="prefs__media__gif_setup__privacy_note">検索語が KLIPY に送信されるのは GIF パネルを開いている間だけです — 音声入力中に送信されることはありません。</string>
     <string name="gif__search_placeholder">KLIPY を検索</string>
     <string name="gif__powered_by">KLIPY 提供</string>
@@ -2161,6 +2334,10 @@
     <string name="gif__error">GIF を読み込めませんでした。接続と API キーを確認してください。</string>
     <string name="gif__setup_needed">GIF を検索するには設定で無料の KLIPY API キーを追加してください</string>
     <string name="gif__setup_needed_action">GIF 検索を設定</string>
+    <string name="gif__search_off">GIF 検索はオフになっています</string>
+    <string name="quick_action__forward_delete__tooltip">カーソルの後ろの文字を削除</string>
+    <string name="dictate__error_no_rewording_model">%1$s の言い換えモデルを選択してください</string>
+    <string name="dictate__model_placeholder_required">必須：モデルを選択または入力</string>
     <string name="gif__copied_to_clipboard">GIF をクリップボードにコピーしました — 長押しで貼り付け</string>
     <string name="gif__insert_failed">GIF を挿入できませんでした</string>
     <string name="quick_action__ime_ui_mode_gif">GIF</string>
@@ -2257,6 +2434,25 @@
     <string name="dictate__action_top_up">クレジットをチャージ</string>
     <string name="dictate__promo_low_credit_message">クレジット残りわずか。</string>
     <string name="dictate__promo_low_credit_action">チャージ</string>
+    <string name="dictate__promo_sayova_message">新アプリ：ウォッチでAIと会話</string>
+    <string name="dictate__promo_sayova_action">見てみる</string>
+    <string name="about__more_apps__title">その他のアプリ</string>
+    <string name="about__more_apps__summary">ウォッチ向けの SayOVA と TunerToGo</string>
+    <string name="about__more_apps__tunertogo_tagline">Wear OS 向けチューナー</string>
+    <string name="about__more_apps__tunertogo_description">いつも手首にある正確なチューナー。楽器を手に取ったらすぐに使えます。</string>
+    <string name="about__more_apps__tunertogo_feature_instruments">ギター、ベース、ウクレレ、バイオリンなどに対応。弦は自動で判別</string>
+    <string name="about__more_apps__tunertogo_feature_chromatic">そのほかの楽器や声にはクロマチックモード</string>
+    <string name="about__more_apps__tunertogo_feature_vibration">弦が合うと短く振動。視線をペグから離さずに済みます</string>
+    <string name="about__more_apps__tunertogo_feature_privacy">インターネット接続なし、広告なし。音はウォッチ上で解析され、保存されません</string>
+    <string name="about__more_apps__tunertogo_requirements">マイク付きの Wear OS 3 以降のウォッチが必要です。スマートフォンのアプリは不要です。</string>
+    <string name="about__more_apps__intro">Dictate の開発者 DevEmperor のアプリ：</string>
+    <string name="about__more_apps__sayova_tagline">Wear OS 向け AI 音声アシスタント</string>
+    <string name="about__more_apps__sayova_description">ウォッチから Google Gemini や OpenAI と直接話せます。自然に話しかけ、好きなときに遮り、回答を聞きながら文字でも追えます。</string>
+    <string name="about__more_apps__sayova_feature_interpreter">21 言語の通訳。双方の発言を文字でも表示</string>
+    <string name="about__more_apps__sayova_feature_tasks">タイマーやアラームの設定、メモの保存、ウェブ検索</string>
+    <string name="about__more_apps__sayova_feature_phone">メッセージ・予定・ルートをスマートフォンに用意。送信はご自身で</string>
+    <string name="about__more_apps__sayova_feature_privacy">ご自身の API キー：アカウント不要、トラッキングなし、オープンソース</string>
+    <string name="about__more_apps__sayova_requirements">マイク付きの Wear OS 3 以降のウォッチと、Google Gemini または OpenAI の API キーが必要です。利用料金はプロバイダから請求されます。</string>
     <string name="prefs__media__sticker__title">ステッカー</string>
     <string name="prefs__media__sticker_folder__title">ステッカーのフォルダ</string>
     <string name="prefs__media__sticker_folder__summary_unset">自分の画像が入ったフォルダを選択</string>
@@ -2324,8 +2520,8 @@
     <string name="sticker__source_hint">これは出発点であって保証ではありません — フォルダがなければ、選択画面はいつもの場所で開きます。Samsung のキーボードのようにステッカーを外に出さないアプリは、Dictate に共有するしかありません。</string>
     <string name="sticker__import_progress">コピー中 {done} / {total}</string>
     <string name="sticker__import_cancel">タップで停止します。コピー済みのものは残ります。</string>
-    <string name="sticker__refused_declares_nothing">このアプリはキーボードからの画像を受け付けません — クリップボードにコピーしました。長押しで貼り付けられます</string>
-    <string name="sticker__refused_accepts_only">このアプリは {accepted} のみ受け付けます。このステッカーは {own} です — クリップボードにコピーしました。長押しで貼り付けられます</string>
+    <string name="sticker__refused_declares_nothing">コピーしました — 長押しで貼り付けられます。このアプリはキーボードからの画像を受け付けません。</string>
+    <string name="sticker__refused_accepts_only">コピーしました — 長押しで貼り付けられます。このアプリは {accepted} のみ受け付けます。このステッカーは {own} です。</string>
     <string name="sticker__move_to_pack">パックに移動</string>
     <string name="sticker__pack_none">パックなし</string>
     <string name="sticker__move_failed">ステッカーを移動できませんでした</string>
