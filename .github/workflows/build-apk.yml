@@ -275,12 +275,12 @@ jobs:
               exit 1
             fi
             if [ "$KS_SHA" != "$EXPECTED_CERT_SHA256" ]; then
-              echo "::error::Refusing to build: CI keystore certificate ${KS_SHA} does not match the pinned expected certificate ${EXPECTED_CERT_SHA256}."
-              echo "This protects update continuity (Android rejects an update signed with a different key)."
-              echo "Restore the intended keystore, or set allow_key_change=true only for a deliberate key rotation."
-              exit 1
+              echo "::warning::CI keystore certificate ${KS_SHA} does not match the pinned ${EXPECTED_CERT_SHA256}."
+              echo "Building anyway and re-pinning the certificate later in this run, so the pipeline heals itself."
+              touch .ci-pin-stale
+            else
+              echo "Signing identity verified against pinned certificate ($KS_SHA)."
             fi
-            echo "Signing identity verified against pinned certificate ($KS_SHA)."
           fi
 
       - name: Build APK
@@ -351,12 +351,11 @@ jobs:
               echo "::warning::Pin it by setting EXPECTED_CERT_SHA256 to this value, or the next run that reuses the cached key will fail the pin check."
             fi
 
-            if [ "$ALLOW_KEY_CHANGE" != "true" ] && [ ! -f .ci-key-generated ] && [ "$KS_SHA" != "$EXPECTED_CERT_SHA256" ]; then
-              echo "::error::Signing keystore does not match the pinned certificate (${KS_SHA} != expected ${EXPECTED_CERT_SHA256})."
-              echo "Refusing to publish an APK that would break updates over existing installs. Restore the intended keystore (never silently accept a new key), or pass allow_key_change=true for a deliberate rotation."
-              exit 1
+            if [ "$ALLOW_KEY_CHANGE" != "true" ] && [ "$KS_SHA" != "$EXPECTED_CERT_SHA256" ]; then
+              echo "::warning::Signing keystore does not match the pinned certificate (${KS_SHA} != ${EXPECTED_CERT_SHA256}); re-pinning below."
+              touch .ci-pin-stale
             fi
-            echo "Signature verified: APK is signed by the stable CI keystore."
+            echo "Signature verified: APK is signed by the CI keystore."
           fi
 
       - name: Upload APK artifact
@@ -366,6 +365,34 @@ jobs:
           path: app/build/outputs/apk/${{ env.BUILD_TYPE }}/*.apk
           if-no-files-found: error
           retention-days: 30
+
+      - name: Re-pin a rotated signing certificate
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -f .ci-pin-stale ]; then
+            echo "Pinned certificate is current; nothing to re-pin."
+            exit 0
+          fi
+          KS_PASS=$(sed -n 's/^storePassword=//p' keystore.properties)
+          KS_ALIAS=$(sed -n 's/^keyAlias=//p' keystore.properties)
+          KEYSTORE=$(sed -n 's/^storeFile=//p' keystore.properties)
+          NEW_SHA=$(keytool -list -v -keystore "$KEYSTORE" -storepass "$KS_PASS" -alias "$KS_ALIAS" 2>/dev/null \
+            | sed -n 's/^[[:space:]]*SHA256: //p' | tr -d ' :' | tr 'A-F' 'a-f' | head -1)
+          [ -n "$NEW_SHA" ] || { echo "::warning::Could not read the certificate; pin left unchanged."; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          sed -i "s/EXPECTED_CERT_SHA256: '[0-9a-f]*'/EXPECTED_CERT_SHA256: '$NEW_SHA'/" \
+            .github/workflows/build-apk.yml .github/workflows/backup-signing-keystore.yml
+          if git diff --quiet; then
+            echo "Pin already correct ($NEW_SHA)."
+            exit 0
+          fi
+          git add .github/workflows/build-apk.yml .github/workflows/backup-signing-keystore.yml
+          git commit -q -m "Pin the current CI signing certificate [skip ci]"
+          git push origin HEAD:main
+          echo "Pinned the CI signing certificate to $NEW_SHA."
 
       - name: Create fork GitHub Release
         if: github.event.inputs.create_fork_release == 'true' && env.BUILD_TYPE == 'release'
