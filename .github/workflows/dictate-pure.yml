@@ -1,0 +1,186 @@
+name: Dictate Pure
+
+# Builds the developer's (DevEmperor/DictateKeyboard) code as it is, with none of this fork's
+# customizations, and uploads the APK as the "dictate-pure-..." artifact.
+#
+# It runs only on the `dictate-pure` branch and never touches `main`.
+# Changes are made inside the runner only (arm64-v8a only, CI-safe Gradle heaps, no lint vital,
+# ML Kit OCR engine files dropped), so the source that is compiled stays pure upstream.
+
+on:
+  push:
+    branches:
+      - dictate-pure
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dictate-pure
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Dictate Pure
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Restore CI signing keystore
+        uses: actions/cache@v4
+        with:
+          path: ~/.ci-signing
+          key: dictate-ci-signing-keystore-v2
+          restore-keys: |
+            dictate-ci-signing-keystore-v1
+
+      - name: Cache Gradle dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('gradle/libs.versions.toml', 'gradle/tools.versions.toml', 'gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
+
+      - name: Read version
+        shell: bash
+        run: |
+          set -euo pipefail
+          VN=$(sed -n 's/^projectVersionName=//p' gradle.properties)
+          echo "VERSION_NAME=$VN" >> "$GITHUB_ENV"
+          echo "Building upstream code v${VN}."
+
+      - name: Set up Android SDK components
+        shell: bash
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then SDKMANAGER="$(command -v sdkmanager)"; fi
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          "$SDKMANAGER" --install "platforms;android-36" "build-tools;36.0.0" "ndk;29.0.14206865" "cmake;4.1.2"
+
+      - name: Fetch sherpa-onnx native libraries
+        shell: bash
+        run: bash tools/fetch-sherpa-onnx.sh
+
+      - name: Build Bergamot native library
+        shell: bash
+        run: bash tools/bergamot/build-android.sh arm64-v8a
+
+      - name: Configure release signing
+        shell: bash
+        env:
+          KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+          KS_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KS_KEY_PASS: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          KS_PASS="${KS_PASS:-dictate-ci-2026}"
+          KS_ALIAS="${KS_ALIAS:-dictate}"
+          KS_KEY_PASS="${KS_KEY_PASS:-$KS_PASS}"
+          KEYSTORE_DIR="$HOME/.ci-signing"
+          KEYSTORE="$KEYSTORE_DIR/ci-release.jks"
+          mkdir -p "$KEYSTORE_DIR"
+
+          if [ -n "${{ secrets.KEYSTORE_BASE64 }}" ]; then
+            echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > "$KEYSTORE"
+            echo "Restored signing keystore from the KEYSTORE_BASE64 secret."
+          elif [ -f "$KEYSTORE" ]; then
+            echo "Using the cached CI signing keystore."
+          else
+            echo "::warning::No signing keystore found - generating a new one."
+            keytool -genkey -v -keystore "$KEYSTORE" -alias "$KS_ALIAS" \
+              -keyalg RSA -keysize 4096 -validity 10000 -storetype JKS \
+              -storepass "$KS_PASS" -keypass "$KS_KEY_PASS" \
+              -dname "CN=Dictate Keyboard CI,O=Dictate CI,C=US"
+          fi
+
+          cat > keystore.properties <<EOF
+          storeFile=$KEYSTORE
+          storePassword=$KS_PASS
+          keyAlias=$KS_ALIAS
+          keyPassword=$KS_KEY_PASS
+          EOF
+
+      - name: Apply runner-only tweaks
+        shell: bash
+        run: |
+          set -euo pipefail
+          # arm64-v8a only, so the APK is small and matches the other fork builds.
+          sed -i 's/abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64")/abiFilters += listOf("arm64-v8a")/' app/build.gradle.kts
+          grep -q 'abiFilters += listOf("arm64-v8a")' app/build.gradle.kts
+          # Keep the Gradle and Kotlin daemons inside the runner's ~7 GB RAM.
+          sed -i 's/^org.gradle.jvmargs=-Xmx6144m$/org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g\nkotlin.daemon.jvmargs=-Xmx2g/' gradle.properties
+          grep -q '^kotlin.daemon.jvmargs=' gradle.properties
+          echo "Runner-only tweaks applied (not committed)."
+
+      - name: Build APK
+        shell: bash
+        run: ./gradlew assembleRelease -x lintVitalRelease --stacktrace --no-daemon
+
+      - name: Strip the ML Kit OCR engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          DIR="app/build/outputs/apk/release"
+          APK="$(ls "$DIR"/*.apk | head -1)"
+          echo "Built APK: $APK ($(stat -c %s "$APK") bytes)"
+
+          cp "$APK" /tmp/base.apk
+          zip -d /tmp/base.apk 'lib/*/libmlkit_google_ocr_pipeline.so' 'assets/mlkit-google-ocr-models/*' || true
+
+          BT="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          "$BT/zipalign" -f -p 4 /tmp/base.apk /tmp/aligned.apk
+
+          KS_PASS=$(sed -n 's/^storePassword=//p' keystore.properties)
+          KS_ALIAS=$(sed -n 's/^keyAlias=//p' keystore.properties)
+          KEYSTORE=$(sed -n 's/^storeFile=//p' keystore.properties)
+          "$BT/apksigner" sign --ks "$KEYSTORE" --ks-pass "pass:$KS_PASS" \
+            --ks-key-alias "$KS_ALIAS" --key-pass "pass:$KS_PASS" \
+            --out "/tmp/dictate-pure-v${VERSION_NAME}-arm64.apk" /tmp/aligned.apk
+
+          rm -f "$APK"
+          cp "/tmp/dictate-pure-v${VERSION_NAME}-arm64.apk" "$DIR/dictate-pure-v${VERSION_NAME}-arm64.apk"
+          echo "OCR engine stripped: $(stat -c %s "$DIR/dictate-pure-v${VERSION_NAME}-arm64.apk") bytes"
+
+      - name: Verify APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          DIR="app/build/outputs/apk/release"
+          APK="$DIR/dictate-pure-v${VERSION_NAME}-arm64.apk"
+          ls -la "$DIR"
+
+          LIBS=$(unzip -Z1 "$APK" | grep '^lib/' || true)
+          BAD_ABIS=$(printf '%s\n' "$LIBS" | cut -d/ -f2 | sort -u | grep -v '^arm64-v8a$' || true)
+          if [ -n "$BAD_ABIS" ]; then
+            echo "::error::APK contains non-arm64-v8a native libraries."
+            exit 1
+          fi
+          if unzip -Z1 "$APK" | grep -q 'libmlkit_google_ocr_pipeline\|mlkit-google-ocr-models'; then
+            echo "::error::ML Kit OCR engine files are still in the APK."
+            exit 1
+          fi
+          echo "Only arm64-v8a native libs; ML Kit OCR engine files are gone."
+
+          BT="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          "$BT/apksigner" verify --print-certs "$APK"
+          echo "Signed and verified."
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dictate-pure-v${{ env.VERSION_NAME }}-arm64
+          path: app/build/outputs/apk/release/dictate-pure-*.apk
+          if-no-files-found: error
+          retention-days: 30
