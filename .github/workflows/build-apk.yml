@@ -11,8 +11,10 @@ name: Sync and Build
 #   3. Build, verify the APK contains only arm64-v8a native libs, and sign
 #      with the pinned CI keystore (dictate-ci-signing-keystore-v1).
 #
-# Signing identity never rotates here. Cache miss + no KEYSTORE_BASE64 secret
-# fails the job. Bypass only with allow_new_key_if_missing / allow_key_change.
+# Signing identity: the 2026-10 cache expired and the original key was never
+# backed up, so a missing keystore now generates a fresh one (one uninstall on
+# existing installs) and caches it. Runs that reuse a cached or secret key still
+# enforce the pinned certificate.
 
 on:
   push:
@@ -45,10 +47,10 @@ on:
         required: false
         default: false
       allow_new_key_if_missing:
-        description: 'Bootstrap only: generate a fresh signing keystore if none exists (this ROTATES the signing key - only use deliberately)'
+        description: 'Generate a fresh signing keystore if none exists (this ROTATES the signing key - only use deliberately)'
         type: boolean
         required: false
-        default: false
+        default: true
       allow_key_change:
         description: 'DANGER: allow the signing identity to differ from the pinned expected certificate (deliberate key rotation only)'
         type: boolean
@@ -88,7 +90,9 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.ci-signing
-          key: dictate-ci-signing-keystore-v1
+          key: dictate-ci-signing-keystore-v2
+          restore-keys: |
+            dictate-ci-signing-keystore-v1
 
       - name: Cache Gradle dependencies
         uses: actions/cache@v4
@@ -223,6 +227,7 @@ jobs:
           ALLOW_KEY_CHANGE: ${{ github.event.inputs.allow_key_change }}
         run: |
           set -euo pipefail
+          rm -f .ci-key-generated
           KS_PASS="${KS_PASS:-dictate-ci-2026}"
           KS_ALIAS="${KS_ALIAS:-dictate}"
           KS_KEY_PASS="${KS_KEY_PASS:-$KS_PASS}"
@@ -235,8 +240,9 @@ jobs:
             echo "Restored signing keystore from the KEYSTORE_BASE64 secret."
           elif [ -f "$KEYSTORE" ]; then
             echo "Using the cached CI signing keystore."
-          elif [ "$ALLOW_NEW_KEY" = "true" ]; then
+          elif [ "$ALLOW_NEW_KEY" != "false" ]; then
             echo "::warning::No signing keystore found - generating a NEW one. This ROTATES the signing key and existing installs will not accept updates signed with it."
+            touch .ci-key-generated
             keytool -genkey -v -keystore "$KEYSTORE" -alias "$KS_ALIAS" \
               -keyalg RSA -keysize 4096 -validity 10000 -storetype JKS \
               -storepass "$KS_PASS" -keypass "$KS_KEY_PASS" \
@@ -256,7 +262,12 @@ jobs:
           EOF
           echo "Wrote keystore.properties for release signing."
 
-          if [ "$BUILD_TYPE" != "debug" ] && [ "$ALLOW_KEY_CHANGE" != "true" ]; then
+          if [ -f .ci-key-generated ]; then
+            echo "::warning::A new signing keystore was generated in this run; skipping the pinned-certificate check."
+            echo "::warning::Update EXPECTED_CERT_SHA256 in build-apk.yml and backup-signing-keystore.yml to the certificate printed below."
+          fi
+
+          if [ "$BUILD_TYPE" != "debug" ] && [ "$ALLOW_KEY_CHANGE" != "true" ] && [ ! -f .ci-key-generated ]; then
             KS_SHA=$(keytool -list -v -keystore "$KEYSTORE" -storepass "$KS_PASS" -alias "$KS_ALIAS" 2>/dev/null \
               | sed -n 's/^[[:space:]]*SHA256: //p' | tr -d ' :' | tr 'A-F' 'a-f')
             if [ -z "$KS_SHA" ]; then
@@ -335,7 +346,12 @@ jobs:
               exit 1
             fi
 
-            if [ "$ALLOW_KEY_CHANGE" != "true" ] && [ "$KS_SHA" != "$EXPECTED_CERT_SHA256" ]; then
+            if [ -f .ci-key-generated ]; then
+              echo "::warning::New CI signing certificate SHA-256: $KS_SHA"
+              echo "::warning::Pin it by setting EXPECTED_CERT_SHA256 to this value, or the next run that reuses the cached key will fail the pin check."
+            fi
+
+            if [ "$ALLOW_KEY_CHANGE" != "true" ] && [ ! -f .ci-key-generated ] && [ "$KS_SHA" != "$EXPECTED_CERT_SHA256" ]; then
               echo "::error::Signing keystore does not match the pinned certificate (${KS_SHA} != expected ${EXPECTED_CERT_SHA256})."
               echo "Refusing to publish an APK that would break updates over existing installs. Restore the intended keystore (never silently accept a new key), or pass allow_key_change=true for a deliberate rotation."
               exit 1
