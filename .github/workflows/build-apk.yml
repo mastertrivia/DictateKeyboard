@@ -1,7 +1,7 @@
 name: Sync and Build
 
-# One click: merge DevEmperor/DictateKeyboard into this fork's main, then build
-# a signed arm64-v8a-only APK. Manual only — no schedule.
+# Merge DevEmperor/DictateKeyboard into this fork's main, then build a signed
+# arm64-v8a-only APK. Runs on every push to main, and can also be started by hand.
 #
 #   1. Merge upstream/<branch> into origin/main. The fork's permanent
 #      exclusion (arm64-v8a only) and ZIP voice overlay live on main; a
@@ -15,6 +15,9 @@ name: Sync and Build
 # fails the job. Bypass only with allow_new_key_if_missing / allow_key_change.
 
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
     inputs:
       upstream_repo:
